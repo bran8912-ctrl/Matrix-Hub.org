@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import { MTX } from "../config/mtx";
 
 const currentYear = new Date().getFullYear();
@@ -33,11 +34,11 @@ const shortAddress = MTX.address.startsWith("0x")
     <div class="footer-col">
       <h3 class="footer-heading">Quick Links</h3>
       <ul class="footer-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/casino">Casino</a></li>
-        <li><a href="/wallet">Wallet</a></li>
-        <li><a href="/buy-mtx">Buy MTX</a></li>
-        <li><a href="/affiliates">Affiliates</a></li>
+        <li><a href={link('/')}>Home</a></li>
+        <li><a href={link('/casino')}>Casino</a></li>
+        <li><a href={link('/wallet')}>Wallet</a></li>
+        <li><a href={link('/buy-mtx')}>Buy MTX</a></li>
+        <li><a href={link('/affiliates')}>Affiliates</a></li>
       </ul>
     </div>
 
@@ -45,11 +46,11 @@ const shortAddress = MTX.address.startsWith("0x")
     <div class="footer-col">
       <h3 class="footer-heading">Resources</h3>
       <ul class="footer-links">
-        <li><a href="/mtx-contract">MTX Contract</a></li>
-        <li><a href="/security">Security &amp; Proof</a></li>
-        <li><a href="/owners">Ownership</a></li>
-        <li><a href="/money-printer">Money Printer</a></li>
-        <li><a href="/content-feed">Content Feed</a></li>
+        <li><a href={link('/mtx-contract')}>MTX Contract</a></li>
+        <li><a href={link('/security')}>Security &amp; Proof</a></li>
+        <li><a href={link('/owners')}>Ownership</a></li>
+        <li><a href={link('/money-printer')}>Money Printer</a></li>
+        <li><a href={link('/content-feed')}>Content Feed</a></li>
         <li>
           <a
             href={GITHUB_REPO}
@@ -72,9 +73,9 @@ const shortAddress = MTX.address.startsWith("0x")
       <h3 class="footer-heading">Contact Us</h3>
       <ul class="footer-links contact-list">
         <li>
-          <a href="mailto:admin@matrix-hub.org" class="contact-item">
+          <a href="mailto:bran8925@gmail.com" class="contact-item">
             <span class="contact-icon">✉</span>
-            <span>admin@matrix-hub.org</span>
+            <span>bran8925@gmail.com</span>
           </a>
         </li>
         <li>
@@ -122,9 +123,9 @@ const shortAddress = MTX.address.startsWith("0x")
         &copy; <span id="footer-year">{currentYear}</span> Matrix-Hub.org — All rights reserved.
       </span>
       <div class="footer-bottom-links">
-        <a href="/docs/disclaimer" aria-label="Privacy Policy">Privacy Policy</a>
+        <a href={link('/docs/disclaimer')} aria-label="Privacy Policy">Privacy Policy</a>
         <span class="separator" aria-hidden="true">|</span>
-        <a href="/docs/responsible-play" aria-label="Terms of Service">Terms of Service</a>
+        <a href={link('/docs/responsible-play')} aria-label="Terms of Service">Terms of Service</a>
         <span class="separator" aria-hidden="true">|</span>
         <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" aria-label="Open Source on GitHub">Open Source</a>
       </div>

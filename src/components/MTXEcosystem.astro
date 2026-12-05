@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Panel from './Panel.astro';
 import { MTX } from '../config/mtx';
 ---
@@ -14,7 +15,7 @@ import { MTX } from '../config/mtx';
     <li><span class="feature-label">Earn MTX:</span> Casino winnings — Dice pays out in MTX. Referral perks are cosmetic site features only. No cash, no crypto, no monetary value.</li>
     <li><span class="feature-label">Spend MTX:</span> Premium tools, priority execution, experimental modules, Casino games</li>
     <li><span class="feature-label">Casino:</span> Play Dice now — slots, blackjack, roulette coming as they move on-chain</li>
-    <li><span class="feature-label">Verify:</span> every contract is on <a href="/security">/security</a></li>
+    <li><span class="feature-label">Verify:</span> every contract is on <a href={link('/security')}>/security</a></li>
   </ul>
   
   <div class="panel-text mtx-summary">
@@ -55,23 +56,23 @@ import { MTX } from '../config/mtx';
   <div class="mtx-purchase-cta">
     <h4 style="color:var(--theme-primary); margin-bottom: 10px;">Get Started with MTX:</h4>
     <div class="cta-buttons">
-      <a href="/buy-mtx" class="cta-btn primary">
+      <a href={link('/buy-mtx')} class="cta-btn primary">
         Buy MTX (Direct Mint)
       </a>
       <a href="https://quickswap.exchange/#/swap?inputCurrency=0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270&outputCurrency=0x53307e1db6c5cb6773c9495ca140372016dfe266" target="_blank" rel="noopener noreferrer" class="cta-btn secondary" title="Small pool (1 POL + 1,000 MTX) — direct mint is the better rate for now">
         QuickSwap Pool ↗
       </a>
-      <a href="/wallet" class="cta-btn tertiary">Connect Wallet</a>
+      <a href={link('/wallet')} class="cta-btn tertiary">Connect Wallet</a>
     </div>
   </div>
   
   <div class="mtx-links">
     <h4 style="color:var(--theme-primary); margin-bottom: 10px;">Learn More About MTX:</h4>
     <ul>
-      <li><a href="/docs/mtx-whitepaper">MTX Whitepaper</a></li>
-      <li><a href="/docs/mtx-tokenomics">MTX Tokenomics</a></li>
-      <li><a href="/docs/dao-governance">DAO Governance</a></li>
-      <li><a href="/docs/disclaimer">Disclaimer</a></li>
+      <li><a href={link('/docs/mtx-whitepaper')}>MTX Whitepaper</a></li>
+      <li><a href={link('/docs/mtx-tokenomics')}>MTX Tokenomics</a></li>
+      <li><a href={link('/docs/dao-governance')}>DAO Governance</a></li>
+      <li><a href={link('/docs/disclaimer')}>Disclaimer</a></li>
     </ul>
   </div>
 </Panel>

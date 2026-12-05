@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import type { Game, GameCategory } from '../data/games';
 
 interface Props {
@@ -42,7 +43,7 @@ const categoryLabel: Record<GameCategory, string> = {
     <div class="card-actions">
       {game.playUrl ? (
         <a
-          href={`/games/play/${game.slug}`}
+          href={link(`/games/play/${game.slug}`)}
           class="play-btn"
           aria-label={`Play ${game.name}`}
         >

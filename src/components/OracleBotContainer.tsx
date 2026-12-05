@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { stripBase } from '../utils/site';
 import {
   buildBotAnswer,
   getGreeting,
@@ -29,7 +30,7 @@ export default function OracleBotContainer() {
   const persona = mode === 'profit' ? 'PROFIT CONCIERGE' : 'ORACLE CONCIERGE';
 
   useEffect(() => {
-    if (typeof window !== 'undefined') setPath(window.location.pathname);
+    if (typeof window !== 'undefined') setPath(stripBase(window.location.pathname));
   }, []);
 
   useEffect(() => {

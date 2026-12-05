@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import type { Tables } from "../../supabase/types.ts";
 
 interface Props {
@@ -12,11 +13,11 @@ const { framework } = Astro.props;
   <td class="text-xl font-bold">{framework.name}</td>
   <td>
     <img
-      src={`/images/${framework.logo}`}
+      src={link(`/images/${framework.logo}`)}
       class="w-32"
       alt={framework.name}
     />
   </td>
   <td>{framework.likes} like{framework.likes === 1 ? "" : "s"}</td>
-  <td><a href={`/frameworks/${framework.id}`} class="underline">Learn more &rarr;</a></td>
+  <td><a href={link(`/frameworks/${framework.id}`)} class="underline">Learn more &rarr;</a></td>
 </tr>

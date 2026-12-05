@@ -19,6 +19,7 @@ import {
   type BetStatus,
   type SlotsBetStatus,
 } from '../utils/casinoBet';
+import { link } from '../utils/site';
 import { Casino } from '../config/casino';
 
 // Deployed MTX token contract address and ABI
@@ -150,7 +151,7 @@ export default function CasinoGameWrapper({ game, children }: CasinoGameWrapperP
         <p className="text-gray-300">
           This game isn't live yet — Dice and Slots are the casino games with on-chain outcomes. Blackjack, Roulette, Mines and Plinko arrive as their outcomes move on-chain.
         </p>
-        <a href="/games/casino/dice" className="inline-block mt-4 text-green-400 underline">
+        <a href={link('/games/casino/dice')} className="inline-block mt-4 text-green-400 underline">
           Play Dice
         </a>
       </div>

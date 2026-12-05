@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { link } from '../utils/site';
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  HYPOTHETICAL CALCULATOR — ILLUSTRATION ONLY
@@ -262,7 +263,7 @@ const MoneyPrinter: React.FC = () => {
     const base =
       typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}`
-        : '/money-printer';
+        : link('/money-printer');
     const params = new URLSearchParams({
       amount: String(amount),
       rate: String(hypotheticalRate),

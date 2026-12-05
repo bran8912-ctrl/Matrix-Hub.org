@@ -15,6 +15,7 @@ import {
   hasInjectedWallet,
   WALLET_DIRECT_HINT,
 } from '../lib/connectWallet';
+import { link } from '../utils/site';
 
 // Deployed MTX token contract address and ABI
 const MTX_TOKEN_ADDRESS = MTX.address;
@@ -392,7 +393,7 @@ const WalletConnect: React.FC<WalletConnectProps> = ({ onWalletChange }) => {
             {MTX.isDeployed && (
               <a
                 data-tour="wallet-buy-link"
-                href="/buy-mtx"
+                href={link('/buy-mtx')}
                 style={{
                   padding: '0.25rem 0.75rem',
                   fontSize: '0.875rem',

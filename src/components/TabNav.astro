@@ -85,7 +85,7 @@ const currentPath = Astro.url.pathname;
   }
 
   .tab-nav-container {
-    max-width: 1152px;
+    max-width: min(1760px, calc(100vw - 2rem));
     margin: 0 auto;
     padding: 0 1rem;
     position: relative;
@@ -159,7 +159,7 @@ const currentPath = Astro.url.pathname;
   }
 
   /* Compaction below full-HD widths so all 14 tabs stay reachable */
-  @media (max-width: 1600px) and (min-width: 769px) {
+  @media (min-width: 769px) {
     .tab-list {
       gap: 0.2rem;
     }
@@ -174,6 +174,7 @@ const currentPath = Astro.url.pathname;
 
   .tab-item {
     position: relative;
+    flex-shrink: 0;
   }
 
   /* Tab links (single pages) */

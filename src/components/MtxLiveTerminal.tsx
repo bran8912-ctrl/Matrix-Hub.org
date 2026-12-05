@@ -5,6 +5,7 @@ import {
   scanUrl,
   type TerminalSnapshot,
 } from '../lib/mtxTerminal';
+import { link } from '../utils/site';
 
 // MTX Live Terminal — homepage panel (graduated from the MTX Live Terminal
 // Space, Nov 17). Placement: directly under the homepage hero. Every figure
@@ -215,7 +216,7 @@ export default function MtxLiveTerminal() {
           <strong>not</strong> MTX — never buy it. The only real MTX is{' '}
           <span className="break-all">{TERMINAL_CONTRACTS.mtx}</span>. Check
           any address first on our{' '}
-          <a href="/security" className="underline hover:text-yellow-100">
+          <a href={link('/security')} className="underline hover:text-yellow-100">
             Security &amp; Proof page
           </a>
           .
@@ -225,7 +226,7 @@ export default function MtxLiveTerminal() {
         <p className="mt-3 text-center text-xs text-gray-500">
           MTX is a utility token. This panel shows facts and sources — it
           makes no price, return or liquidity claims.{' '}
-          <a href="/security" className="text-green-500 underline decoration-dotted hover:text-green-300">
+          <a href={link('/security')} className="text-green-500 underline decoration-dotted hover:text-green-300">
             Full proof, contract list and honest gaps →
           </a>
         </p>

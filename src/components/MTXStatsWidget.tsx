@@ -4,6 +4,7 @@ import {
   fetchTerminalSnapshot,
   type TerminalSnapshot,
 } from '../lib/mtxTerminal';
+import { link } from '../utils/site';
 
 interface MTXStatsWidgetProps {
   compact?: boolean;
@@ -224,7 +225,7 @@ const MTXStatsWidget: React.FC<MTXStatsWidgetProps> = ({
             {snapshot.blockNumber !== null &&
               ` · block ${snapshot.blockNumber.toLocaleString('en-US')}`}
             {' · '}
-            <a href="/security" style={{ color: '#00ff99' }}>
+            <a href={link('/security')} style={{ color: '#00ff99' }}>
               verify on /security
             </a>
           </div>
@@ -256,7 +257,7 @@ const MTXStatsWidget: React.FC<MTXStatsWidgetProps> = ({
                 Contract ↗
               </a>
               <a
-                href="/buy-mtx"
+                href={link('/buy-mtx')}
                 style={{
                   color: '#FF007A',
                   textDecoration: 'none',

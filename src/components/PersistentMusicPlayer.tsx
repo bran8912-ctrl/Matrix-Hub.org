@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { link } from '../utils/site';
 
 interface Track {
   title: string;
@@ -483,7 +484,7 @@ export default function PersistentMusicPlayer() {
       title: track.title,
       artist: track.artist,
       album: 'Matrix Hub Playlist',
-      artwork: [{ src: '/favicon.ico', sizes: '96x96', type: 'image/x-icon' }],
+      artwork: [{ src: link('/favicon.ico'), sizes: '96x96', type: 'image/x-icon' }],
     });
 
     // Route through handleEnable/handlePlay so AudioContext is initialised/resumed

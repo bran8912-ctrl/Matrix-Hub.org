@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Panel from './Panel.astro';
 import { MTX } from '../config/mtx';
 import { Casino } from '../config/casino';
@@ -56,11 +57,11 @@ const casinoDeployed = Casino.isFullyDeployed;
   <div class="casino-links">
     <h4 style="color:var(--theme-primary); margin-bottom: 10px;">Learn More:</h4>
     <ul>
-      <li><a href="/docs/casino-architecture">Casino Architecture</a></li>
-      <li><a href="/docs/casino-games">Casino Games</a></li>
-      <li><a href="/docs/casino-game-math">Casino Game Math</a></li>
-      <li><a href="/docs/provably-fair-system">Provably Fair System</a></li>
-      <li><a href="/docs/responsible-play">Responsible Play</a></li>
+      <li><a href={link('/docs/casino-architecture')}>Casino Architecture</a></li>
+      <li><a href={link('/docs/casino-games')}>Casino Games</a></li>
+      <li><a href={link('/docs/casino-game-math')}>Casino Game Math</a></li>
+      <li><a href={link('/docs/provably-fair-system')}>Provably Fair System</a></li>
+      <li><a href={link('/docs/responsible-play')}>Responsible Play</a></li>
     </ul>
   </div>
 </Panel>
