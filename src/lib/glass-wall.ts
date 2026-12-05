@@ -1,3 +1,5 @@
+import { link } from '../utils/site';
+
 // The Glass Wall — Clubhouse Phase 2, the live transparency room.
 //
 // This room's whole job is to show real numbers or say it couldn't.
@@ -54,7 +56,7 @@ export function buildReceipts(
       label: 'contracts verified',
       value: `${VERIFIED_CONTRACT_COUNT} on PolygonScan`,
       tone: 'green',
-      href: '/security',
+      href: link('/security'),
     },
   ];
   if (!snap) return badges;

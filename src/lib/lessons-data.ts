@@ -90,7 +90,7 @@ export const LESSONS: Lesson[] = [
           'How to check everything yourself',
           'How to stay safe',
         ],
-        callout: 'Start here any time: matrix-hub.org/security — the proof page every lesson points back to.',
+        callout: 'Start here any time: bran8912-ctrl.github.io/Matrix-Hub.org/security — the proof page every lesson points back to.',
       },
     ],
     quiz: [
@@ -133,7 +133,7 @@ export const LESSONS: Lesson[] = [
       {
         heading: 'Check it yourself — 3 steps',
         bullets: [
-          '1. Go to matrix-hub.org/security',
+          '1. Go to bran8912-ctrl.github.io/Matrix-Hub.org/security',
           '2. Compare the address there, character by character, with the address in front of you',
           '3. If even one character is different, it is not the same contract — stop',
         ],
@@ -166,7 +166,7 @@ export const LESSONS: Lesson[] = [
           'A comment under a post',
         ],
         answerIndex: 1,
-        why: 'Bookmark matrix-hub.org/security — it is the proof page every lesson and post points to.',
+        why: 'Bookmark bran8912-ctrl.github.io/Matrix-Hub.org/security — it is the proof page every lesson and post points to.',
       },
     ],
   },
@@ -180,7 +180,7 @@ export const LESSONS: Lesson[] = [
       {
         heading: 'Where new MTX come from',
         paragraphs: [
-          'How do new MTX come into existence? Through a direct mint on matrix-hub.org.',
+          'How do new MTX come into existence? Through a direct mint on bran8912-ctrl.github.io/Matrix-Hub.org.',
         ],
       },
       {
@@ -234,7 +234,7 @@ export const LESSONS: Lesson[] = [
       {
         heading: 'Step by step',
         bullets: [
-          '1. Open matrix-hub.org and go to the Buy / Mint page',
+          '1. Open bran8912-ctrl.github.io/Matrix-Hub.org and go to the Buy / Mint page',
           '2. Connect your own wallet',
           '3. Make sure you have POL in that wallet — POL is what you mint with',
           '4. Enter the amount, review it in your wallet, and confirm only if it matches what you expected',
@@ -300,7 +300,7 @@ export const LESSONS: Lesson[] = [
         paragraphs: [
           "Non-custodial is a trade-off we chose on purpose: you stay in control, and we stay unable to touch what's yours.",
         ],
-        callout: 'Start here any time: matrix-hub.org/security — the proof page every lesson points back to.',
+        callout: 'Start here any time: bran8912-ctrl.github.io/Matrix-Hub.org/security — the proof page every lesson points back to.',
       },
     ],
     quiz: [
@@ -353,7 +353,7 @@ export const LESSONS: Lesson[] = [
         paragraphs: [
           'Please read the /sell-mtx page fully before you try a swap, and start with a very small test amount if you do.',
         ],
-        callout: 'The page: matrix-hub.org/sell-mtx — every step, in order.',
+        callout: 'The page: bran8912-ctrl.github.io/Matrix-Hub.org/sell-mtx — every step, in order.',
       },
     ],
     quiz: [
@@ -401,7 +401,7 @@ export const LESSONS: Lesson[] = [
         bullets: [
           '1. The team will never ask for your seed phrase. Anyone who does is not us',
           '2. There is no "send tokens to verify your wallet" step. It does not exist',
-          '3. Always compare any address with the real one on matrix-hub.org/security before you do anything',
+          '3. Always compare any address with the real one on bran8912-ctrl.github.io/Matrix-Hub.org/security before you do anything',
         ],
       },
       {
@@ -458,7 +458,7 @@ export const LESSONS: Lesson[] = [
         paragraphs: [
           "All 5 project contracts are verified this way. You don't have to take our word for how a contract behaves — you, or anyone you trust who reads code, can look.",
         ],
-        callout: 'Start at matrix-hub.org/security and follow the links yourself.',
+        callout: 'Start at bran8912-ctrl.github.io/Matrix-Hub.org/security and follow the links yourself.',
       },
       {
         heading: 'What verified does NOT mean',
@@ -522,7 +522,7 @@ export const LESSONS: Lesson[] = [
           'Start with a very small test amount if you swap',
           'Read the /sell-mtx page fully before you try a swap',
         ],
-        callout: 'None of this is hidden: the pool size and every step are on matrix-hub.org/sell-mtx and /security.',
+        callout: 'None of this is hidden: the pool size and every step are on bran8912-ctrl.github.io/Matrix-Hub.org/sell-mtx and bran8912-ctrl.github.io/Matrix-Hub.org/security.',
       },
     ],
     quiz: [
@@ -580,7 +580,7 @@ export const LESSONS: Lesson[] = [
           'So the supply number moves only when someone mints — and it can never move past the cap. This lesson states what exists now and what the limit is; it makes no forecast about what the numbers will look like later.',
         ],
         callout:
-          'Check both numbers yourself, any time: the supply and the cap are readable on the contract on PolygonScan, linked from matrix-hub.org/security.',
+          'Check both numbers yourself, any time: the supply and the cap are readable on the contract on PolygonScan, linked from bran8912-ctrl.github.io/Matrix-Hub.org/security.',
       },
     ],
     quiz: [
@@ -699,7 +699,7 @@ export const LESSONS: Lesson[] = [
         ],
         mono: '3,600 seconds (1 hour)',
         callout:
-          'Full stake back, after 1 hour, operator-run — and when any bet becomes refundable is readable on the contract itself, linked from matrix-hub.org/security.',
+          'Full stake back, after 1 hour, operator-run — and when any bet becomes refundable is readable on the contract itself, linked from bran8912-ctrl.github.io/Matrix-Hub.org/security.',
       },
     ],
     quiz: [
@@ -760,7 +760,7 @@ export const LESSONS: Lesson[] = [
         ],
         mono: '1 POL + 1,000 MTX',
         callout:
-          'Every gap in this lesson is on matrix-hub.org/security — check there any time, and hold us to updating it as things change.',
+          'Every gap in this lesson is on bran8912-ctrl.github.io/Matrix-Hub.org/security — check there any time, and hold us to updating it as things change.',
       },
     ],
     quiz: [

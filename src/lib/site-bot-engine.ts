@@ -1,4 +1,5 @@
 // Matrix Hub shared bot engine — static-safe, local-first, no network calls.
+import { stripBase } from '../utils/site';
 
 export type BotMode = 'oracle' | 'profit';
 
@@ -279,7 +280,9 @@ export function writeBotMemory(roomId: string, q: string, topic: string): void {
 const PROFIT_PATHS = ['/affiliates', '/money-printer', '/tools', '/useful-tools', '/projects', '/content-feed'];
 
 export function getModeForPath(path = ''): BotMode {
-  return PROFIT_PATHS.some((p) => path.startsWith(p)) ? 'profit' : 'oracle';
+  // Live pathname carries the deploy base (/Matrix-Hub.org/...) — strip it
+  // before matching, or profit pages never match on the subpath address.
+  return PROFIT_PATHS.some((p) => stripBase(path).startsWith(p)) ? 'profit' : 'oracle';
 }
 
 // ── mission profiles ──
@@ -376,7 +379,7 @@ const MISSION_ROUTES: Array<[string[], string]> = [
 ];
 
 export function getMissionForPath(path = ''): Mission {
-  const clean = path.split(/[?#]/)[0].toLowerCase();
+  const clean = stripBase(path).split(/[?#]/)[0].toLowerCase();
   for (const [prefixes, id] of MISSION_ROUTES) {
     if (prefixes.some((p) => clean === p || clean.startsWith(`${p}/`) || clean.startsWith(`${p}-`) || clean === `${p}.html`)) {
       return MISSIONS[id];

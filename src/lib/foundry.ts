@@ -1,3 +1,5 @@
+import { link } from '../utils/site';
+
 // The Clubhouse — Phase 3 shared lib (Reel Foundry trial studio + MTX 101
 // Classroom).
 //
@@ -213,7 +215,7 @@ export const WHISPER_MODEL_URLS = [
   `/foundry/whisper/${WHISPER_MODEL_NAME}`,
   `https://huggingface.co/ggerganov/whisper.cpp/resolve/main/${WHISPER_MODEL_NAME}`,
 ];
-export const WHISPER_RUNTIME_URL = '/clubhouse/studio/libwhisper.js';
+export const WHISPER_RUNTIME_URL = link('/clubhouse/studio/libwhisper.js');
 export const WHISPER_SAMPLE_RATE = 16000;
 
 export type WhisperPhase =
@@ -433,7 +435,7 @@ export function enableCrossOriginIsolation(): void {
   }
   sessionStorage.setItem('mh_foundry_coi_attempt', '1');
   const script = document.createElement('script');
-  script.src = '/clubhouse/studio/coi-serviceworker.js';
+  script.src = link('/clubhouse/studio/coi-serviceworker.js');
   document.head.appendChild(script);
 }
 

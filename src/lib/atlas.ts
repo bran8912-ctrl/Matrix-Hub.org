@@ -1,3 +1,5 @@
+import { link } from '../utils/site';
+
 // Quest Atlas — map data and rules for the Clubhouse's playable front door.
 //
 // The map is generated programmatically (paths, plaza, scatter) from the
@@ -47,7 +49,7 @@ export const BUILDINGS: Building[] = [
     sign: "PROVING GROUND",
     blurb:
       "Hands-on MTX training: spot the fake contract, watch a mint happen, read a verified contract like a pro.",
-    href: "/proving-ground/",
+    href: link("/proving-ground/"),
     enterLabel: "Enter the Proving Ground",
     rect: { x: 2, y: 14, w: 5, h: 6 },
     doorTile: { x: 7, y: 17 },
@@ -60,7 +62,7 @@ export const BUILDINGS: Building[] = [
     sign: "CASINO",
     blurb:
       "Dice is live for MTX on Polygon today; the other games are still in testnet development.",
-    href: "/games/casino/",
+    href: link("/games/casino/"),
     enterLabel: "Enter the Casino",
     rect: { x: 39, y: 14, w: 5, h: 6 },
     doorTile: { x: 38, y: 17 },
@@ -73,7 +75,7 @@ export const BUILDINGS: Building[] = [
     sign: "GLASS WALL",
     blurb:
       "The Clubhouse's transparency room: live chain reads, site status and receipts — shown, not asserted.",
-    href: "/clubhouse/glass-wall",
+    href: link("/clubhouse/glass-wall"),
     enterLabel: "Enter the Glass Wall",
     rect: { x: 3, y: 3, w: 6, h: 5 },
     doorTile: { x: 5, y: 8 },
@@ -86,7 +88,7 @@ export const BUILDINGS: Building[] = [
     sign: "CLASSROOM",
     blurb:
       "The MTX 101 lesson series as decks you can flip through in order, at your own pace.",
-    href: "/clubhouse/classroom",
+    href: link("/clubhouse/classroom"),
     enterLabel: "Enter the Classroom",
     rect: { x: 17, y: 3, w: 5, h: 5 },
     doorTile: { x: 19, y: 8 },
@@ -99,7 +101,7 @@ export const BUILDINGS: Building[] = [
     sign: "STUDIO",
     blurb:
       "The Video Studio's trial room: the reel tools running in your browser, on your own device.",
-    href: "/clubhouse/studio",
+    href: link("/clubhouse/studio"),
     enterLabel: "Enter the Studio Room",
     rect: { x: 37, y: 3, w: 6, h: 5 },
     doorTile: { x: 39, y: 8 },
@@ -111,7 +113,7 @@ export const BUILDINGS: Building[] = [
     name: "The Academy",
     sign: "ACADEMY",
     blurb: "MPL Coach and the Shipfitter Academy — structured lessons with a coach's eye on your game.",
-    href: "/academy/",
+    href: link("/academy/"),
     enterLabel: "Enter the Academy",
     rect: { x: 2, y: 26, w: 5, h: 5 },
     doorTile: { x: 7, y: 28 },
@@ -123,7 +125,7 @@ export const BUILDINGS: Building[] = [
     name: "Video Studio",
     sign: "VIDEO STUDIO",
     blurb: "Short ads, product videos and short movie scenes — the studio's order desk and price list.",
-    href: "/video-studio/",
+    href: link("/video-studio/"),
     enterLabel: "Enter the Video Studio",
     rect: { x: 39, y: 26, w: 5, h: 5 },
     doorTile: { x: 38, y: 28 },
@@ -136,7 +138,7 @@ export const BUILDINGS: Building[] = [
     sign: "DAILY DROP",
     blurb:
       "A fresh Spot-the-Fake challenge every day — the Drop opens with the Clubhouse core. Until then, this kiosk takes you straight to the trainer it runs on.",
-    href: "/proving-ground/spot-the-fake/",
+    href: link("/proving-ground/spot-the-fake/"),
     enterLabel: "Train at Spot the Fake",
     rect: { x: 18, y: 26, w: 4, h: 3 },
     doorTile: { x: 19, y: 25 },
