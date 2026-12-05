@@ -9,6 +9,7 @@ import {
   saveProgress,
   scanUrl,
 } from '../../lib/proving-ground';
+import { link } from '../../utils/site';
 
 // Read a Contract Like a Pro — a guided verification walk.
 //
@@ -43,7 +44,7 @@ const STEPS: Step[] = [
         address every step below checks.
       </>
     ),
-    linkHref: '/security',
+    linkHref: link('/security'),
     linkLabel: 'Open /security',
     external: false,
   },
@@ -225,13 +226,13 @@ export default function VerifyWalk() {
             flagged page looks like — that five-minute habit is the difference
             between trusting a screenshot and checking the chain yourself.
             Every contract address lives on{' '}
-            <a href="/security" className="text-green-400 hover:underline">
+            <a href={link('/security')} className="text-green-400 hover:underline">
               /security
             </a>
             .
           </p>
           <a
-            href="/proving-ground"
+            href={link('/proving-ground')}
             className="inline-block bg-green-500 hover:bg-green-400 text-black font-bold px-6 py-3 rounded-lg"
           >
             Back to the Proving Ground

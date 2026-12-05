@@ -5,6 +5,7 @@ import {
   resetProgress,
   type ProvingGroundProgress,
 } from '../../lib/proving-ground';
+import { link } from '../../utils/site';
 
 // The Proving Ground landing island: module cards with device-local
 // progress, an overall completion state, and a share-to-Telegram link.
@@ -27,7 +28,7 @@ const MODULES: ModuleInfo[] = [
     key: 'spot',
     step: 'Module 1',
     title: 'Spot the Fake',
-    href: '/proving-ground/spot-the-fake',
+    href: link('/proving-ground/spot-the-fake'),
     blurb:
       'The address-check trainer. Ten contract addresses, one at a time — rule each REAL or FAKE against the one true MTX contract, and see the changed characters lit up after every answer. A Hard mode waits on the trainer: fewer real cards, only the nastiest lookalikes, pass mark 9/10. An optional timed mode puts 15 seconds on each card — run out and the card counts as a miss, like an address you never finished checking.',
     minutes: 'About 3 minutes',
@@ -44,7 +45,7 @@ const MODULES: ModuleInfo[] = [
     key: 'mint',
     step: 'Module 2',
     title: 'How a Mint Works',
-    href: '/proving-ground/how-a-mint-works',
+    href: link('/proving-ground/how-a-mint-works'),
     blurb:
       'A guided simulation of the direct mint — POL in, MTX minted straight into your own wallet — animated step by step at the live mint rate read from the contract. Simulation only: nothing is signed and nothing moves.',
     minutes: 'About 2 minutes',
@@ -54,7 +55,7 @@ const MODULES: ModuleInfo[] = [
     key: 'verify',
     step: 'Module 3',
     title: 'Read a Contract Like a Pro',
-    href: '/proving-ground/verify-like-a-pro',
+    href: link('/proving-ground/verify-like-a-pro'),
     blurb:
       'A five-step guided walk on the real PolygonScan pages: verified source, supply and hard cap, who controls the contract — and what a flagged fake’s page looks like, so you recognise one on sight.',
     minutes: 'About 5 minutes',
@@ -187,7 +188,7 @@ export default function ProvingGroundHome() {
               Follow MTX 101 on Telegram ↗
             </a>
             <a
-              href="/security"
+              href={link('/security')}
               className="bg-gray-700 hover:bg-gray-600 text-white font-bold px-6 py-3 rounded-lg"
             >
               Re-read the proof page

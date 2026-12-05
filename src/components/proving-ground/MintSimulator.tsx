@@ -6,6 +6,7 @@ import {
   readMintRate,
   saveProgress,
 } from '../../lib/proving-ground';
+import { link } from '../../utils/site';
 
 // How a Mint Works — a guided SIMULATION of the direct mint.
 //
@@ -135,7 +136,7 @@ export default function MintSimulator() {
             </span>
             The mint rate could not be read from any endpoint just now, so
             this simulation uses the rate published on{' '}
-            <a href="/security" className="text-green-400 hover:underline">
+            <a href={link('/security')} className="text-green-400 hover:underline">
               /security
             </a>
             :{' '}
@@ -289,7 +290,7 @@ export default function MintSimulator() {
           </p>
           <div className="flex gap-4 flex-wrap">
             <a
-              href="/buy-mtx"
+              href={link('/buy-mtx')}
               className="bg-green-500 hover:bg-green-400 text-black font-bold px-6 py-3 rounded-lg"
             >
               See the real mint page →
@@ -301,7 +302,7 @@ export default function MintSimulator() {
               Run it again
             </button>
             <a
-              href="/proving-ground"
+              href={link('/proving-ground')}
               className="bg-gray-700 hover:bg-gray-600 text-white font-bold px-6 py-3 rounded-lg"
             >
               Back to the Proving Ground

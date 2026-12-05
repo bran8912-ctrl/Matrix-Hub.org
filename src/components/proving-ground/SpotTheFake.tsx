@@ -13,6 +13,7 @@ import {
   type SpotProgress,
   type TrainerCard,
 } from '../../lib/proving-ground';
+import { link } from '../../utils/site';
 
 // Spot the Fake — the address-check trainer.
 //
@@ -317,7 +318,7 @@ export default function SpotTheFake() {
       <div className="bg-gray-800 border border-green-500/40 rounded-lg p-4 mb-6">
         <span className="text-gray-400 text-sm block mb-1">
           Your reference — the real MTX contract, from the{' '}
-          <a href="/security" className="text-green-400 hover:underline">
+          <a href={link('/security')} className="text-green-400 hover:underline">
             /security
           </a>{' '}
           page
@@ -587,7 +588,7 @@ export default function SpotTheFake() {
               <p className="text-gray-300 mb-6">
                 That is the whole habit: never trust an address from a post or
                 a message. Compare it, character by character, with the one on{' '}
-                <a href="/security" className="text-green-400 hover:underline">
+                <a href={link('/security')} className="text-green-400 hover:underline">
                   /security
                 </a>
                 . One character different = stop.
@@ -614,7 +615,7 @@ export default function SpotTheFake() {
               Run it again
             </button>
             <a
-              href="/proving-ground"
+              href={link('/proving-ground')}
               className="bg-gray-700 hover:bg-gray-600 text-white font-bold px-6 py-3 rounded-lg"
             >
               Back to the Proving Ground
