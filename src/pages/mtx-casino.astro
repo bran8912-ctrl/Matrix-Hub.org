@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 
 export const prerender = true;
@@ -12,7 +13,7 @@ export const navCategory = "casino";
     <h1 class="text-3xl font-bold mb-4">MTX Casino</h1>
     <p class="mb-4">
       This page has moved. Visit the
-      <a href="/games/casino/" class="underline">casino games hub</a> — Dice is
+      <a href={link('/games/casino/')} class="underline">casino games hub</a> — Dice is
       live on Polygon, and the other games are labelled there as their
       outcomes move on-chain.
     </p>

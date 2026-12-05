@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 import ReferralCodeEntry from "../components/ReferralCodeEntry.astro";
 import MtxLiveTerminal from "../components/MtxLiveTerminal.tsx";
@@ -22,7 +23,7 @@ export const navExclude = true;
           Wonderland, and I show you how deep the rabbit hole goes.
         </p>
         <div class="pills">
-          <a href="/home" class="pill pill-blue">
+          <a href={link('/home')} class="pill pill-blue">
             <span class="pill-icon">💊</span>
             <span>Blue Pill</span>
             <span class="pill-sub">Take me home</span>
@@ -128,51 +129,51 @@ export const navExclude = true;
           <p class="section-subtitle">Browser games, instant play, 100% free.</p>
         </div>
         <div class="games-grid">
-          <a href="/games/matrix-rain/" class="game-card">
+          <a href={link('/games/matrix-rain/')} class="game-card">
             <span class="gc-icon">🌧️</span>
             <span class="gc-name">Digital Rain</span>
             <span class="gc-tag">interactive matrix</span>
           </a>
-          <a href="/games/hacking-simulator/" class="game-card">
+          <a href={link('/games/hacking-simulator/')} class="game-card">
             <span class="gc-icon">💻</span>
             <span class="gc-name">Hacking Simulator</span>
             <span class="gc-tag">hack the mainframe</span>
           </a>
-          <a href="/games/bullet-dodge/" class="game-card">
+          <a href={link('/games/bullet-dodge/')} class="game-card">
             <span class="gc-icon">🎯</span>
             <span class="gc-name">Bullet Time</span>
             <span class="gc-tag">dodge the bullets</span>
           </a>
-          <a href="/games/memory-game/" class="game-card">
+          <a href={link('/games/memory-game/')} class="game-card">
             <span class="gc-icon">🧩</span>
             <span class="gc-name">Memory Protocol</span>
             <span class="gc-tag">test your mind</span>
           </a>
-          <a href="/games/cyber-snake/" class="game-card">
+          <a href={link('/games/cyber-snake/')} class="game-card">
             <span class="gc-icon">🐍</span>
             <span class="gc-name">Cyber Snake</span>
             <span class="gc-tag">classic snake, cyber style</span>
           </a>
-          <a href="/games/code-breaker/" class="game-card">
+          <a href={link('/games/code-breaker/')} class="game-card">
             <span class="gc-icon">🔐</span>
             <span class="gc-name">Code Breaker</span>
             <span class="gc-tag">crack the code</span>
           </a>
-          <a href="/games/neos-training/" class="game-card">
+          <a href={link('/games/neos-training/')} class="game-card">
             <span class="gc-icon">🥋</span>
             <span class="gc-name">Neo's Training</span>
             <span class="gc-tag">train like the one</span>
           </a>
-          <a href="/games/casino" class="game-card casino-card">
+          <a href={link('/games/casino')} class="game-card casino-card">
             <span class="gc-icon">🎰</span>
             <span class="gc-name">MTX Casino Games</span>
             <span class="gc-tag">slots · blackjack · roulette · dice · more</span>
           </a>
         </div>
         <div class="cta-row">
-          <a href="/home" class="cta-btn cta-primary">⚡ Enter The Hub</a>
-          <a href="/games" class="cta-btn cta-secondary">All Games</a>
-          <a href="/games/casino" class="cta-btn cta-gold">Casino Games</a>
+          <a href={link('/home')} class="cta-btn cta-primary">⚡ Enter The Hub</a>
+          <a href={link('/games')} class="cta-btn cta-secondary">All Games</a>
+          <a href={link('/games/casino')} class="cta-btn cta-gold">Casino Games</a>
         </div>
       </div>
     </section>

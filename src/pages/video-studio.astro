@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 import { LEAD_INTAKE_URL } from "../config/intake";
 
@@ -54,8 +55,8 @@ const STEPS = [
       <p class="hint center">Demo videos below are AI-generated samples for a fictional business. Your video is made to order after we confirm your brief.</p>
       <div class="demo-grid">
         <figure class="demo-card">
-          <video controls preload="metadata" poster="/demos/sample-reel-03.jpg" playsinline>
-            <source src="/demos/sample-reel-03.mp4" type="video/mp4" />
+          <video controls preload="metadata" poster={link('/demos/sample-reel-03.jpg')} playsinline>
+            <source src={link('/demos/sample-reel-03.mp4')} type="video/mp4" />
             Your browser does not support embedded video.
           </video>
           <figcaption>
@@ -65,8 +66,8 @@ const STEPS = [
           </figcaption>
         </figure>
         <figure class="demo-card">
-          <video controls preload="metadata" poster="/demos/sample-reel-02.jpg" playsinline>
-            <source src="/demos/sample-reel-02.mp4" type="video/mp4" />
+          <video controls preload="metadata" poster={link('/demos/sample-reel-02.jpg')} playsinline>
+            <source src={link('/demos/sample-reel-02.mp4')} type="video/mp4" />
             Your browser does not support embedded video.
           </video>
           <figcaption>
@@ -75,7 +76,7 @@ const STEPS = [
           </figcaption>
         </figure>
       </div>
-      <p class="hint center">Want to sketch your own first? <a class="inline-link" href="/video">Try the generator / request a custom video →</a></p>
+      <p class="hint center">Want to sketch your own first? <a class="inline-link" href={link('/video')}>Try the generator / request a custom video →</a></p>
     </section>
 
     <section>
@@ -172,11 +173,14 @@ const STEPS = [
 
     function refresh() {
       var p = currentPackage();
-      amountEl.textContent = '$' + p.price + ' ' + CURRENCY;
+      // Orders of $100+ start with a 50% deposit (page promise); under $100 is paid in full.
+      // The PayPal button AND the displayed amount must both be the amount actually charged.
+      var payAmount = p.price >= 100 ? p.price / 2 : p.price;
+      amountEl.textContent = '$' + payAmount.toFixed(2) + ' ' + CURRENCY + (p.price >= 100 ? ' (50% deposit)' : '');
       var href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick' +
         '&business=' + encodeURIComponent(PAYPAL_EMAIL) +
-        '&item_name=' + encodeURIComponent('Matrix Hub Video Studio — ' + p.tier) +
-        '&amount=' + encodeURIComponent(p.price.toFixed(2)) +
+        '&item_name=' + encodeURIComponent('Matrix Hub Video Studio — ' + p.tier + (p.price >= 100 ? ' (50% deposit)' : '')) +
+        '&amount=' + encodeURIComponent(payAmount.toFixed(2)) +
         '&currency_code=' + encodeURIComponent(CURRENCY);
       paypalBtn.setAttribute('href', href);
     }

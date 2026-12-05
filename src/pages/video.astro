@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 
 export const prerender = true;
@@ -31,7 +32,7 @@ const PIPELINE = [
         Build a storyboard below in your browser, then request the finished video from our studio.
       </p>
       <p class="disclosure-note">All videos from this studio are AI-generated and are labelled as such.</p>
-      <p class="disclosure-note"><a href="/video-studio" style="color: var(--theme-primary);">For businesses: see live demos, packages, and ordering on the Video Studio page →</a></p>
+      <p class="disclosure-note"><a href={link('/video-studio')} style="color: var(--theme-primary);">For businesses: see live demos, packages, and ordering on the Video Studio page →</a></p>
     </div>
 
     <section class="studio-card">

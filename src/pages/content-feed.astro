@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from '../components/Layout.astro';
 import { readFile, access } from 'fs/promises';
 import { join } from 'path';
@@ -26,7 +27,7 @@ interface FeedData {
 }
 
 // This page demonstrates the content workflow by displaying the public feed
-const feedPath = '/public-feed.json';
+const feedPath = link('/public-feed.json');
 
 // Check if feed exists, otherwise show placeholder
 let feedData: FeedData | null = null;
@@ -202,12 +203,12 @@ try {
             </p>
             <div class="bg-gray-900 rounded-lg p-4 font-mono text-sm overflow-x-auto">
               <div class="text-cyan-400"># Fetch the feed</div>
-              <div class="text-white">curl https://matrix-hub.org/public-feed.json</div>
+              <div class="text-white">curl https://bran8912-ctrl.github.io/Matrix-Hub.org/public-feed.json</div>
               <div class="mt-3 text-cyan-400"># Use in JavaScript</div>
-              <div class="text-white">const feed = await fetch('/public-feed.json').then(r ={'>'} r.json());</div>
+              <div class="text-white">const feed = await fetch('https://bran8912-ctrl.github.io/Matrix-Hub.org/public-feed.json').then(r ={'>'} r.json());</div>
               <div class="mt-3 text-cyan-400"># Access in Python</div>
               <div class="text-white">import requests</div>
-              <div class="text-white">feed = requests.get('https://matrix-hub.org/public-feed.json').json()</div>
+              <div class="text-white">feed = requests.get('https://bran8912-ctrl.github.io/Matrix-Hub.org/public-feed.json').json()</div>
             </div>
           </div>
 

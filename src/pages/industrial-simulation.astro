@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from '../components/Layout.astro';
 import { lessons } from '../data/academy/lessons';
 import '../styles/academy.css';
@@ -22,7 +23,7 @@ export const navCategory = 'academy';
         <div class="simulator-frame-wrap">
           <iframe
             id="factory-simulator"
-            src="/simulations/factory/index.html"
+            src={link('/simulations/factory/index.html')}
             title="Shipfitter steel plate and stiffener training simulator"
             sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             allow="fullscreen; pointer-lock"
@@ -67,11 +68,11 @@ export const navCategory = 'academy';
         <h3>Matching academy lessons</h3>
         <ul>
           {lessons.slice(1).map((lesson) => (
-            <li><a href={`/academy/shipyard-fitup#${lesson.id}`}>{lesson.title}</a></li>
+            <li><a href={link(`/academy/shipyard-fitup#${lesson.id}`)}>{lesson.title}</a></li>
           ))}
-          <li><a href="/academy/shipyard-fitup#hands-on">Hands-on practice and workflow review</a></li>
+          <li><a href={link('/academy/shipyard-fitup#hands-on')}>Hands-on practice and workflow review</a></li>
         </ul>
-        <a class="academy-inline-link" href="/academy">Back to the Academy hub →</a>
+        <a class="academy-inline-link" href={link('/academy')}>Back to the Academy hub →</a>
       </aside>
     </section>
   </div>

@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 import MatrixProfitBot from "../components/MatrixProfitBot.astro";
 import MTXEcosystem from "../components/MTXEcosystem.astro";
@@ -28,7 +29,7 @@ export const navCategory = "home";
   <!-- Referral Program Phase 1: invite strip + code entry (approved design §1) -->
   <section class="invite-strip">
     <p class="invite-strip-text">🤝 Invite a friend, unlock perks</p>
-    <a class="invite-strip-link" href="/wallet#invite">Get your invite link</a>
+    <a class="invite-strip-link" href={link('/wallet#invite')}>Get your invite link</a>
   </section>
   <ReferralCodeEntry />
 
@@ -38,8 +39,8 @@ export const navCategory = "home";
       <h2>From Blueprint to Fit-Up</h2>
       <p>Learn drawing interpretation, measurement transfer, joint preparation, and fit-up checks. Practice the sequence from reference to verification.</p>
       <div class="academy-home-links">
-        <a class="n8n-cta-link" href="/academy">Explore the Academy</a>
-        <a class="n8n-cta-link" href="/industrial-simulation">Open the industrial simulation</a>
+        <a class="n8n-cta-link" href={link('/academy')}>Explore the Academy</a>
+        <a class="n8n-cta-link" href={link('/industrial-simulation')}>Open the industrial simulation</a>
       </div>
       <p class="academy-home-note">Training only—not welder qualification or a substitute for supervised hands-on practice.</p>
     </div>
@@ -53,7 +54,7 @@ export const navCategory = "home";
         Launch workflows, route requests, and connect your site into a real automation layer using the
         self-hostable n8n runtime.
       </p>
-      <a class="n8n-cta-link" href="/projects/n8n">Explore n8n</a>
+      <a class="n8n-cta-link" href={link('/projects/n8n')}>Explore n8n</a>
     </div>
   </section>
 

@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 import { MTX } from "../config/mtx";
 
@@ -174,7 +175,7 @@ const fingerprints = [
         </li>
         <li>
           <strong>Cashing out:</strong> to turn MTX back into POL you swap
-          it on QuickSwap — see <a href="/sell-mtx">Sell / Cash Out MTX</a>.
+          it on QuickSwap — see <a href={link('/sell-mtx')}>Sell / Cash Out MTX</a>.
         </li>
         <li>
           <strong>The pool is small — plainly:</strong> the QuickSwap
@@ -308,7 +309,7 @@ const fingerprints = [
           — so you can see the phishing warning for yourself. Do not buy it.
         </li>
         <li>
-          Cashing out: <a href="/sell-mtx">Sell / Cash Out MTX</a>
+          Cashing out: <a href={link('/sell-mtx')}>Sell / Cash Out MTX</a>
         </li>
       </ul>
     </div>

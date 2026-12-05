@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 import { MTX } from "../config/mtx";
 
@@ -73,14 +74,14 @@ const blockExplorerUrl = MTX.blockExplorerUrl;
           <li><strong>Utility:</strong> Access to casino and premium tools</li>
           <li><strong>Distribution:</strong> Gradual release via POL purchases</li>
         </ul>
-        <a href="/docs/mtx-tokenomics" class="btn-link">View Full Tokenomics →</a>
+        <a href={link('/docs/mtx-tokenomics')} class="btn-link">View Full Tokenomics →</a>
       </div>
 
       <div class="info-card">
         <h2>Quick Actions</h2>
         <div class="actions">
-          <a href="/wallet" class="btn-primary">Connect Wallet</a>
-          <a href="/buy-mtx" class="btn-primary">Buy MTX</a>
+          <a href={link('/wallet')} class="btn-primary">Connect Wallet</a>
+          <a href={link('/buy-mtx')} class="btn-primary">Buy MTX</a>
           {isDeployed ? (
             <a href={blockExplorerUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
               View on Polygonscan →

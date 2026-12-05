@@ -1,4 +1,5 @@
 ---
+import { link } from '../utils/site';
 import Layout from "../components/Layout.astro";
 import Wallet from "../components/Wallet.jsx";
 import LiveChat from "../components/LiveChat.tsx";
@@ -94,7 +95,7 @@ export const navCategory = "casino";
       </p>
       
       <div class="games-link">
-        <a href="/games/casino" class="btn-primary">
+        <a href={link('/games/casino')} class="btn-primary">
           Go to Casino Games
         </a>
       </div>
