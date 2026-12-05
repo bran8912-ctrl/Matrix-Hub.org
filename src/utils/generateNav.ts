@@ -29,6 +29,7 @@
 import fg from 'fast-glob';
 import fs from 'fs';
 import path from 'path';
+import { link } from './site';
 // Note: fileURLToPath is not needed in current implementation
 // import { fileURLToPath } from 'url';
 
@@ -169,8 +170,10 @@ function filePathToUrlPath(filePath: string): string {
   if (!urlPath.startsWith('/')) {
     urlPath = '/' + urlPath;
   }
-  
-  return urlPath;
+
+  // Prefix with the deploy base (/Matrix-Hub.org on GitHub Pages) so nav
+  // links resolve on the subpath address instead of the github.io root.
+  return link(urlPath);
 }
 
 /**
