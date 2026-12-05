@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 import ClassroomHome from "../../components/clubhouse/ClassroomHome";
 
@@ -11,7 +12,7 @@ export const navCategory = "clubhouse";
 <Layout title="MTX 101 Classroom - Matrix Hub">
   <div class="container mx-auto px-4 py-8">
     <p class="mb-2 text-sm text-green-300/80">
-      <a href="/clubhouse" class="hover:text-green-300">← The Clubhouse</a>
+      <a href={link('/clubhouse')} class="hover:text-green-300">← The Clubhouse</a>
     </p>
     <h1 class="text-4xl font-bold mb-4 text-green-400">
       🎓 The MTX 101 Classroom
@@ -25,7 +26,7 @@ export const navCategory = "clubhouse";
       The lessons teach what MTX is, how to check everything yourself, and
       how to stay safe. They are adapted from the approved MTX 101 education
       series, and every fact in them is checked against the public proof
-      pack and the <a href="/security" class="text-green-300 underline">/security</a> page.
+      pack and the <a href={link('/security')} class="text-green-300 underline">/security</a> page.
     </p>
 
     <div
@@ -54,7 +55,7 @@ export const navCategory = "clubhouse";
       </p>
       <p class="text-gray-400 mt-4 text-sm">
         The hands-on companion to these lessons is{' '}
-        <a href="/proving-ground" class="text-green-300 underline">the Proving Ground</a> —
+        <a href={link('/proving-ground')} class="text-green-300 underline">the Proving Ground</a> —
         practice the address check, the mint, and contract verification by doing them.
       </p>
     </div>

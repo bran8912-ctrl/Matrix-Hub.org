@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 
 export const prerender = true;
@@ -8,35 +9,35 @@ export const navCategory = "clubhouse";
 
 const rooms = [
   {
-    href: "/clubhouse/glass-wall",
+    href: link("/clubhouse/glass-wall"),
     icon: "🧊",
     name: "The Glass Wall",
     blurb:
       "The transparency room: MTX supply, the mint rate, the casino reserve and the VRF fuel gauge, read live from Polygon — or shown as failed, never filled in with prose.",
   },
   {
-    href: "/proving-ground",
+    href: link("/proving-ground"),
     icon: "🎯",
     name: "The Proving Ground",
     blurb:
       "The trainer: spot the fake MTX token against the real one, walk a mint step by step, and verify a contract the way a pro would.",
   },
   {
-    href: "/clubhouse/atlas",
+    href: link("/clubhouse/atlas"),
     icon: "🗺️",
     name: "Quest Atlas",
     blurb:
       "A walkable map of the whole project — every building is a door to a real page, and the plaza plinth lights up as you finish the Proving Ground exercises.",
   },
   {
-    href: "/clubhouse/studio",
+    href: link("/clubhouse/studio"),
     icon: "🎬",
     name: "The Reel Foundry — Studio",
     blurb:
       "The Video Studio's trial room: trim a clip, add captions, burn them in and export — the reel tools run entirely on your own device.",
   },
   {
-    href: "/clubhouse/classroom",
+    href: link("/clubhouse/classroom"),
     icon: "📚",
     name: "MTX 101 Classroom",
     blurb:

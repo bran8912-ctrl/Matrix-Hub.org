@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 import ReelFoundry from "../../components/clubhouse/ReelFoundry";
 
@@ -11,7 +12,7 @@ export const navCategory = "clubhouse";
 <Layout title="The Reel Foundry - Trial Studio - Matrix Hub">
   <div class="container mx-auto px-4 py-8">
     <p class="mb-2 text-sm text-green-300/80">
-      <a href="/clubhouse" class="hover:text-green-300">← The Clubhouse</a>
+      <a href={link('/clubhouse')} class="hover:text-green-300">← The Clubhouse</a>
     </p>
     <h1 class="text-4xl font-bold mb-4 text-green-400">
       🎬 The Reel Foundry — Trial Studio
@@ -56,7 +57,7 @@ export const navCategory = "clubhouse";
         page too.
       </p>
       <a
-        href="/video-studio/"
+        href={link('/video-studio/')}
         class="inline-block rounded bg-green-600 px-5 py-2.5 font-semibold text-white hover:bg-green-500"
       >
         See the Video Studio — $49 Short Ad/Reel →

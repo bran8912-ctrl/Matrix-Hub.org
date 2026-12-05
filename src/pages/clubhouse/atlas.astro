@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 import QuestAtlas from "../../components/clubhouse/QuestAtlas";
 import { BUILDINGS } from "../../lib/atlas";
@@ -56,7 +57,7 @@ export const navCategory = "clubhouse";
         <span id="pg-summary-text">
           No Proving Ground record on this device yet — all three modules
           are waiting in
-          <a class="font-semibold text-green-400 underline" href="/proving-ground/">the Proving Ground</a>.
+          <a class="font-semibold text-green-400 underline" href={link('/proving-ground/')}>the Proving Ground</a>.
           Finish one and its medallion lights up on the plaza plinth,
           right here on this device.
         </span>

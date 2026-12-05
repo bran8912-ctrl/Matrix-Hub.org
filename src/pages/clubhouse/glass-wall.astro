@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 import GlassWall from "../../components/clubhouse/GlassWall";
 
@@ -47,7 +48,7 @@ export const navCategory = "clubhouse";
       </h2>
       <p class="text-gray-300 mb-3">
         The chain figures are read live from the same contracts the{' '}
-        <a href="/security" class="text-green-400 hover:underline">
+        <a href={link('/security')} class="text-green-400 hover:underline">
           /security
         </a>{' '}
         page publishes — the real MTX contract, the CasinoReserve,
@@ -62,7 +63,7 @@ export const navCategory = "clubhouse";
       </p>
       <p class="text-gray-300">
         Want to learn the checking skills yourself? The{' '}
-        <a href="/proving-ground/" class="text-green-400 hover:underline">
+        <a href={link('/proving-ground/')} class="text-green-400 hover:underline">
           Proving Ground
         </a>{' '}
         teaches them hands-on — this room is where you come to watch them
