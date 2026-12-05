@@ -1,3 +1,5 @@
+import { link } from '../utils/site';
+
 export type GameCategory = 'game' | 'playground' | 'instrument';
 
 export interface Game {
@@ -21,7 +23,7 @@ export const games: Game[] = [
     tag: 'classic snake, cyber style',
     license: 'MIT',
     gitUrl: 'https://github.com/bran8912-ctrl/Matrix-Hub.org',
-    playUrl: '/games/cyber-snake/',
+    playUrl: link('/games/cyber-snake/'),
     mobile: true,
     desktop: true,
     category: 'game',
@@ -32,7 +34,7 @@ export const games: Game[] = [
     tag: 'dodge the bullets',
     license: 'MIT',
     gitUrl: 'https://github.com/bran8912-ctrl/Matrix-Hub.org',
-    playUrl: '/games/bullet-dodge/',
+    playUrl: link('/games/bullet-dodge/'),
     mobile: true,
     desktop: true,
     category: 'game',
@@ -43,7 +45,7 @@ export const games: Game[] = [
     tag: 'crack the code',
     license: 'MIT',
     gitUrl: 'https://github.com/bran8912-ctrl/Matrix-Hub.org',
-    playUrl: '/games/code-breaker/',
+    playUrl: link('/games/code-breaker/'),
     mobile: true,
     desktop: true,
     category: 'game',
@@ -54,7 +56,7 @@ export const games: Game[] = [
     tag: 'hack the mainframe',
     license: 'MIT',
     gitUrl: 'https://github.com/bran8912-ctrl/Matrix-Hub.org',
-    playUrl: '/games/hacking-simulator/',
+    playUrl: link('/games/hacking-simulator/'),
     mobile: true,
     desktop: true,
     category: 'game',
@@ -65,7 +67,7 @@ export const games: Game[] = [
     tag: 'test your reflexes',
     license: 'MIT',
     gitUrl: 'https://github.com/bran8912-ctrl/Matrix-Hub.org',
-    playUrl: '/games/neos-training/',
+    playUrl: link('/games/neos-training/'),
     mobile: true,
     desktop: true,
     category: 'game',
@@ -76,7 +78,7 @@ export const games: Game[] = [
     tag: 'match the pairs',
     license: 'MIT',
     gitUrl: 'https://github.com/bran8912-ctrl/Matrix-Hub.org',
-    playUrl: '/games/memory-game/',
+    playUrl: link('/games/memory-game/'),
     mobile: true,
     desktop: true,
     category: 'game',
@@ -87,7 +89,7 @@ export const games: Game[] = [
     tag: 'digital waterfall',
     license: 'MIT',
     gitUrl: 'https://github.com/bran8912-ctrl/Matrix-Hub.org',
-    playUrl: '/games/matrix-rain/',
+    playUrl: link('/games/matrix-rain/'),
     mobile: true,
     desktop: true,
     category: 'playground',
