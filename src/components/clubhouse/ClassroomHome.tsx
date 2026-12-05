@@ -6,6 +6,7 @@ import {
   resetClassroomProgress,
   type ClassroomProgress,
 } from '../../lib/foundry';
+import { link } from '../../utils/site';
 
 export default function ClassroomHome() {
   const [progress, setProgress] = useState<ClassroomProgress | null>(null);
@@ -71,7 +72,7 @@ export default function ClassroomHome() {
                 questions
               </p>
               <a
-                href={`/clubhouse/classroom/${lesson.id}`}
+                href={link(`/clubhouse/classroom/${lesson.id}`)}
                 className="rounded bg-green-600 px-4 py-2 text-center font-semibold text-white hover:bg-green-500"
               >
                 {lp?.completed ? 'Review lesson' : lp && lp.seen.length > 0 ? 'Continue lesson' : 'Start lesson'}

@@ -7,6 +7,7 @@ import {
   recordQuizResult,
   recordSlideSeen,
 } from '../../lib/foundry';
+import { link } from '../../utils/site';
 import 'reveal.js/reveal.css';
 import './lesson-deck.css';
 
@@ -256,7 +257,7 @@ export default function LessonDeck({ lesson, lessonNumber, totalLessons, nextHre
             </p>
             <p>
               Keep going, or re-check the proof page any time — every fact in this lesson is on{' '}
-              <a href="/security">matrix-hub.org/security</a>.
+              <a href={link('/security')}>bran8912-ctrl.github.io/Matrix-Hub.org/security</a>.
             </p>
           </>
         ) : (
@@ -267,8 +268,8 @@ export default function LessonDeck({ lesson, lessonNumber, totalLessons, nextHre
           </p>
         )}
         <p>
-          Hands-on practice: <a href="/proving-ground">the Proving Ground</a> · All lessons:{' '}
-          <a href="/clubhouse/classroom">the Classroom</a>
+          Hands-on practice: <a href={link('/proving-ground')}>the Proving Ground</a> · All lessons:{' '}
+          <a href={link('/clubhouse/classroom')}>the Classroom</a>
           {nextHref ? (
             <>
               {' '}

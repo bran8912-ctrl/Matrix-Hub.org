@@ -15,6 +15,7 @@ import {
   type StatusFeed,
   type TerminalSnapshot,
 } from '../../lib/glass-wall';
+import { link } from '../../utils/site';
 import { CREW_LOG_FEED_URL, STATUS_FEED_URL } from '../../config/glass-wall';
 
 // The Glass Wall island — Clubhouse Phase 2, the live transparency room.
@@ -207,7 +208,7 @@ export default function GlassWall() {
         <p className="text-gray-300 mb-4">
           Every badge below traces to something checkable: the first to the
           published proof pack on{' '}
-          <a href="/security" className="text-green-400 hover:underline">
+          <a href={link('/security')} className="text-green-400 hover:underline">
             /security
           </a>
           , the rest to reads this page just made itself. A badge whose read
@@ -293,7 +294,7 @@ export default function GlassWall() {
             <>These reads failed on every endpoint just now · </>
           )}
           verify every figure on{' '}
-          <a href="/security" className="text-green-400 hover:underline">
+          <a href={link('/security')} className="text-green-400 hover:underline">
             /security
           </a>{' '}
           or read the{' '}
@@ -374,11 +375,11 @@ export default function GlassWall() {
             <>These reads failed on every endpoint just now · </>
           )}
           play{' '}
-          <a href="/games/casino/dice" className="text-green-400 hover:underline">
+          <a href={link('/games/casino/dice')} className="text-green-400 hover:underline">
             Dice
           </a>{' '}
           under exactly these limits, check the contract on{' '}
-          <a href="/security" className="text-green-400 hover:underline">
+          <a href={link('/security')} className="text-green-400 hover:underline">
             /security
           </a>
           , or read{' '}
@@ -450,7 +451,7 @@ export default function GlassWall() {
           for context, HQ's daily watch alerts if this balance falls
           below {VRF_WATCH_ALERT_THRESHOLD_LINK} LINK · how the draw is
           verified is set out on{' '}
-          <a href="/security" className="text-green-400 hover:underline">
+          <a href={link('/security')} className="text-green-400 hover:underline">
             /security
           </a>
           , or read the{' '}
