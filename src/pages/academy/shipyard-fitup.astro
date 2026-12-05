@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from '../../components/Layout.astro';
 import LessonNav from '../../components/academy/LessonNav.astro';
 import GlossaryCard from '../../components/academy/GlossaryCard.astro';
@@ -21,7 +22,7 @@ export const navCategory = 'academy';
       <h1>From Blueprint to Fit-Up</h1>
       <p>Read the controlled drawing. Establish the datum. Transfer measurements. Fit, check, correct, and verify—never guess.</p>
       <p class="academy-disclaimer"><strong>Training, not qualification:</strong> this visual practice does not certify a welder or replace supervised hands-on work, an approved WPS, required test[...]</p>
-      <a class="academy-link-button" href="/industrial-simulation">Continue to the virtual assembly →</a>
+      <a class="academy-link-button" href={link('/industrial-simulation')}>Continue to the virtual assembly →</a>
     </header>
 
     <div class="academy-grid">
@@ -144,7 +145,7 @@ export const navCategory = 'academy';
             ].map(([id, label]) => <button class="academy-button secondary" type="button" data-workflow-action={id}>{label}</button>)}
           </div>
           <p class="challenge-feedback" id="workflow-feedback" aria-live="polite">Start with the current controlled drawing and its revision.</p>
-          <a class="academy-inline-link" href="/industrial-simulation">Open integrated Level 8 job simulation →</a>
+          <a class="academy-inline-link" href={link('/industrial-simulation')}>Open integrated Level 8 job simulation →</a>
         </section>
 
         <section class="academy-card academy-module" id="levels-4-8">

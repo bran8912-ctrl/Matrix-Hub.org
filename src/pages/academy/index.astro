@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from '../../components/Layout.astro';
 import LessonNav from '../../components/academy/LessonNav.astro';
 import { lessons } from '../../data/academy/lessons';
@@ -17,8 +18,8 @@ export const navCategory = 'academy';
       <p>Practice the shipfitter’s sequence: <strong>read the drawing → establish a reference → measure → fit → check → correct → verify.</strong></p>
       <p>Static, browser-based learning. Lesson and quiz progress stays in this browser.</p>
       <div class="academy-module-actions">
-        <a class="academy-link-button" href="/academy/shipyard-fitup">Start the lesson path</a>
-        <a class="academy-link-button secondary" href="/industrial-simulation">Open the job simulation</a>
+        <a class="academy-link-button" href={link('/academy/shipyard-fitup')}>Start the lesson path</a>
+        <a class="academy-link-button secondary" href={link('/industrial-simulation')}>Open the job simulation</a>
       </div>
       <p>This Academy holds two separate tracks: Shipyard Fit-Up (shipfitter training, below) and <a href="#mpl-coach">MPL Coach</a> (game strategy) — separate academies, separate subjects.</p>
     </header>
@@ -37,7 +38,7 @@ export const navCategory = 'academy';
           </ol>
           <p>Progress stays in this browser. Practice only — the dice are luck; the coach teaches token choice, risk, and timing. No real-money play, no winnings promised, and Matrix Hub is not affiliated with MPL.</p>
           <div class="academy-module-actions">
-            <a class="academy-link-button" href="/academy/mpl-coach/">Play MPL Coach: Snakes &amp; Ladders</a>
+            <a class="academy-link-button" href={link('/academy/mpl-coach/')}>Play MPL Coach: Snakes &amp; Ladders</a>
           </div>
         </article>
         <article class="academy-card">
@@ -59,7 +60,7 @@ export const navCategory = 'academy';
           <p>Interactive schematic drawings are for recognition and measurement practice only; always follow approved project documents and site procedures.</p>
           <ol>
             {lessons.map((lesson) => (
-              <li><a href={`/academy/shipyard-fitup#${lesson.id}`} data-lesson={lesson.id}>{lesson.level}: {lesson.title}</a> — {lesson.summary}</li>
+              <li><a href={link(`/academy/shipyard-fitup#${lesson.id}`)} data-lesson={lesson.id}>{lesson.level}: {lesson.title}</a> — {lesson.summary}</li>
             ))}
           </ol>
         </article>
