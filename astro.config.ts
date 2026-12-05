@@ -4,7 +4,8 @@ import react from "@astrojs/react";
 
 export default defineConfig({
   output: 'static',
-  site: 'https://matrix-hub.org',
+  site: 'https://bran8912-ctrl.github.io/Matrix-Hub.org',
+  base: '/Matrix-Hub.org',
   integrations: [react()],
   markdown: {
     shikiConfig: {
