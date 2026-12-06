@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 import GameCard from "../../components/GameCard.astro";
 import ReferralThemePicker from "../../components/ReferralThemePicker.astro";
@@ -20,7 +21,7 @@ export const navCategory = "games";
     </p>
     <p class="hero-count">{games.length} titles available</p>
     <p class="hero-invite">
-      Invite friends, unlock perks — <a href="/wallet#invite">get your invite link</a>
+      Invite friends, unlock perks — <a href={link('/wallet#invite')}>get your invite link</a>
     </p>
   </div>
 
@@ -31,7 +32,7 @@ export const navCategory = "games";
   <div class="challenge-card" id="mh-hub-challenge-wrap" hidden>
     <div id="mh-hub-challenge" class="mh-hub-challenge"></div>
     <div id="mh-hub-streak" class="mh-hub-streak"></div>
-    <a id="mh-hub-challenge-play" class="challenge-play-btn" href="/games">▶ Play today's challenge</a>
+    <a id="mh-hub-challenge-play" class="challenge-play-btn" href={link('/games')}>▶ Play today's challenge</a>
     <p class="mh-local-note">Your scores, boards and streaks live on this device only.</p>
   </div>
 
@@ -45,7 +46,7 @@ export const navCategory = "games";
         chips — no wallet, no MTX, nothing to win or lose.
       </p>
     </div>
-    <a class="freeplay-banner-btn" href="/games/casino/free-play">Play free ▶</a>
+    <a class="freeplay-banner-btn" href={link('/games/casino/free-play')}>Play free ▶</a>
   </div>
 
   <!-- Referral Program Phase 1: perk theme picker ("Neon Grid") -->
@@ -490,8 +491,8 @@ export const navCategory = "games";
   mobileOnly.addEventListener('change', applyFilters);
 </script>
 
-<script src="/games/matrix-best.js" is:inline></script>
-<script is:inline>
+<script src={link('/games/matrix-best.js')} is:inline></script>
+<script is:inline define:vars={{ base: import.meta.env.BASE_URL }}>
   // Competitive Phase 1 (HUB 155): fill hub-card bests, today's
   // challenge and the streak from device-local storage. Everything is
   // best-effort — if the module or storage is unavailable, the slots
@@ -526,7 +527,7 @@ export const navCategory = "games";
       var playLink = document.getElementById('mh-hub-challenge-play');
       if (wrap && challengeEl && challenge) {
         window.MatrixBest.renderChallengeInto(challengeEl, null);
-        if (playLink) playLink.setAttribute('href', '/games/play/' + challenge.game);
+        if (playLink) playLink.setAttribute('href', base + 'games/play/' + challenge.game);
         window.MatrixBest.renderStreakInto(document.getElementById('mh-hub-streak'));
         wrap.hidden = false;
       }
