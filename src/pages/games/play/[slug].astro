@@ -1,4 +1,5 @@
 ---
+import { link } from '../../../utils/site';
 import Layout from "../../../components/Layout.astro";
 import ReferralGamePanel from "../../../components/ReferralGamePanel.astro";
 import { games } from "../../../data/games";
@@ -28,7 +29,7 @@ const sandboxPolicy = isLocal
   <div class="play-page" data-game-slug={game.slug}>
     <!-- Top bar -->
     <div class="play-bar">
-      <a href="/games" class="back-link">← Games</a>
+      <a href={link('/games')} class="back-link">← Games</a>
       <div class="game-info">
         <span class="game-title">{game.name}</span>
         <span class="game-tag">{game.tag}</span>
