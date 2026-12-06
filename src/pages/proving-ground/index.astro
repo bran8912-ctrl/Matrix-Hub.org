@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 import ProvingGroundHome from "../../components/proving-ground/ProvingGroundHome";
 
@@ -46,7 +47,7 @@ export const navCategory = "proving-ground";
       <p class="text-gray-300 mb-3">
         Every address, figure, and warning in these modules comes from the
         same public proof the{' '}
-        <a href="/security" class="text-green-400 hover:underline">
+        <a href={link('/security')} class="text-green-400 hover:underline">
           /security
         </a>{' '}
         page publishes — the real MTX contract, the flagged fake, the supply
