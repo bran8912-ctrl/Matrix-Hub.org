@@ -6,9 +6,9 @@ not speculation.
 
 ## Core Functions
 - Access to Matrix-Hub apps
-- [Casino game](/docs/casino-games) participation
+- [Casino game](/Matrix-Hub.org/docs/casino-games) participation
 - [Liquidity](https://en.wikipedia.org/wiki/Market_liquidity) reinforcement
-- [Governance](/docs/dao-governance) signaling
+- [Governance](/Matrix-Hub.org/docs/dao-governance) signaling
 
 MTX has no profit guarantees, no dividends, and no ownership claims.
 

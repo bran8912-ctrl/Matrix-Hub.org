@@ -29,5 +29,5 @@ Entertainment, not exploitation.
 ---
 
 **Related Documentation:**
-- [Casino Games](/docs/casino-games)
-- [Disclaimer](/docs/disclaimer)
+- [Casino Games](/Matrix-Hub.org/docs/casino-games)
+- [Disclaimer](/Matrix-Hub.org/docs/disclaimer)

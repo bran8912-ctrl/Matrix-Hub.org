@@ -55,7 +55,7 @@ active casino behavior until each game's settlement is implemented on-chain.
 ---
 
 **Related Documentation:**
-- [Casino Games](/docs/casino-games)
-- [Provably Fair System](/docs/provably-fair-system)
-- [MTX Tokenomics](/docs/mtx-tokenomics)
-- [Casino Architecture](/docs/casino-architecture)
+- [Casino Games](/Matrix-Hub.org/docs/casino-games)
+- [Provably Fair System](/Matrix-Hub.org/docs/provably-fair-system)
+- [MTX Tokenomics](/Matrix-Hub.org/docs/mtx-tokenomics)
+- [Casino Architecture](/Matrix-Hub.org/docs/casino-architecture)

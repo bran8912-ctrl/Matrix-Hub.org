@@ -19,7 +19,7 @@ accounting, and tests before it can accept wagers.
 ---
 
 **Related Documentation:**
-- [Provably Fair System](/docs/provably-fair-system)
-- [Casino Game Math](/docs/casino-game-math)
-- [Casino Architecture](/docs/casino-architecture)
-- [Responsible Play](/docs/responsible-play)
+- [Provably Fair System](/Matrix-Hub.org/docs/provably-fair-system)
+- [Casino Game Math](/Matrix-Hub.org/docs/casino-game-math)
+- [Casino Architecture](/Matrix-Hub.org/docs/casino-architecture)
+- [Responsible Play](/Matrix-Hub.org/docs/responsible-play)

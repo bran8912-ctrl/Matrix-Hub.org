@@ -52,7 +52,7 @@ fulfilled.
 ---
 
 **Related Documentation:**
-- [Casino Games](/docs/casino-games)
-- [Casino Game Math](/docs/casino-game-math)
-- [Provably Fair System](/docs/provably-fair-system)
-- [DAO Governance](/docs/dao-governance)
+- [Casino Games](/Matrix-Hub.org/docs/casino-games)
+- [Casino Game Math](/Matrix-Hub.org/docs/casino-game-math)
+- [Provably Fair System](/Matrix-Hub.org/docs/provably-fair-system)
+- [DAO Governance](/Matrix-Hub.org/docs/dao-governance)

@@ -1,10 +1,10 @@
 # MTX Governance
 
-> **Status: not implemented. Today a single founder wallet governs the contracts (see [/security](/security)). This page describes the intended model.**
+> **Status: not implemented. Today a single founder wallet governs the contracts (see [/security](/Matrix-Hub.org/security)). This page describes the intended model.**
 
 ## Scope
 - Adjust casino percentages
-- Enable new [games](/docs/casino-games)
+- Enable new [games](/Matrix-Hub.org/docs/casino-games)
 - Pause systems in emergencies
 
 ## Model
@@ -17,6 +17,6 @@
 ---
 
 **Related Documentation:**
-- [MTX Whitepaper](/docs/mtx-whitepaper)
-- [MTX Tokenomics](/docs/mtx-tokenomics)
-- [Casino Architecture](/docs/casino-architecture)
+- [MTX Whitepaper](/Matrix-Hub.org/docs/mtx-whitepaper)
+- [MTX Tokenomics](/Matrix-Hub.org/docs/mtx-tokenomics)
+- [Casino Architecture](/Matrix-Hub.org/docs/casino-architecture)

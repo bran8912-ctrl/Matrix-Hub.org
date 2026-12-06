@@ -79,7 +79,7 @@ MTX value is supported by [utility](https://en.wikipedia.org/wiki/Utility_token)
 ---
 
 **Related Documentation:**
-- [MTX Whitepaper](/docs/mtx-whitepaper)
-- [Wallet](/wallet)
-- [Casino Game Math](/docs/casino-game-math)
-- [DAO Governance](/docs/dao-governance)
+- [MTX Whitepaper](/Matrix-Hub.org/docs/mtx-whitepaper)
+- [Wallet](/Matrix-Hub.org/wallet)
+- [Casino Game Math](/Matrix-Hub.org/docs/casino-game-math)
+- [DAO Governance](/Matrix-Hub.org/docs/dao-governance)

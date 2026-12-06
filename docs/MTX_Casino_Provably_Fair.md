@@ -36,6 +36,6 @@ rehearsal on Amoy, but they have not yet had an independent external audit
 ---
 
 **Related Documentation:**
-- [Casino Games](/docs/casino-games)
-- [Casino Architecture](/docs/casino-architecture)
-- [Casino Game Math](/docs/casino-game-math)
+- [Casino Games](/Matrix-Hub.org/docs/casino-games)
+- [Casino Architecture](/Matrix-Hub.org/docs/casino-architecture)
+- [Casino Game Math](/Matrix-Hub.org/docs/casino-game-math)
