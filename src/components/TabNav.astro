@@ -170,6 +170,23 @@ const currentPath = Astro.url.pathname;
       font-size: 0.85rem;
       letter-spacing: 0.5px;
     }
+
+    /* Dropdown menus must escape the .tab-list scroll container:
+       overflow-x:auto clips absolutely-positioned children, so the menu
+       never rendered on desktop hover. Fixed positioning (with top/left
+       set by the inline script on hover/focus) puts it under its button. */
+    .dropdown-menu {
+      position: fixed;
+      top: auto;
+      left: auto;
+    }
+
+    /* Hide menus while the nav itself is scrolling, so a stale
+       fixed position never shows mid-scroll. */
+    .tab-nav.nav-scrolling .dropdown-menu {
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
   }
 
   .tab-item {
@@ -471,6 +488,59 @@ const currentPath = Astro.url.pathname;
       dropdown.setAttribute('aria-expanded', newExpandedState);
     });
   });
+
+  // Desktop dropdown positioning: .tab-list is a horizontal scroll
+  // container (overflow-x:auto), which clips absolutely-positioned menus.
+  // On desktop the menus are position:fixed, so place each one under its
+  // button when it is hovered or focused, and keep it there on scroll/resize.
+  const positionDropdownMenu = (dropdown) => {
+    const button = dropdown.querySelector('.tab-button');
+    const menu = dropdown.querySelector('.dropdown-menu');
+    if (!button || !menu) return;
+    const rect = button.getBoundingClientRect();
+    const menuWidth = menu.offsetWidth || 200;
+    let left = rect.left;
+    // Keep the menu inside the viewport
+    if (left + menuWidth > window.innerWidth - 8) {
+      left = Math.max(8, window.innerWidth - menuWidth - 8);
+    }
+    menu.style.top = `${rect.bottom}px`;
+    menu.style.left = `${left}px`;
+  };
+
+  document.querySelectorAll('.tab-dropdown').forEach((dropdown) => {
+    dropdown.addEventListener('mouseenter', () => {
+      if (isMobileMode) return;
+      positionDropdownMenu(dropdown);
+    });
+    dropdown.addEventListener('focusin', () => {
+      if (isMobileMode) return;
+      positionDropdownMenu(dropdown);
+    });
+  });
+
+  // While the nav bar itself scrolls, hide menus so a stale fixed position
+  // never shows; the class is removed 150ms after scrolling stops.
+  let navScrollTimer = null;
+  if (tabList) {
+    tabList.addEventListener('scroll', () => {
+      if (isMobileMode) return;
+      const nav = document.querySelector('.tab-nav');
+      if (nav) nav.classList.add('nav-scrolling');
+      if (navScrollTimer) clearTimeout(navScrollTimer);
+      navScrollTimer = setTimeout(() => {
+        if (nav) nav.classList.remove('nav-scrolling');
+      }, 150);
+    }, { passive: true });
+  }
+
+  // Keep an open menu glued to its button when the page scrolls or resizes.
+  const repositionOpenMenus = () => {
+    if (isMobileMode) return;
+    document.querySelectorAll('.tab-dropdown:hover').forEach(positionDropdownMenu);
+  };
+  window.addEventListener('scroll', repositionOpenMenus, true);
+  window.addEventListener('resize', repositionOpenMenus);
 
   // Close dropdowns when clicking links
   const dropdownLinks = document.querySelectorAll('.dropdown-item');
