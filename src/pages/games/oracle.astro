@@ -1,0 +1,611 @@
+---
+import { link } from '../../utils/site';
+import Layout from "../../components/Layout.astro";
+import { POOLS, STARTER_QUESTIONS, ROTATION_GAMES } from "../../data/oracle";
+
+export const prerender = true;
+export const title = "The Oracle";
+
+// Nudge targets — all real site pages, all free, no wallet, no purchase.
+// Play: the five games rotate (see src/data/oracle.ts ROTATION_GAMES).
+// Learn: the honest Security & Proof page (Token Facts, no purchase link).
+// Rest: Matrix Rain — the "Digital Rain" playground (slug matrix-rain).
+// Courage: the "Wake Up" journey at /games/wake-up/ (Wave 1, built in parallel).
+const playGames = ROTATION_GAMES.map((g) => ({
+  name: g.name,
+  url: link(`/games/play/${g.slug}`),
+  reason: g.reason,
+}));
+const nudges = {
+  learn: {
+    label: 'Security & Proof',
+    url: link('/security'),
+    reason: 'Read the honest facts about MTX — no hype, just what is real.',
+  },
+  rest: {
+    label: 'Matrix Rain',
+    url: link('/games/play/matrix-rain'),
+    reason: 'Let the rain fall for a while. Watch it and do nothing at all.',
+  },
+  courage: {
+    label: 'Wake Up',
+    url: link('/games/wake-up/'),
+    reason: 'Answer four questions and find your door — take the Wake Up journey.',
+  },
+};
+---
+
+<Layout title="The Oracle | Matrix Hub">
+  <div class="oracle-page">
+    <a href={link('/games')} class="back-link">← Games</a>
+
+    <!-- Entry -->
+    <header class="oracle-hero">
+      <h1 class="oracle-title">🔮 The Oracle</h1>
+      <p class="oracle-intro">
+        The Oracle doesn't predict the future. She tells you what you already know,
+        with better timing. Ask her anything.
+      </p>
+      <p class="oracle-disclaimer">A toy, not a psychic. For fun only.</p>
+    </header>
+
+    <!-- Cookie of the day — filled client-side from today's date so it is
+         always current, never the build date. Same line for every visitor
+         on the same day; changes at midnight. -->
+    <section class="cookie-strip" id="cookie-strip" aria-live="polite">
+      <span class="cookie-label">🍪 Cookie of the day</span>
+      <span class="cookie-date" id="cookie-date"></span>
+      <p class="cookie-line" id="cookie-line"></p>
+      <p class="cookie-note">The Oracle's cookie changes at midnight — come back and ask again.</p>
+    </section>
+
+    <!-- Ask -->
+    <form class="ask-form" id="ask-form">
+      <label class="ask-label" for="question-input">Ask your question…</label>
+      <div class="ask-row">
+        <input
+          type="text"
+          id="question-input"
+          name="question"
+          placeholder="Ask your question…"
+          autocomplete="off"
+          maxlength="200"
+        />
+        <button type="submit" class="ask-btn" id="ask-btn">Ask</button>
+      </div>
+      <p class="ask-hint" id="ask-hint" hidden>Type a question first — or tap one below.</p>
+    </form>
+
+    <!-- Starter questions -->
+    <div class="starters" role="group" aria-label="Starter questions">
+      {STARTER_QUESTIONS.map((s) => (
+        <button type="button" class="starter-chip" data-pool={s.pool} data-question={s.question}>
+          {s.question}
+        </button>
+      ))}
+    </div>
+
+    <!-- Thinking beat (1.5 seconds) -->
+    <div class="thinking" id="thinking" hidden aria-live="polite">
+      <span class="thinking-rain" aria-hidden="true">01010101</span>
+      <p>Hmm. Let me check the code…</p>
+    </div>
+
+    <!-- Answer card -->
+    <section class="answer-card" id="answer-card" hidden aria-live="polite">
+      <p class="answer-label">The Oracle says</p>
+      <p class="answer-line" id="answer-line"></p>
+      <div class="nudge">
+        <p class="nudge-reason" id="nudge-reason"></p>
+        <a class="nudge-link" id="nudge-link" href={link('/games')}>Go</a>
+      </div>
+      <div class="answer-actions">
+        <button type="button" class="action-btn" id="ask-another-btn">Ask another question</button>
+        <button type="button" class="action-btn action-btn--ghost" id="tomorrow-btn">Come back tomorrow</button>
+      </div>
+    </section>
+
+    <p class="oracle-footnote">
+      Unlimited questions, always free. No account, no wallet, no sign-up —
+      the Oracle keeps nothing but the last line she showed you, on this device only.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .oracle-page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+    font-family: 'Courier New', monospace;
+    color: rgb(209, 213, 219);
+  }
+
+  .back-link {
+    color: rgb(34, 197, 94);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .oracle-hero {
+    text-align: center;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .oracle-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: rgb(34, 197, 94);
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+    margin: 0 0 0.75rem;
+  }
+
+  .oracle-intro {
+    color: rgb(209, 213, 219);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 auto 0.5rem;
+    max-width: 520px;
+  }
+
+  .oracle-disclaimer {
+    color: rgb(156, 163, 175);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .cookie-strip {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px dashed rgba(34, 197, 94, 0.55);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .cookie-strip--flash {
+    animation: cookie-flash 1.2s ease-in-out 2;
+  }
+
+  @keyframes cookie-flash {
+    0%, 100% { box-shadow: 0 0 0 rgba(34, 197, 94, 0); }
+    50% { box-shadow: 0 0 24px rgba(34, 197, 94, 0.45); }
+  }
+
+  .cookie-label {
+    color: rgb(34, 197, 94);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+  }
+
+  .cookie-date {
+    display: block;
+    color: rgb(156, 163, 175);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  .cookie-line {
+    color: rgb(134, 239, 172);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .cookie-note {
+    color: rgb(107, 114, 128);
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  .ask-form {
+    margin-bottom: 1rem;
+  }
+
+  .ask-label {
+    display: block;
+    color: rgb(134, 239, 172);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .ask-row {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .ask-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.65rem 0.85rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: rgb(134, 239, 172);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    outline: none;
+  }
+
+  .ask-row input::placeholder {
+    color: rgb(75, 85, 99);
+  }
+
+  .ask-row input:focus {
+    border-color: rgba(34, 197, 94, 0.7);
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.2);
+  }
+
+  .ask-btn {
+    padding: 0.65rem 1.5rem;
+    background: rgba(34, 197, 94, 0.15);
+    color: rgb(34, 197, 94);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .ask-btn:hover:not(:disabled) {
+    background: rgba(34, 197, 94, 0.3);
+  }
+
+  .ask-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+
+  .ask-hint {
+    color: #fbbf24;
+    font-size: 0.85rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .starter-chip {
+    padding: 0.45rem 0.9rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: rgb(156, 163, 175);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 999px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .starter-chip:hover:not(:disabled) {
+    border-color: rgba(34, 197, 94, 0.6);
+    color: rgb(134, 239, 172);
+  }
+
+  .starter-chip:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+
+  .thinking {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: rgb(34, 197, 94);
+  }
+
+  .thinking-rain {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+    opacity: 0.6;
+    animation: rain-shimmer 0.9s linear infinite alternate;
+  }
+
+  @keyframes rain-shimmer {
+    from { opacity: 0.25; }
+    to { opacity: 0.85; }
+  }
+
+  .thinking p {
+    margin: 0.5rem 0 0;
+    font-style: italic;
+  }
+
+  .answer-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .answer-label {
+    color: rgb(34, 197, 94);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 0.5rem;
+  }
+
+  .answer-line {
+    color: rgb(134, 239, 172);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+
+  .nudge {
+    border-top: 1px dashed rgba(34, 197, 94, 0.35);
+    padding-top: 1rem;
+  }
+
+  .nudge-reason {
+    color: rgb(156, 163, 175);
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .nudge-link {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: rgba(34, 197, 94, 0.15);
+    color: rgb(34, 197, 94);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .nudge-link:hover {
+    background: rgba(34, 197, 94, 0.3);
+  }
+
+  .answer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .action-btn {
+    padding: 0.5rem 1rem;
+    background: rgba(34, 197, 94, 0.15);
+    color: rgb(34, 197, 94);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .action-btn:hover {
+    background: rgba(34, 197, 94, 0.3);
+  }
+
+  .action-btn--ghost {
+    background: transparent;
+    border-color: rgba(34, 197, 94, 0.25);
+    color: rgb(156, 163, 175);
+  }
+
+  .action-btn--ghost:hover {
+    background: rgba(34, 197, 94, 0.1);
+    color: rgb(134, 239, 172);
+  }
+
+  .oracle-footnote {
+    text-align: center;
+    color: rgb(107, 114, 128);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin: 1.5rem 0 0;
+  }
+
+  @media (max-width: 560px) {
+    .oracle-title {
+      font-size: 1.8rem;
+    }
+
+    .ask-row {
+      flex-direction: column;
+    }
+
+    .ask-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ pools: POOLS, playGames, nudges }}>
+  (function () {
+    var POOL_ORDER = ['play', 'learn', 'rest', 'courage'];
+    var KEYWORD_RULES = [
+      { words: ['play', 'game', 'bored', 'fun'], pool: 'play' },
+      { words: ['mtx', 'token', 'learn', 'what is', 'how does'], pool: 'learn' },
+      { words: ['should i', 'red pill', 'blue pill', 'decide', 'choose'], pool: 'courage' },
+      { words: ['tired', 'sad', 'stuck', 'today', 'good day'], pool: 'rest' },
+    ];
+    var LAST_LINE_KEY = 'mh-oracle-last-line';
+    var LAST_GAME_KEY = 'mh-oracle-last-game';
+
+    var form = document.getElementById('ask-form');
+    var input = document.getElementById('question-input');
+    var askBtn = document.getElementById('ask-btn');
+    var hint = document.getElementById('ask-hint');
+    var thinking = document.getElementById('thinking');
+    var answerCard = document.getElementById('answer-card');
+    var answerLine = document.getElementById('answer-line');
+    var nudgeReason = document.getElementById('nudge-reason');
+    var nudgeLink = document.getElementById('nudge-link');
+    var askAnotherBtn = document.getElementById('ask-another-btn');
+    var tomorrowBtn = document.getElementById('tomorrow-btn');
+    var cookieStrip = document.getElementById('cookie-strip');
+    var cookieDate = document.getElementById('cookie-date');
+    var cookieLine = document.getElementById('cookie-line');
+    var chips = document.querySelectorAll('.starter-chip');
+
+    function storeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function storeSet(key, value) {
+      try { window.localStorage.setItem(key, String(value)); } catch (e) { /* private mode etc. */ }
+    }
+
+    // Combined pool, in pool order: Play 0-9, Learn 10-19, Rest 20-29, Courage 30-39.
+    var allLines = POOL_ORDER.reduce(function (acc, pool) {
+      return acc.concat(pools[pool]);
+    }, []);
+
+    function dayOfYear(date) {
+      var start = new Date(date.getFullYear(), 0, 0);
+      return Math.floor((date.getTime() - start.getTime()) / 86400000);
+    }
+
+    // Cookie of the day: line index = day-of-year mod 40. Same for every
+    // visitor on the same day. Also seeds the "last line" guard so the
+    // first answer never repeats the cookie shown just above it.
+    var today = new Date();
+    var cookieIdx = dayOfYear(today) % 40;
+    cookieDate.textContent = today.toLocaleDateString(undefined, {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+    });
+    cookieLine.textContent = '\u201C' + allLines[cookieIdx] + '\u201D';
+
+    var lastLine = cookieIdx;
+    var storedLast = storeGet(LAST_LINE_KEY);
+    if (storedLast !== null && !isNaN(parseInt(storedLast, 10))) {
+      lastLine = parseInt(storedLast, 10);
+    }
+    var lastGame = null;
+    var storedGame = storeGet(LAST_GAME_KEY);
+    if (storedGame !== null && !isNaN(parseInt(storedGame, 10))) {
+      lastGame = parseInt(storedGame, 10);
+    }
+
+    function pickPool(question) {
+      var q = question.toLowerCase();
+      for (var i = 0; i < KEYWORD_RULES.length; i++) {
+        var rule = KEYWORD_RULES[i];
+        for (var j = 0; j < rule.words.length; j++) {
+          if (q.indexOf(rule.words[j]) !== -1) return rule.pool;
+        }
+      }
+      return null;
+    }
+
+    function pickLineIndex(pool) {
+      var base = POOL_ORDER.indexOf(pool) * 10;
+      var candidates = [];
+      for (var i = 0; i < 10; i++) {
+        if (base + i !== lastLine) candidates.push(base + i);
+      }
+      if (candidates.length === 0) {
+        // Pool exhausted after exclusion — fall back to another pool.
+        var others = POOL_ORDER.filter(function (p) { return p !== pool; });
+        return pickLineIndex(others[Math.floor(Math.random() * others.length)]);
+      }
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function nextGameIndex() {
+      if (playGames.length <= 1) return 0;
+      var next = Math.floor(Math.random() * playGames.length);
+      while (next === lastGame) {
+        next = Math.floor(Math.random() * playGames.length);
+      }
+      return next;
+    }
+
+    function setBusy(busy) {
+      askBtn.disabled = busy;
+      input.disabled = busy;
+      chips.forEach(function (chip) { chip.disabled = busy; });
+    }
+
+    function ask(question, forcedPool) {
+      var pool = forcedPool || pickPool(question) ||
+        POOL_ORDER[Math.floor(Math.random() * POOL_ORDER.length)];
+      var lineIdx = pickLineIndex(pool);
+
+      hint.hidden = true;
+      answerCard.hidden = true;
+      thinking.hidden = false;
+      setBusy(true);
+
+      window.setTimeout(function () {
+        thinking.hidden = true;
+        setBusy(false);
+
+        lastLine = lineIdx;
+        storeSet(LAST_LINE_KEY, lineIdx);
+        answerLine.textContent = '\u201C' + allLines[lineIdx] + '\u201D';
+
+        if (pool === 'play') {
+          var gi = nextGameIndex();
+          lastGame = gi;
+          storeSet(LAST_GAME_KEY, gi);
+          var game = playGames[gi];
+          nudgeReason.textContent = game.reason;
+          nudgeLink.textContent = 'Go play ' + game.name + ' \u25B6';
+          nudgeLink.setAttribute('href', game.url);
+        } else {
+          var nudge = nudges[pool];
+          nudgeReason.textContent = nudge.reason;
+          nudgeLink.textContent = nudge.label + ' \u25B6';
+          nudgeLink.setAttribute('href', nudge.url);
+        }
+
+        answerCard.hidden = false;
+        answerCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 1500);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim();
+      if (!q) {
+        hint.hidden = false;
+        input.focus();
+        return;
+      }
+      ask(q, null);
+    });
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        input.value = chip.getAttribute('data-question');
+        ask(chip.getAttribute('data-question'), chip.getAttribute('data-pool'));
+      });
+    });
+
+    askAnotherBtn.addEventListener('click', function () {
+      answerCard.hidden = true;
+      input.value = '';
+      input.focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    tomorrowBtn.addEventListener('click', function () {
+      cookieStrip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      cookieStrip.classList.remove('cookie-strip--flash');
+      // Re-trigger the flash animation.
+      void cookieStrip.offsetWidth;
+      cookieStrip.classList.add('cookie-strip--flash');
+    });
+  })();
+</script>

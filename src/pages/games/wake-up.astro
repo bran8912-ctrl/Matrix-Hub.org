@@ -1,0 +1,618 @@
+---
+import { link } from '../../utils/site';
+import Layout from "../../components/Layout.astro";
+
+export const prerender = true;
+export const title = "Wake Up — Find Your Door";
+export const navCategory = "games";
+
+// All internal destinations, base-aware via link(). External community
+// links are the real ones already used elsewhere on the site.
+const urls = {
+  games: link('/games/'),
+  wakeUp: link('/games/wake-up/'),
+  playCodeBreaker: link('/games/play/code-breaker'),
+  playCyberSnake: link('/games/play/cyber-snake'),
+  playBulletDodge: link('/games/play/bullet-dodge'),
+  playNeosTraining: link('/games/play/neos-training'),
+  lesson1: link('/clubhouse/classroom/lesson-1'),
+  video: link('/video'),
+  telegram: 'https://t.me/matrixhuborg',
+};
+---
+
+<Layout title="Wake Up — Find Your Door | Matrix Hub">
+  <div class="wake-up">
+    <!-- Skip is visible on EVERY step — nobody is trapped in the journey. -->
+    <div class="wu-topbar">
+      <span class="wu-topbar-label">WAKE UP</span>
+      <a href={urls.games} class="wu-skip">Skip &rarr; Games</a>
+    </div>
+
+    <div id="wu-stage" class="wu-stage">
+      <!-- Entry — rendered server-side so the page means something with no JS. -->
+      <div id="wu-entry">
+        <p class="wu-kicker">MORPHEUS IS WAITING</p>
+        <h1 class="wu-title">Wake up, Neo&hellip;</h1>
+        <p class="wu-intro">
+          The Matrix has you. Follow the white rabbit &mdash; or answer four
+          questions and find your door.
+        </p>
+        <p class="wu-fineprint">
+          Under a minute. Free. No account, no wallet, no email.
+        </p>
+        <button id="wu-begin" type="button" class="wu-btn wu-btn-primary">Begin</button>
+        <p id="wu-remembered" class="wu-remembered" hidden></p>
+        <p class="wu-skip-line">
+          <a href={urls.games}>Skip &rarr; go straight to the games</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .wake-up {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+    font-family: 'Courier New', monospace;
+    color: rgb(209, 213, 219);
+  }
+
+  .wu-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(34, 197, 94, 0.25);
+    padding-bottom: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .wu-topbar-label {
+    color: rgb(34, 197, 94);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+  }
+
+  .wu-skip {
+    color: rgb(156, 163, 175);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .wu-skip:hover {
+    color: rgb(134, 239, 172);
+    text-decoration: underline;
+  }
+
+  .wu-stage {
+    text-align: center;
+  }
+
+  .wu-kicker {
+    color: rgba(34, 197, 94, 0.75);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin: 0 0 1rem;
+  }
+
+  .wu-title {
+    color: rgb(34, 197, 94);
+    font-family: 'Courier New', monospace;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+    margin: 0 0 1rem;
+  }
+
+  .wu-intro {
+    color: rgb(209, 213, 219);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 1rem;
+  }
+
+  .wu-fineprint {
+    color: rgb(107, 114, 128);
+    font-size: 0.85rem;
+    margin: 0 0 1.75rem;
+  }
+
+  .wu-btn {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.7rem 2.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid rgba(34, 197, 94, 0.7);
+    background: rgba(34, 197, 94, 0.15);
+    color: rgb(34, 197, 94);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .wu-btn:hover {
+    background: rgba(34, 197, 94, 0.3);
+  }
+
+  .wu-skip-line {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .wu-skip-line a {
+    color: rgb(156, 163, 175);
+  }
+
+  .wu-skip-line a:hover {
+    color: rgb(134, 239, 172);
+  }
+
+  .wu-remembered {
+    margin: 1.5rem auto 0;
+    padding: 0.75rem 1rem;
+    max-width: 480px;
+    border: 1px dashed rgba(34, 197, 94, 0.5);
+    border-radius: 6px;
+    color: rgb(134, 239, 172);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .wu-remembered button {
+    font-family: 'Courier New', monospace;
+    background: none;
+    border: none;
+    padding: 0;
+    color: rgb(34, 197, 94);
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9rem;
+  }
+
+  .wu-remembered .wu-forget {
+    color: rgb(156, 163, 175);
+    font-weight: normal;
+  }
+
+  .wu-progress {
+    color: rgb(107, 114, 128);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin: 0 0 0.75rem;
+  }
+
+  .wu-question {
+    color: rgb(134, 239, 172);
+    font-size: 1.35rem;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 0 auto 1.75rem;
+    max-width: 520px;
+  }
+
+  .wu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .wu-option {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    text-align: left;
+    padding: 0.85rem 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: rgb(209, 213, 219);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  .wu-option:hover,
+  .wu-option:focus-visible {
+    border-color: rgba(34, 197, 94, 0.8);
+    background: rgba(34, 197, 94, 0.12);
+    color: rgb(134, 239, 172);
+    outline: none;
+  }
+
+  .wu-door {
+    color: rgb(34, 197, 94);
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+    margin: 0 0 1rem;
+  }
+
+  .wu-sentence {
+    color: rgb(209, 213, 219);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 1rem;
+  }
+
+  .wu-facts {
+    color: rgb(156, 163, 175);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .wu-cta {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+  }
+
+  .wu-secondary {
+    color: rgb(156, 163, 175);
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .wu-secondary a {
+    color: rgb(134, 239, 172);
+  }
+
+  .wu-other-doors {
+    margin: 2rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(34, 197, 94, 0.25);
+    font-size: 0.9rem;
+    color: rgb(107, 114, 128);
+  }
+
+  .wu-other-doors button {
+    font-family: 'Courier New', monospace;
+    background: none;
+    border: none;
+    padding: 0 0.35rem;
+    color: rgb(134, 239, 172);
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: underline;
+  }
+
+  .wu-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .wu-retake {
+    font-family: 'Courier New', monospace;
+    background: none;
+    border: none;
+    color: rgb(156, 163, 175);
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .wu-retake:hover {
+    color: rgb(134, 239, 172);
+  }
+
+  .wu-remember-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: rgb(107, 114, 128);
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .wu-remember-toggle input {
+    accent-color: rgb(34, 197, 94);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 560px) {
+    .wu-title {
+      font-size: 1.7rem;
+    }
+
+    .wu-question {
+      font-size: 1.15rem;
+    }
+
+    .wu-door {
+      font-size: 1.45rem;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ urls }}>
+  (function () {
+    'use strict';
+
+    var STORAGE_KEY = 'matrix-hub-wake-up-door';
+
+    // ── Quiz data — exact wording and score weights from the design doc ──
+    // Q3 carries no score; it records the visitor's time answer, which
+    // picks the recommended game (see gameForTime below).
+    var QUESTIONS = [
+      {
+        text: 'Why did you come here tonight?',
+        options: [
+          { label: 'To play something.', score: { player: 2, learner: 0, seeker: 0 } },
+          { label: 'To understand what this place is.', score: { player: 0, learner: 2, seeker: 0 } },
+          { label: 'To find people like me.', score: { player: 0, learner: 0, seeker: 2 } },
+          { label: "I don't know yet. I just followed the signal.", score: { player: 1, learner: 1, seeker: 1 } },
+        ],
+      },
+      {
+        text: 'Morpheus offers you a choice. What do you reach for first?',
+        options: [
+          { label: 'The red pill — I want the truth, even if it\u2019s strange.', score: { player: 0, learner: 2, seeker: 0 } },
+          { label: 'A keyboard — I want to *do* something.', score: { player: 2, learner: 0, seeker: 0 } },
+          { label: 'A door — I want to see who\u2019s on the other side.', score: { player: 0, learner: 0, seeker: 2 } },
+          { label: 'A mirror — I want to see what I look like in here.', score: { player: 1, learner: 1, seeker: 1 } },
+        ],
+      },
+      {
+        text: 'How much time do you have right now?',
+        options: [
+          { label: 'Two minutes — quick hit.', time: '2min' },
+          { label: 'Ten minutes — I can go deeper.', time: '10min' },
+          { label: 'All night — I\u2019m not going anywhere.', time: 'allnight' },
+          { label: 'I\u2019m just passing through.', time: 'passing' },
+        ],
+      },
+      {
+        text: 'Last one. What scares you more?',
+        options: [
+          { label: 'Being bored.', score: { player: 2, learner: 0, seeker: 0 } },
+          { label: 'Being fooled.', score: { player: 0, learner: 2, seeker: 0 } },
+          { label: 'Being alone.', score: { player: 0, learner: 0, seeker: 2 } },
+          { label: 'None of it. I\u2019m already awake.', score: { player: 1, learner: 1, seeker: 1 } },
+        ],
+      },
+    ];
+
+    // ── Pure logic (kept dependency-free so it can be unit-tested) ──
+    function scoreAnswers(picks) {
+      var totals = { player: 0, learner: 0, seeker: 0 };
+      for (var i = 0; i < picks.length; i++) {
+        var s = picks[i];
+        if (!s) continue;
+        totals.player += s.player || 0;
+        totals.learner += s.learner || 0;
+        totals.seeker += s.seeker || 0;
+      }
+      return totals;
+    }
+
+    // Deterministic tie-break from the design doc: highest total wins;
+    // exact ties resolve Player -> Learner -> Seeker, in that order.
+    function pickDoor(totals) {
+      if (totals.player >= totals.learner && totals.player >= totals.seeker) return 'player';
+      if (totals.learner >= totals.seeker) return 'learner';
+      return 'seeker';
+    }
+
+    // Time answer -> recommended game slug.
+    // 2 min -> Code Breaker; 10 min -> Cyber Snake (Bullet Dodge is the
+    // alternate — the design's "Bullet Time" is the catalog game
+    // "Bullet Dodge", slug bullet-dodge); all night -> Neo's Training;
+    // passing through -> Code Breaker, the lightest ending (one game,
+    // one line, no pressure).
+    function gameForTime(time) {
+      if (time === '10min') return 'cyber-snake';
+      if (time === 'allnight') return 'neos-training';
+      return 'code-breaker'; // '2min' and 'passing' alike
+    }
+
+    // ── Ending content — exact sentences from the design doc ──
+    var DOORS = {
+      player: {
+        name: "The Player's Door",
+        sentence: "You didn't come to read about the Matrix. You came to move in it.",
+      },
+      learner: {
+        name: "The Learner's Door",
+        sentence: "You asked the right question. That's rarer than you think.",
+      },
+      seeker: {
+        name: "The Seeker's Door",
+        sentence: "You're not the only one who felt the signal.",
+      },
+    };
+
+    var GAMES = {
+      'code-breaker': { name: 'Code Breaker', url: urls.playCodeBreaker },
+      'cyber-snake': { name: 'Cyber Snake', url: urls.playCyberSnake },
+      'bullet-dodge': { name: 'Bullet Dodge', url: urls.playBulletDodge },
+      'neos-training': { name: "Neo's Training", url: urls.playNeosTraining },
+    };
+
+    var ORDER = ['player', 'learner', 'seeker'];
+
+    // ── State ──
+    var stage = document.getElementById('wu-stage');
+    var state = { step: 0, scores: [], time: null, door: null };
+
+    function esc(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function readStoredDoor() {
+      try {
+        var v = window.localStorage.getItem(STORAGE_KEY);
+        return v === 'player' || v === 'learner' || v === 'seeker' ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function storeDoor(door) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, door);
+      } catch (e) { /* storage unavailable — the journey still works */ }
+    }
+
+    function clearStoredDoor() {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) { /* nothing to clear */ }
+    }
+
+    function renderQuestion(index) {
+      var q = QUESTIONS[index];
+      var html = '<p class="wu-progress">QUESTION ' + (index + 1) + ' OF 4</p>'
+        + '<h2 class="wu-question">' + esc(q.text) + '</h2>'
+        + '<div class="wu-options">';
+      q.options.forEach(function (opt, i) {
+        html += '<button type="button" class="wu-option" data-opt="' + i + '">' + esc(opt.label) + '</button>';
+      });
+      html += '</div>';
+      stage.innerHTML = html;
+      stage.querySelectorAll('.wu-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var opt = q.options[Number(btn.getAttribute('data-opt'))];
+          if (opt.score) state.scores.push(opt.score);
+          if (opt.time) state.time = opt.time;
+          state.step++;
+          if (state.step < QUESTIONS.length) {
+            renderQuestion(state.step);
+          } else {
+            state.door = pickDoor(scoreAnswers(state.scores));
+            renderEnding(state.door, state.time);
+          }
+        });
+      });
+    }
+
+    // The "lightest ending": the visitor is just passing through, so the
+    // ending is one game, one line, no pressure — no secondary nudges.
+    function renderEnding(door, time) {
+      var d = DOORS[door];
+      var light = time === 'passing';
+      var game = GAMES[gameForTime(time)];
+      var others = ORDER.filter(function (k) { return k !== door; });
+
+      var html = '<h2 class="wu-door">' + esc(d.name) + '</h2>'
+        + '<p class="wu-sentence">&ldquo;' + esc(d.sentence) + '&rdquo;</p>';
+
+      if (door === 'player') {
+        html += light
+          ? '<p class="wu-facts">One game, one line, no pressure.</p>'
+          : '';
+        html += '<a class="wu-btn wu-cta" href="' + game.url + '">Play ' + esc(game.name) + ' &rarr;</a>';
+        if (!light && time === '10min') {
+          html += '<p class="wu-secondary">Or, if you want it faster: <a href="' + urls.playBulletDodge + '">Bullet Dodge</a>.</p>';
+        }
+      } else if (door === 'learner') {
+        // Honest Token Facts only: mint live, 1 POL = 1,000 MTX.
+        // No pool claim, no liquidity claim, never a purchase link.
+        html += '<p class="wu-facts">Token facts, nothing more: the mint is live &mdash; 1 POL = 1,000 MTX. No purchase here, just the facts.</p>'
+          + '<a class="wu-btn wu-cta" href="' + urls.lesson1 + '">Read MTX 101: What MTX Is &rarr;</a>';
+        if (!light) {
+          html += '<p class="wu-secondary">After reading, try a game: <a href="' + game.url + '">' + esc(game.name) + '</a>.</p>';
+        }
+      } else {
+        html += '<a class="wu-btn wu-cta" href="' + urls.telegram + '" target="_blank" rel="noopener noreferrer">Join the Telegram channel &rarr;</a>'
+          + '<p class="wu-secondary">Or <a href="' + urls.video + '">watch the videos on this site</a>.</p>';
+        if (!light) {
+          html += '<p class="wu-secondary">While you look around, play a game: <a href="' + game.url + '">' + esc(game.name) + '</a>.</p>';
+        }
+      }
+
+      html += '<p class="wu-other-doors">The doors you didn&rsquo;t take: ';
+      others.forEach(function (k, i) {
+        if (i > 0) html += ' &middot; ';
+        html += '<button type="button" data-door="' + k + '">' + esc(DOORS[k].name) + '</button>';
+      });
+      html += '</p>';
+
+      html += '<div class="wu-actions">'
+        + '<button type="button" class="wu-retake" id="wu-retake">Take the journey again</button>'
+        + '<label class="wu-remember-toggle"><input type="checkbox" id="wu-remember"'
+        + (readStoredDoor() === door ? ' checked' : '')
+        + '> Remember my door on this device</label>'
+        + '</div>';
+
+      stage.innerHTML = html;
+
+      stage.querySelectorAll('[data-door]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderEnding(btn.getAttribute('data-door'), time);
+        });
+      });
+      document.getElementById('wu-retake').addEventListener('click', reset);
+      document.getElementById('wu-remember').addEventListener('change', function (e) {
+        if (e.target.checked) storeDoor(door);
+        else clearStoredDoor();
+      });
+    }
+
+    function reset() {
+      state = { step: 0, scores: [], time: null, door: null };
+      // Rebuild the entry view (it was replaced by the question render).
+      stage.innerHTML = '<p class="wu-kicker">MORPHEUS IS WAITING</p>'
+        + '<h1 class="wu-title">Wake up, Neo&hellip;</h1>'
+        + '<p class="wu-intro">The Matrix has you. Follow the white rabbit &mdash; or answer four questions and find your door.</p>'
+        + '<p class="wu-fineprint">Under a minute. Free. No account, no wallet, no email.</p>'
+        + '<button id="wu-begin" type="button" class="wu-btn wu-btn-primary">Begin</button>'
+        + '<p id="wu-remembered" class="wu-remembered" hidden></p>'
+        + '<p class="wu-skip-line"><a href="' + urls.games + '">Skip &rarr; go straight to the games</a></p>';
+      wireEntry();
+      showRemembered();
+    }
+
+    function showRemembered() {
+      var stored = readStoredDoor();
+      var box = document.getElementById('wu-remembered');
+      if (!stored || !box) return;
+      box.hidden = false;
+      box.innerHTML = 'Last time, you opened <strong>' + esc(DOORS[stored].name) + '</strong>. '
+        + '<button type="button" id="wu-reopen">Open it again</button>'
+        + ' &middot; <button type="button" class="wu-forget" id="wu-forget">Forget it</button>';
+      document.getElementById('wu-reopen').addEventListener('click', function () {
+        // Reopening a remembered door needs no time answer: the lightest
+        // game (Code Breaker) is the default recommendation.
+        renderEnding(stored, '2min');
+      });
+      document.getElementById('wu-forget').addEventListener('click', function () {
+        clearStoredDoor();
+        box.hidden = true;
+        box.innerHTML = '';
+      });
+    }
+
+    function wireEntry() {
+      var begin = document.getElementById('wu-begin');
+      if (begin) {
+        begin.addEventListener('click', function () {
+          renderQuestion(0);
+        });
+      }
+    }
+
+    wireEntry();
+    showRemembered();
+  })();
+</script>

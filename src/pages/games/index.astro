@@ -49,6 +49,34 @@ export const navCategory = "games";
     <a class="freeplay-banner-btn" href={link('/games/casino/free-play')}>Play free ▶</a>
   </div>
 
+  <!-- The Oracle toy (Wave 1 feature): a fortune toy, not a catalog game —
+       it lives on its own page, so it gets a banner here rather than a grid
+       card (the grid is driven by the games catalog, which also feeds the
+       in-site iframe player and the daily challenge). -->
+  <div class="freeplay-banner">
+    <div class="freeplay-banner-text">
+      <h2>🔮 The Oracle</h2>
+      <p>
+        She doesn't predict the future — she tells you what you already know,
+        with better timing. Ask her anything. A toy, not a psychic. For fun only.
+      </p>
+    </div>
+    <a class="freeplay-banner-btn" href={link('/games/oracle/')}>Ask the Oracle ▶</a>
+  </div>
+
+  <!-- Wake Up: first-visit choice journey — four questions, one door.
+       Free, no account, no wallet. -->
+  <div class="freeplay-banner">
+    <div class="freeplay-banner-text">
+      <h2>🌙 Wake Up</h2>
+      <p>
+        New here? Answer four questions and Morpheus will find your door —
+        a game, the MTX facts, or the community. Under a minute.
+      </p>
+    </div>
+    <a class="freeplay-banner-btn" href={link('/games/wake-up/')}>Find your door ▶</a>
+  </div>
+
   <!-- Referral Program Phase 1: perk theme picker ("Neon Grid") -->
   <ReferralThemePicker />
 
