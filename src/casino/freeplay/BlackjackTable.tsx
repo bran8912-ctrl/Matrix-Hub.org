@@ -9,6 +9,14 @@ import {
 import { type Card, defaultRng } from './cards';
 import PlayingCard from './PlayingCard';
 
+export type FreePlayGame =
+  | 'blackjack'
+  | 'poker'
+  | 'slots'
+  | 'roulette'
+  | 'mines'
+  | 'plinko';
+
 export interface TableBankProps {
   bankroll: number;
   /** Deduct credits if affordable; returns false (and changes nothing) otherwise. */
@@ -16,7 +24,7 @@ export interface TableBankProps {
   /** Credit winnings back to the shared play bankroll. */
   credit: (amount: number) => void;
   /** Record a finished round for the session stats strip. */
-  record: (game: 'blackjack' | 'poker', net: number) => void;
+  record: (game: FreePlayGame, net: number) => void;
 }
 
 const CHIP_VALUES = [5, 25, 100, 500];
