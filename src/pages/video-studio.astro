@@ -29,6 +29,8 @@ const PACKAGES = [
   { id: "short-ad", tier: "Short Ad / Reel", price: 49, features: ["15–30s vertical video", "1 concept", "Voiceover + captions", "1 revision"] },
   { id: "product-video", tier: "Product Video", price: 149, features: ["30–60s product video", "Your photos animated", "2 concepts, 2 revisions", "9:16 + 16:9 versions"] },
   { id: "short-scene", tier: "Short Movie Scene", price: 249, features: ["Multi-scene short (up to ~90s)", "Consistent character", "Script + storyboard approval", "2 revisions"] },
+  { id: "caption-burn-in", tier: "Caption & Burn-In", price: 10, features: ["Styled captions burned in", "Your finished video", "On-device transcription", "Per video"] },
+  { id: "repurpose-engine", tier: "Repurpose Engine", price: 39, features: ["1 long video → 3 vertical shorts", "Captions burned in", "9:16 vertical format", "Per source video"] },
 ];
 
 const STEPS = [
@@ -81,7 +83,7 @@ const STEPS = [
 
     <section>
       <h2 class="section-title">PACKAGES</h2>
-      <p class="hint center">Your price is quoted and confirmed with you before any work starts. Orders of $100 or more start with a 50% deposit, balance on delivery; orders under $100 are paid in full up front. Add-ons: extra revision $25 · extra format $25 · hook A/B variant $35 · rush 24-hour delivery $49. We deliver a finished video; we never promise sales, views, or results — what a video earns depends on your offer and your audience.</p>
+      <p class="hint center">Your price is quoted and confirmed with you before any work starts. Orders of $100 or more start with a 50% deposit, balance on delivery; orders under $100 are paid in full up front. Caption &amp; Burn-In uses our on-device transcription pipeline — captions are reviewed, but word-perfect accuracy is not guaranteed. Add-ons: extra revision $25 · extra format $25 · hook A/B variant $35 · rush 24-hour delivery $49. We deliver a finished video; we never promise sales, views, or results — what a video earns depends on your offer and your audience.</p>
       <div class="tools-grid">
         {PACKAGES.map((p) => (
           <div class="tool-card">

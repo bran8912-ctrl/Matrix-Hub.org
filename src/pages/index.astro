@@ -39,6 +39,18 @@ export const navExclude = true;
       </div>
     </section>
 
+    <!-- ════ OFFER STRIP: what the Hub sells ════ -->
+    <section class="offer-strip">
+      <p class="offer-line">
+        AI video ads from <strong>$49</strong> · automation from <strong>$149</strong> — finished work, no promises.
+      </p>
+      <p class="offer-links">
+        <a href={link('/video-studio/')}>Video Studio — ads $49 · product videos $149 · movie scenes $249</a>
+        <span class="offer-sep">·</span>
+        <a href={link('/projects/n8n/')}>Automation — from $149</a>
+      </p>
+    </section>
+
     <!-- ════ MTX LIVE TERMINAL (under the hero; live on-chain reads) ════ -->
     <MtxLiveTerminal client:load />
 
@@ -362,6 +374,25 @@ export const navExclude = true;
         0%, 100% { transform: translateY(0); opacity: 0.6; }
         50%       { transform: translateY(6px); opacity: 1; }
       }
+
+      /* ── Offer Strip ── */
+      .offer-strip {
+        position: relative; z-index: 1;
+        max-width: 860px; margin: 0 auto 2rem; padding: 1.1rem 1.5rem;
+        text-align: center;
+        background: rgba(0,0,0,0.78);
+        border: 1px solid rgba(0,255,65,0.35); border-radius: 4px;
+        box-shadow: 0 0 30px rgba(0,255,65,0.08);
+      }
+      .offer-line {
+        font-size: clamp(0.95rem,2.4vw,1.15rem); letter-spacing: 2px;
+        color: var(--green); margin: 0 0 0.6rem; line-height: 1.6;
+      }
+      .offer-line strong { color: #fff; }
+      .offer-links { font-size: 0.85rem; letter-spacing: 1px; margin: 0; line-height: 1.7; }
+      .offer-links a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+      .offer-links a:hover { color: #fff; }
+      .offer-sep { color: var(--text-muted); margin: 0 0.5rem; }
 
       /* ── Red Pill Reality ── */
       #red-pill-reality { position: relative; z-index: 1; padding: 0 1rem 6rem; }
