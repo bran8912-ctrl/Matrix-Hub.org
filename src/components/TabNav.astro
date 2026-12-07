@@ -170,23 +170,6 @@ const currentPath = Astro.url.pathname;
       font-size: 0.85rem;
       letter-spacing: 0.5px;
     }
-
-    /* Dropdown menus must escape the .tab-list scroll container:
-       overflow-x:auto clips absolutely-positioned children, so the menu
-       never rendered on desktop hover. Fixed positioning (with top/left
-       set by the inline script on hover/focus) puts it under its button. */
-    .dropdown-menu {
-      position: fixed;
-      top: auto;
-      left: auto;
-    }
-
-    /* Hide menus while the nav itself is scrolling, so a stale
-       fixed position never shows mid-scroll. */
-    .tab-nav.nav-scrolling .dropdown-menu {
-      visibility: hidden !important;
-      opacity: 0 !important;
-    }
   }
 
   .tab-item {
@@ -313,6 +296,30 @@ const currentPath = Astro.url.pathname;
     color: var(--theme-primary, #00ff99);
     font-weight: bold;
     text-shadow: 0 0 10px var(--theme-glow, rgba(0, 255, 153, 0.8));
+  }
+
+  /* Desktop dropdowns: .tab-list is a horizontal scroll container
+     (overflow-x:auto), which clips absolutely-positioned children — that is
+     why the menus never rendered on desktop hover. On desktop the menus are
+     position:fixed with top/left set by the inline script on hover/focus,
+     so they sit under their button instead of inside the scroll container.
+     NOTE: this block must stay AFTER the base .dropdown-menu rules above
+     (and uses a more specific selector) — an earlier attempt placed it
+     before them and the base `position:absolute; top:100%` won the cascade,
+     so the fix silently did nothing. */
+  @media (min-width: 769px) {
+    .tab-nav .dropdown-menu {
+      position: fixed;
+      top: auto;
+      left: auto;
+    }
+
+    /* Hide menus while the nav itself is scrolling, so a stale
+       fixed position never shows mid-scroll. */
+    .tab-nav.nav-scrolling .dropdown-menu {
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
   }
 
   /* Responsive styles */
