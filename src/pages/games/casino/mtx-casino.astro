@@ -1,6 +1,7 @@
 ---
 import { link } from '../../../utils/site';
 import Layout from "../../../components/Layout.astro";
+import CasinoLegalNotice from "../../../components/CasinoLegalNotice.astro";
 
 export const prerender = true;
 export const title = "MTX Casino";
@@ -8,6 +9,7 @@ export const navCategory = "casino";
 ---
 
 <Layout title="MTX Casino - Matrix Hub">
+  <CasinoLegalNotice />
   <meta http-equiv="refresh" content={`0; url=${link('/games/casino/')}`} />
   <div class="container mx-auto p-8">
     <h1 class="text-3xl font-bold mb-4">MTX Casino</h1>

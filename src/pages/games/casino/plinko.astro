@@ -1,6 +1,7 @@
 ---
 import { link } from "../../../utils/site";
 import Layout from "../../../components/Layout.astro";
+import CasinoLegalNotice from "../../../components/CasinoLegalNotice.astro";
 import CasinoGameWrapper from "../../../components/CasinoGameWrapper";
 import PlinkoGame from "../../../casino/plinko/PlinkoGame";
 
@@ -11,6 +12,7 @@ export const navCategory = "casino";
 ---
 
 <Layout title="Plinko — Coming Soon - Matrix Hub Casino" description="Plinko is not live for MTX wagers. It stays disabled until the VRF-backed game flow is implemented.">
+  <CasinoLegalNotice />
   <div class="container mx-auto px-4 py-8">
     <p class="mb-2 text-sm text-green-300/80"><a href={link('/games/casino/')} class="hover:text-green-300">← MTX Casino</a></p>
     <h1 class="text-4xl font-bold mb-3 text-green-400">Plinko — Coming Soon</h1>
