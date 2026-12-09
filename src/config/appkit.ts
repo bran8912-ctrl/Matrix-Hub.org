@@ -22,6 +22,6 @@ if (!walletConnectEnabled) {
 export const metadata = {
   name: 'Matrix Hub',
   description: 'Matrix Hub - Tools, Modules, and MTX Token Ecosystem',
-  url: typeof window !== 'undefined' ? window.location.origin : 'https://matrix-hub.org',
-  icons: [typeof window !== 'undefined' ? `${window.location.origin}/favicon.ico` : 'https://matrix-hub.org/favicon.ico']
+  url: typeof window !== 'undefined' ? window.location.origin + '/Matrix-Hub.org' : 'https://bran8912-ctrl.github.io/Matrix-Hub.org',
+  icons: [typeof window !== 'undefined' ? `${window.location.origin}/Matrix-Hub.org/favicon.ico` : 'https://bran8912-ctrl.github.io/Matrix-Hub.org/favicon.ico']
 }
