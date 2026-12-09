@@ -9,49 +9,58 @@ export const navCategory = "clubhouse";
 
 const rooms = [
   {
-    href: link("/clubhouse/glass-wall"),
-    icon: "🧊",
-    name: "The Glass Wall",
+    href: link("/clubhouse/classroom"),
+    icon: "📚",
+    step: "Learn",
+    name: "MTX 101 Classroom",
     blurb:
-      "The transparency room: MTX supply, the mint rate, the casino reserve and the VRF fuel gauge, read live from Polygon — or shown as failed, never filled in with prose.",
+      "Thirteen short lessons, in order — what MTX is, how to check it yourself, and where the honest gaps are.",
   },
   {
     href: link("/proving-ground"),
     icon: "🎯",
+    step: "Practice",
     name: "The Proving Ground",
     blurb:
-      "The trainer: spot the fake MTX token against the real one, walk a mint step by step, and verify a contract the way a pro would.",
+      "Hands-on checks: spot the fake MTX token, walk a mint step by step, and verify a contract the way a pro would.",
   },
   {
     href: link("/clubhouse/atlas"),
     icon: "🗺️",
+    step: "Explore",
     name: "Quest Atlas",
     blurb:
-      "A walkable map of the whole project — every building is a door to a real page, and the plaza plinth lights up as you finish the Proving Ground exercises.",
+      "A walkable map of the whole project — every building is a door to a real page, with plain links below the map too.",
+  },
+  {
+    href: link("/clubhouse/glass-wall"),
+    icon: "🧊",
+    step: "Verify",
+    name: "The Glass Wall",
+    blurb:
+      "The transparency room: MTX supply, the mint rate, the casino reserve and the VRF fuel gauge, read live from Polygon — or shown as unavailable, never filled in with prose.",
   },
   {
     href: link("/clubhouse/studio"),
     icon: "🎬",
-    name: "The Reel Foundry — Studio",
+    step: "Create",
+    name: "The Reel Foundry — Trial Studio",
     blurb:
-      "The Video Studio's trial room: trim a clip, add captions, burn them in and export — the reel tools run entirely on your own device.",
-  },
-  {
-    href: link("/clubhouse/classroom"),
-    icon: "📚",
-    name: "MTX 101 Classroom",
-    blurb:
-      "The MTX 101 lesson series as decks you flip through in order — thirteen lessons, from what MTX is to the honest gaps, all live.",
+      "Trim a clip, add captions, burn them in and export — the trial reel tools run entirely on your own device.",
   },
 ];
 ---
 
-<Layout title="The Clubhouse - Matrix Hub">
+<Layout title="The Clubhouse - Matrix Hub" description="The hands-on wing of Matrix Hub: MTX 101 lessons, Proving Ground practice, Quest Atlas, the Glass Wall transparency room, and the Reel Foundry trial studio.">
   <div class="container mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold mb-4 text-green-400">🏠 The Clubhouse</h1>
-    <p class="text-xl text-gray-300 mb-8">
-      The hands-on wing of Matrix Hub. Every room below is live and does
-      what its card says — no sign-up, nothing to install.
+    <p class="text-xl text-gray-300 mb-3">
+      The hands-on wing of Matrix Hub. Start with the lessons, practice the
+      checks, then explore, verify, or create — no sign-up, nothing to install.
+    </p>
+    <p class="text-gray-400 mb-8">
+      New to MTX? Follow the rooms in order. Already know the basics? Jump
+      straight to the room you need.
     </p>
 
     <div class="grid gap-6 md:grid-cols-2">
@@ -61,10 +70,12 @@ const rooms = [
             href={room.href}
             class="block bg-gray-900/60 border-2 border-green-500/50 rounded-lg p-6 hover:border-green-400 transition-colors"
           >
+            <p class="text-sm font-semibold uppercase tracking-wide text-green-400 mb-2">{room.step}</p>
             <h2 class="text-2xl font-bold text-green-300 mb-2">
-              {room.icon} {room.name}
+              <span aria-hidden="true">{room.icon}</span> {room.name}
             </h2>
             <p class="text-gray-300">{room.blurb}</p>
+            <p class="mt-4 font-semibold text-green-300">Open room →</p>
           </a>
         ))
       }

@@ -9,8 +9,9 @@ export const title = "The Glass Wall";
 export const navCategory = "clubhouse";
 ---
 
-<Layout title="The Glass Wall - Matrix Hub">
+<Layout title="The Glass Wall - Matrix Hub" description="Matrix Hub transparency room: live Polygon reads for MTX, the casino reserve, Dice limits, and VRF fuel, with unavailable values labelled plainly.">
   <div class="container mx-auto px-4 py-8">
+    <p class="mb-2 text-sm text-green-300/80"><a href={link('/clubhouse/')} class="hover:text-green-300">← The Clubhouse</a></p>
     <h1 class="text-4xl font-bold mb-4 text-green-400">🧊 The Glass Wall</h1>
     <p class="text-xl text-gray-300 mb-4">
       The Clubhouse's transparency room. Most project sites ask you to
@@ -26,8 +27,9 @@ export const navCategory = "clubhouse";
       CasinoCore contract, read from the chain the same way), the VRF
       panel (the LINK balance and fulfilled-request count of the
       Chainlink subscription that fuels Dice randomness, read live from
-      the same snapshot), the service status, and the crew log — what
-      our automation runners actually did, published as summaries.
+      the same snapshot), the service status, and the crew log. Status and
+      crew-log entries appear only when a published feed is available;
+      until then those panels say so plainly.
     </p>
 
     <!-- The room's one rule, stated up front. -->
@@ -55,9 +57,10 @@ export const navCategory = "clubhouse";
         CasinoCore's own bet limits, and the Chainlink VRF coordinator's
         subscription — through the MTX Live Terminal's read
         path: keyless public Polygon endpoints with failover, an explicit
-        failure state per figure, and nothing cached. The status panel is fed by Upptime monitors (open
-        source, MIT) once HQ finishes wiring that feed; the crew log is
-        published by our own runner tooling as summaries only. MTX is the
+        failure state per figure, and nothing cached. The service-status
+        and crew-log panels read published feeds only; when no feed is
+        available they show unavailable rather than a status nobody
+        measured. MTX is the
         utility token of the Matrix Hub ecosystem; nothing here is
         financial advice, and nothing here promises anything about price.
       </p>
