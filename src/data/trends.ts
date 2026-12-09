@@ -29,7 +29,7 @@ export const trendPosts: TrendPost[] = [
     date: "2026-11-10",
     dateLabel: "Nov 10, 2026",
     headline: "Matrix Hub is live — free arcade games, no wallet needed",
-    body: "Matrix Hub is live at matrix-hub.org, and the free arcade games are playable right now. There is nothing to install and no wallet needed to play them. If you are looking for a quick game in your browser, that is the place to start.",
+    body: "Matrix Hub is live at bran8912-ctrl.github.io/Matrix-Hub.org, and the free arcade games are playable right now. There is nothing to install and no wallet needed to play them. If you are looking for a quick game in your browser, that is the place to start.",
     kind: "site",
   },
   {
@@ -43,7 +43,7 @@ export const trendPosts: TrendPost[] = [
     date: "2026-11-11",
     dateLabel: "Nov 11, 2026",
     headline: "Find what's new on Matrix Hub in one place: the content feed",
-    body: "Matrix Hub has a content feed at matrix-hub.org/content-feed that lists what is on the site, by category, with recent updates at the top. It is the fastest way to see what has been added or changed without clicking through every section. The same feed is also available as public data at matrix-hub.org/public-feed.json.",
+    body: "Matrix Hub has a content feed at bran8912-ctrl.github.io/Matrix-Hub.org/content-feed that lists what is on the site, by category, with recent updates at the top. It is the fastest way to see what has been added or changed without clicking through every section. The same feed is also available as public data at bran8912-ctrl.github.io/Matrix-Hub.org/public-feed.json.",
     kind: "site",
   },
   {
@@ -57,7 +57,7 @@ export const trendPosts: TrendPost[] = [
     date: "2026-11-11",
     dateLabel: "Nov 11, 2026",
     headline: "Watch this space: Matrix Hub's intro video is coming to YouTube",
-    body: "Matrix Hub has a YouTube channel, Matrix Hub (@thematrixhub-q1s), and an intro video is being prepared to show what the site offers. There is no video on the channel yet, so this is a heads-up, not a launch — check back here and we will link it the day it goes live. In the meantime, the site itself is live at matrix-hub.org.",
+    body: "Matrix Hub has a YouTube channel, Matrix Hub (@thematrixhub-q1s), and an intro video is being prepared to show what the site offers. There is no video on the channel yet, so this is a heads-up, not a launch — check back here and we will link it the day it goes live. In the meantime, the site itself is live at bran8912-ctrl.github.io/Matrix-Hub.org.",
     kind: "site",
   },
 ];
