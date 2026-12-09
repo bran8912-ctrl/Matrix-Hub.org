@@ -7,10 +7,10 @@ export const prerender = true;
 export const title = "Search";
 ---
 
-<Layout title="Search - Matrix Hub">
+<Layout title="Search - Matrix Hub" description="Search Matrix Hub services, Academy lessons, Clubhouse rooms, games, tools, docs, and MTX pages.">
   <div class="search-page">
     <div class="search-header">
-      <h1 class="page-title">SEARCH</h1>
+      <h1 class="page-title">Search Matrix Hub</h1>
       <p class="page-subtitle">
         Search every page on Matrix Hub — games, tools, docs, the MTX token pages and more.
       </p>
@@ -18,9 +18,25 @@ export const title = "Search";
 
     <link href={link('/pagefind/pagefind-ui.css')} rel="stylesheet" />
     <div id="search" class="search-box"></div>
-    <p id="search-fallback" class="search-fallback" hidden>
-      Search runs on the live site — its index is generated each time the site is built.
+    <noscript>
+      <p class="search-fallback">Search needs JavaScript. Use the popular doors below or the Site Index instead.</p>
+    </noscript>
+    <p id="search-fallback" class="search-fallback" hidden role="status">
+      Search could not load just now. Use the popular doors below or the Site Index instead.
     </p>
+    <nav class="popular-doors" aria-label="Popular Matrix Hub pages">
+      <h2>Popular doors</h2>
+      <ul>
+        <li><a href={link('/video-studio/')}>Video Studio</a></li>
+        <li><a href={link('/projects/n8n/')}>Business Automation</a></li>
+        <li><a href={link('/academy/')}>Academy</a></li>
+        <li><a href={link('/clubhouse/')}>Clubhouse</a></li>
+        <li><a href={link('/games/')}>Free Games</a></li>
+        <li><a href={link('/tools/')}>Tools &amp; Calculators</a></li>
+        <li><a href={link('/security/')}>Security &amp; Proof</a></li>
+        <li><a href={link('/content-feed/')}>Site Index</a></li>
+      </ul>
+    </nav>
     <script src={link('/pagefind/pagefind-ui.js')} is:inline></script>
     <script is:inline>
       window.addEventListener("DOMContentLoaded", function () {
@@ -55,11 +71,11 @@ export const title = "Search";
   }
 
   .page-title {
-    font-size: 2.8rem;
+    font-size: clamp(2rem, 6vw, 2.8rem);
     color: var(--theme-primary);
     text-shadow: 0 0 20px var(--theme-glow);
     font-family: "Courier New", monospace;
-    letter-spacing: 4px;
+    letter-spacing: 1px;
     margin-bottom: 1rem;
   }
 
@@ -86,6 +102,45 @@ export const title = "Search";
 
   .search-fallback {
     text-align: center;
-    opacity: 0.75;
+    color: var(--mh-muted, #c9d1d9);
+    line-height: 1.6;
+  }
+
+  .popular-doors {
+    margin-top: 2.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--mh-border, rgba(255, 255, 255, 0.25));
+    border-radius: var(--mh-radius, 12px);
+    background: var(--mh-surface-soft, rgba(255, 255, 255, 0.04));
+  }
+
+  .popular-doors h2 {
+    margin: 0 0 1rem;
+    color: var(--theme-primary);
+    font-family: "Courier New", monospace;
+    font-size: 1.2rem;
+  }
+
+  .popular-doors ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .popular-doors a {
+    display: block;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--mh-border, rgba(255, 255, 255, 0.25));
+    border-radius: var(--mh-radius-sm, 8px);
+    color: var(--theme-text, #e0e0e0);
+    text-decoration: none;
+  }
+
+  .popular-doors a:hover {
+    border-color: var(--theme-primary);
+    color: var(--theme-primary);
   }
 </style>

@@ -4,7 +4,7 @@ import { link } from "../utils/site";
 
 export const prerender = true;
 
-export const title = "Free Financial Tools";
+export const title = "Tools & Calculators";
 export const navCategory = "tools";
 
 // ── Free Financial Tools Data ──────────────────────────────────────────────
@@ -57,24 +57,24 @@ const groupedTools = TOOLS.reduce((acc, tool) => {
 }, {} as Record<string, typeof TOOLS>);
 ---
 
-<Layout title="Free Financial Tools - Matrix Hub">
+<Layout title="Tools & Calculators — Matrix Hub" description="Matrix Hub calculators and practical resources, including the free per-diem offer comparator, checklist, and mini-pack interest list.">
   <div class="tools-page">
     <div class="tools-header">
-      <h1 class="page-title">FREE FINANCIAL TOOLS</h1>
+      <h1 class="page-title">Tools & Calculators</h1>
       <p class="page-subtitle">
-        Curated collection of free and low-cost financial tools to help you invest, save, and earn.
+        Start with tools built here, then browse clearly labelled referral resources. Market charts and quant resources live on their own page.
       </p>
     </div>
 
     <div class="tools-intro">
       <div class="intro-card">
-        <h2>💡 Why These Tools?</h2>
+        <h2>How to read this page</h2>
         <p>Each tool has been selected for:</p>
         <ul>
-          <li><strong>Real Value:</strong> Established, legitimate platforms</li>
+          <li><strong>Built here first:</strong> Matrix Hub calculators are listed before referral resources</li>
           <li><strong>Sign-up Bonuses:</strong> Some links carry a referral offer — the amount and conditions are listed on each card, checked on the date shown</li>
           <li><strong>Check the terms:</strong> Fees and offer conditions are set by each platform — read them before you sign up</li>
-          <li><strong>Security First:</strong> Established and secure</li>
+          <li><strong>External links:</strong> referral cards open the provider site in a new tab</li>
         </ul>
       </div>
     </div>
@@ -82,7 +82,7 @@ const groupedTools = TOOLS.reduce((acc, tool) => {
 
     <!-- Internal Matrix Hub tools (built here, not referral links) -->
     <section class="tools-section">
-      <h2 class="section-title">MATRIX HUB TOOLS</h2>
+      <h2 class="section-title">Matrix Hub tools</h2>
       <div class="tools-grid">
         <div class="tool-card">
           <div class="tool-header">
@@ -103,13 +103,34 @@ const groupedTools = TOOLS.reduce((acc, tool) => {
             Compare Offers →
           </a>
         </div>
+        <div class="tool-card">
+          <div class="tool-header"><span class="tool-emoji" aria-hidden="true">✓</span><span class="tool-badge">FREE</span></div>
+          <h3 class="tool-title">Per-Diem Offer Checklist</h3>
+          <p class="tool-description">12 questions to ask before you take the road job — per-diem days, tax treatment, hours, lodging, travel, gaps, and written terms.</p>
+          <a href={link("/tools/per-diem-cheat-sheet/")} class="tool-cta">Open checklist →</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header"><span class="tool-emoji" aria-hidden="true">▣</span><span class="tool-badge">$9 INTEREST</span></div>
+          <h3 class="tool-title">Shipfitter Mini-Pack</h3>
+          <p class="tool-description">Join the interest list for the proposed $9 fit-up and print-reading mini-pack. No payment is taken today.</p>
+          <a href={link("/tools/per-diem-preorder/")} class="tool-cta">Join interest list →</a>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header"><span class="tool-emoji" aria-hidden="true">↗</span><span class="tool-badge">MARKETS</span></div>
+          <h3 class="tool-title">Market Charts &amp; Quant Resources</h3>
+          <p class="tool-description">Live charts, a crypto screener, and open-source swarm/quant resources — separated from calculators and referral offers.</p>
+          <a href={link("/useful-tools/")} class="tool-cta">Open market tools →</a>
+        </div>
       </div>
     </section>
 
     <!-- Tools by Category -->
-    {Object.entries(groupedTools).map(([category, tools]) => (
-      <section class="tools-section">
-        <h2 class="section-title">{category}</h2>
+    <section class="tools-section">
+      <h2 class="section-title">Referral resources</h2>
+      <p class="section-note">Some links may pay Matrix Hub a referral bonus at no extra cost to you. Offers were checked on 2026-11-12; provider terms at sign-up apply.</p>
+      {Object.entries(groupedTools).map(([category, tools]) => (
+        <div class="referral-group">
+          <h3 class="referral-heading">{category}</h3>
         <div class="tools-grid">
           {tools.map((tool) => (
             <div class="tool-card">
@@ -124,18 +145,19 @@ const groupedTools = TOOLS.reduce((acc, tool) => {
                   <span class="feature-tag">{feature}</span>
                 ))}
               </div>
-              <a href={tool.url} target="_blank" rel="noopener noreferrer" class="tool-cta">
-                Get Started →
+              <a href={tool.url} target="_blank" rel="noopener noreferrer sponsored" class="tool-cta" aria-label={`Visit ${tool.title} (external referral link)`}>
+                Visit provider ↗
               </a>
             </div>
           ))}
+          </div>
         </div>
-      </section>
-    ))}
+      ))}
+    </section>
 
     <div class="tools-footer">
       <div class="footer-card">
-        <h2>🔒 Safety & Transparency</h2>
+        <h2>Safety &amp; transparency</h2>
         <p>
           All referral links on this page are transparent. When you sign up through these links, 
           we may receive a referral bonus at no extra cost to you.
@@ -238,7 +260,7 @@ const groupedTools = TOOLS.reduce((acc, tool) => {
 
   .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
   }
@@ -370,4 +392,8 @@ const groupedTools = TOOLS.reduce((acc, tool) => {
       padding: 1.5rem;
     }
   }
+</style>
+<style>
+  .section-note { max-width: 820px; margin: 0 auto 1.5rem; text-align: center; line-height: 1.6; opacity: 0.92; }
+  .referral-heading { color: var(--theme-primary); font-family: 'Courier New', monospace; letter-spacing: 0.08em; margin: 1.5rem 0 0.75rem; }
 </style>

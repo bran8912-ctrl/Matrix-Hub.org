@@ -13,11 +13,12 @@ const contractAddress = MTX.address;
 const blockExplorerUrl = MTX.blockExplorerUrl;
 ---
 
-<Layout title="MTX Token Contract - Matrix Hub">
+<Layout title="MTX Token Contract - Matrix Hub" description="Official MTX contract address on Polygon, with pointers to Security & Proof, Buy MTX, tokenomics, and the disclaimer.">
   <div class="contract-page">
     <h1 class="page-title">MTX Token Contract</h1>
     <p class="page-description">
-      Official MTX token smart contract information and details
+      The official MTX contract address — and where to verify it before
+      sending POL. MTX has no guaranteed value and is not an investment.
     </p>
 
     <div class="contract-info">
@@ -71,10 +72,18 @@ const blockExplorerUrl = MTX.blockExplorerUrl;
           <li><strong>Max Supply:</strong> {MTX.maxSupply.toLocaleString()} MTX</li>
           <li><strong>Mint Rate:</strong> 1 POL = {MTX.maticToMtxRate.toLocaleString()} MTX</li>
           <li><strong>Burn Mechanism:</strong> None — the casino does not burn MTX</li>
-          <li><strong>Utility:</strong> Access to casino and premium tools</li>
-          <li><strong>Distribution:</strong> Gradual release via POL purchases</li>
+          <li><strong>Utility:</strong> Utility token for Matrix Hub; Dice is the live casino game</li>
+          <li><strong>Distribution:</strong> Direct mint from the contract at the fixed rate</li>
         </ul>
-        <a href={link('/docs/mtx-tokenomics')} class="btn-link">View Full Tokenomics →</a>
+        <p>
+          <a href={link('/docs/mtx-tokenomics/')} class="btn-link">View Full Tokenomics →</a>
+        </p>
+        <p>
+          <a href={link('/security/')} class="btn-link">Verify contracts and the fake-token warning →</a>
+        </p>
+        <p>
+          <a href={link('/docs/disclaimer/')} class="btn-link">Read the Disclaimer →</a>
+        </p>
       </div>
 
       <div class="info-card">
@@ -97,9 +106,9 @@ const blockExplorerUrl = MTX.blockExplorerUrl;
       <div class="info-card security">
         <h2>🔒 Security</h2>
         <ul>
-          <li>Smart contract based on OpenZeppelin standards</li>
-          <li>Deployed on Polygon for low fees and maximum security</li>
-          <li>All transactions are transparent and verifiable on-chain</li>
+          <li>Source code is verified on PolygonScan — read it from Security &amp; Proof</li>
+          <li>Deployed on Polygon (Chain ID: 137); network fees vary</li>
+          <li>Transactions can be checked on PolygonScan</li>
           <li>Always verify the contract address before sending POL</li>
           <li>Contract owner: <code class="owner-addr">{MTX.owner.slice(0, 10)}...{MTX.owner.slice(-8)}</code></li>
         </ul>
@@ -160,6 +169,8 @@ const blockExplorerUrl = MTX.blockExplorerUrl;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
     padding: 0.75rem 0;
     border-bottom: 1px solid rgba(0, 255, 153, 0.1);
   }

@@ -1,4 +1,5 @@
 ---
+import { link } from "../utils/site";
 import Layout from "../components/Layout.astro";
 import GiscusComments from "../components/GiscusComments.astro";
 import { trendPosts } from "../data/trends";
@@ -12,16 +13,43 @@ export const navExclude = true;
 const posts = [...trendPosts]
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 5);
+
+const relatedByHeadline: Record<string, { href: string; label: string }> = {
+  "Matrix Hub is live — free arcade games, no wallet needed": {
+    href: link("/games/"),
+    label: "Open the free games catalog",
+  },
+  "MTX, explained: the utility token for Matrix Hub": {
+    href: link("/security/"),
+    label: "Read Security & Proof",
+  },
+  "Find what's new on Matrix Hub in one place: the content feed": {
+    href: link("/content-feed/"),
+    label: "Open the Site Index",
+  },
+  "More useful tools are on the way to Matrix Hub": {
+    href: link("/tools/"),
+    label: "Open Tools & Calculators",
+  },
+};
 ---
 
-<Layout title="Trends - Matrix Hub">
+<Layout title="Trends Archive - Matrix Hub" description="Archived Matrix Hub trend posts from November 10-11, 2026, with links to the current pages they describe.">
   <div class="trends-page">
     <div class="trends-header">
-      <h1 class="page-title">TRENDS</h1>
+      <h1 class="page-title">Trends Archive</h1>
       <p class="page-subtitle">
-        What is worth checking on Matrix Hub today — new and notable on the site, in short, plain posts.
+        Short Matrix Hub posts from November 10–11, 2026. This page is an
+        archive, not a live news feed; use Search or the Site Index for the
+        current site.
       </p>
     </div>
+
+    <p class="archive-note">
+      <strong>Archive note:</strong> no newer Trends posts are published here.
+      Dates stay on every card so older announcements are not mistaken for
+      current offers or status.
+    </p>
 
     <div class="trends-list">
       {posts.map((post) => (
@@ -32,6 +60,13 @@ const posts = [...trendPosts]
           </div>
           <h2 class="trend-headline">{post.headline}</h2>
           <p class="trend-body">{post.body}</p>
+          {relatedByHeadline[post.headline] && (
+            <p class="trend-link">
+              <a href={relatedByHeadline[post.headline].href}>
+                {relatedByHeadline[post.headline].label} →
+              </a>
+            </p>
+          )}
         </article>
       ))}
     </div>
@@ -52,11 +87,11 @@ const posts = [...trendPosts]
   }
 
   .page-title {
-    font-size: 2.8rem;
+    font-size: clamp(2rem, 6vw, 2.8rem);
     color: var(--theme-primary);
     text-shadow: 0 0 20px var(--theme-glow);
     font-family: 'Courier New', monospace;
-    letter-spacing: 4px;
+    letter-spacing: 1px;
     margin-bottom: 1rem;
   }
 
@@ -66,6 +101,26 @@ const posts = [...trendPosts]
     max-width: 700px;
     margin: 0 auto;
     opacity: 0.9;
+  }
+
+  .archive-note {
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255, 193, 7, 0.45);
+    border-radius: 8px;
+    background: rgba(255, 193, 7, 0.08);
+    color: var(--theme-text);
+    line-height: 1.6;
+  }
+
+  .trend-link {
+    margin: 1rem 0 0;
+  }
+
+  .trend-link a {
+    color: var(--theme-primary);
+    font-weight: bold;
   }
 
   .trends-list {

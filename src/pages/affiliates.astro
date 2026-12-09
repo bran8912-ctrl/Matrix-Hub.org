@@ -105,34 +105,34 @@ const DEALS = [
   },
   {
     category: "shopping",
-    label: "HOT DEALS",
+    label: "SHOPPING",
     emoji: "🔥",
-    title: "TEMU — Hot Deals & Free Gifts",
-    description: "Score $0 free gifts on your first orders. Flash deals on trending products with free shipping and free returns within 90 days.",
+    title: "TEMU — Shopping Offers",
+    description: "Shopping offers may be available through this link. Any gift, shipping, or returns terms are set by Temu and shown on its site.",
     url: "https://temu.to/k/prxuzyej54g",
-    badge: "FREE GIFTS",
+    badge: "CHECK TERMS",
     badgeColor: "#FFD700",
-    bonus: "$0 gift items",
+    bonus: "Offer terms on Temu's site",
   },
   {
     category: "shopping",
-    label: "$200 COUPONS",
+    label: "COUPONS",
     emoji: "🎟️",
-    title: "TEMU — $200 Coupon Bundle",
-    description: "Claim a massive $200 coupon bundle on eligible orders. Stack savings across categories for maximum value on your purchases.",
+    title: "TEMU — Coupon Offers",
+    description: "Coupon offers may be available on eligible orders. Amounts, eligibility, and expiry are set by Temu and shown on its site.",
     url: "https://temu.to/k/plk7nt89x6c",
-    badge: "$200 OFF",
+    badge: "CHECK TERMS",
     badgeColor: "#00ff99",
-    bonus: "$200 coupon bundle",
+    bonus: "Coupon terms on Temu's site",
   },
   {
     category: "shopping",
     label: "BEST SELLERS",
     emoji: "🏆",
     title: "TEMU — Best Sellers",
-    description: "Shop the most popular, highest-rated products at unbeatable prices. Curated best-sellers across tech, fashion, home, and more.",
+    description: "Browse products Temu presents as best sellers across tech, fashion, home, and more. Prices and ratings change — check the listing.",
     url: "https://temu.to/k/pjbw6mpytbx",
-    badge: "TOP RATED",
+    badge: "BEST SELLERS",
     badgeColor: "#FFD700",
     bonus: "Trending products",
   },
@@ -257,11 +257,11 @@ const DEALS = [
     label: "SUPPLEMENTS",
     emoji: "💪",
     title: "Redcon1 — Premium Supplements",
-    description: "Military-grade performance supplements trusted by professional athletes. Pre-workout, protein, recovery, and more with exclusive rewards for new customers.",
-    url: "http://rwrd.io/nr6geao?s",
-    badge: "REWARDS",
+    description: "Performance supplements including pre-workout, protein, and recovery products. Any rewards offer is set by Redcon1 and shown on its site.",
+    url: "https://rwrd.io/nr6geao?s",
+    badge: "CHECK TERMS",
     badgeColor: "#ff0040",
-    bonus: "Exclusive rewards program",
+    bonus: "Rewards terms on Redcon1's site",
   },
 
   // ── Food & Delivery ──────────────────────────────────────────────────────
@@ -270,11 +270,11 @@ const DEALS = [
     label: "FOOD DELIVERY",
     emoji: "🍕",
     title: "DoorDash — Food Delivery",
-    description: "Get food from your favorite local restaurants and chains delivered to your door. New users get sign-up savings on their first orders.",
+    description: "Get food from local restaurants and chains delivered to your door. Any new-user savings are set by DoorDash and shown during signup.",
     url: "https://drd.sh/W94sSoxe4jsGyFoO",
-    badge: "NEW USER BONUS",
+    badge: "CHECK TERMS",
     badgeColor: "#ff6600",
-    bonus: "First order savings",
+    bonus: "Savings terms on DoorDash's site",
   },
 ];
 
@@ -292,23 +292,23 @@ const CATEGORIES = [
 ];
 ---
 
-<Layout title="Affiliate Deals — Matrix Hub">
+<Layout title="Affiliate Deals — Matrix Hub" description="Disclosed Matrix Hub affiliate links for crypto, finance, AI tools, shopping, gaming, health, and food delivery. Partner terms control every offer.">
   <div class="affiliates-page">
 
     <!-- ── Page Header ── -->
     <div class="page-header">
       <div class="header-badge">PARTNER NETWORK</div>
-      <h1 class="page-title">AFFILIATE HUB</h1>
+      <h1 class="page-title">Affiliate Hub</h1>
       <p class="page-subtitle">
         Curated partner deals — crypto, finance, AI tools, shopping, gaming &amp; more.<br />
-        Every link supports the Matrix Hub ecosystem. 100% free to use.
+        Links are disclosed as affiliate links; partner terms control every offer.
       </p>
       <div class="header-stats">
         <span class="stat">{DEALS.length} <small>deals</small></span>
         <span class="stat-divider">·</span>
         <span class="stat">{CATEGORIES.length - 1} <small>categories</small></span>
         <span class="stat-divider">·</span>
-        <span class="stat">0 <small>cost to you</small></span>
+        <span class="stat">Disclosed <small>commission links</small></span>
       </div>
     </div>
 
@@ -327,12 +327,17 @@ const CATEGORIES = [
           class={`filter-btn ${cat.key === "all" ? "active" : ""}`}
           data-category={cat.key}
           type="button"
+          aria-pressed={cat.key === "all" ? "true" : "false"}
         >
           {cat.label}
           <span class="filter-count">{cat.count}</span>
         </button>
       ))}
     </nav>
+
+    <p class="results-count" id="affiliate-results-count" role="status" aria-live="polite">
+      Showing {DEALS.length} deals
+    </p>
 
     <!-- ── Deals Grid ── -->
     <div class="deals-grid" id="deals-grid">
@@ -365,7 +370,7 @@ const CATEGORIES = [
           <a
             href={deal.url}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer sponsored"
             class="deal-cta"
             data-deal={deal.title}
             data-category={deal.category}
@@ -420,6 +425,7 @@ const CATEGORIES = [
     const grid      = document.getElementById('deals-grid');
     const noResults = document.getElementById('no-results');
     const filterNav = document.getElementById('filter-nav');
+    const resultsCount = document.getElementById('affiliate-results-count');
 
     if (!grid || !noResults || !filterNav) return;
 
@@ -430,8 +436,9 @@ const CATEGORIES = [
       const cat = btn.dataset.category;
 
       // Update active tab
-      filterNav.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      filterNav.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
       // Filter cards
       let visible = 0;
@@ -442,6 +449,7 @@ const CATEGORIES = [
       });
 
       noResults.style.display = visible === 0 ? 'block' : 'none';
+      if (resultsCount) resultsCount.textContent = 'Showing ' + visible + (visible === 1 ? ' deal' : ' deals');
     });
   })();
 </script>
@@ -595,10 +603,17 @@ const CATEGORIES = [
     color: #000;
   }
 
+  .results-count {
+    margin: -0.75rem 0 1.25rem;
+    color: var(--theme-text);
+    opacity: 0.85;
+    font-size: 0.9rem;
+  }
+
   /* ── Deals Grid ──────────────────────────────────────────────────────── */
   .deals-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 1.25rem;
   }
 

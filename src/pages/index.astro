@@ -5,11 +5,11 @@ import ReferralCodeEntry from "../components/ReferralCodeEntry.astro";
 import MtxLiveTerminal from "../components/MtxLiveTerminal.tsx";
 
 export const prerender = true;
-export const navExclude = true;
+export const title = "Start Here";
+export const navCategory = "home";
 ---
 
-<Layout title="The Matrix Hub — Wake Up">
-    <canvas id="matrix-canvas"></canvas>
+<Layout title="The Matrix Hub — Wake Up" description="Matrix Hub start page: video ads from $49, business automation from $149, academy training, free games, tools, and MTX.">
 
     <!-- ════ SECTION 1: THE PILL CHOICE ════ -->
     <section id="pill-choice">
@@ -95,42 +95,24 @@ export const navExclude = true;
         </p>
       </div>
 
-      <!-- Video 2: The Way Out -->
+      <!-- Directory: choose by job, not by legacy section name -->
       <div class="section-block">
         <div class="section-header">
-          <span class="section-label label-green">The Escape</span>
-          <h2 class="section-title title-green">🚀 Your Way Out of the Matrix</h2>
-          <p class="section-subtitle">Blockchain tools, token economy, and a community building real alternatives.</p>
+          <span class="section-label label-green">Start Here</span>
+          <h2 class="section-title title-green">Choose Your Door</h2>
+          <p class="section-subtitle">Services, training, games, tools, and proof — organized by what you came to do.</p>
         </div>
-        <div class="video-wrap green-border">
-          <!--
-            ╔══════════════════════════════════════════════════════════════╗
-            ║  CONFIGURE VIDEO 2                                           ║
-            ║  Replace YOUTUBE_VIDEO_ID_2 in the iframe src below with    ║
-            ║  the YouTube video ID for your Matrix Hub intro video.       ║
-            ╚══════════════════════════════════════════════════════════════╝
-          -->
-          <div class="video-placeholder" id="ph-video2">
-            <span class="ph-icon">🎬</span>
-            <span class="ph-title" style="color:var(--green);">Matrix Hub Site Intro Video</span>
-            <span class="ph-hint">
-              Our intro video is on its way — everything below is live now.
-            </span>
-          </div>
-          <iframe
-            id="video2-frame"
-            src="https://www.youtube-nocookie.com/embed/YOUTUBE_VIDEO_ID_2?rel=0&modestbranding=1&color=white"
-            title="Matrix Hub — Site Introduction"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy"
-            style="display:none"
-          ></iframe>
+        <div class="directory-grid">
+          <a href={link('/video-studio/')} class="directory-card"><strong>Video Studio</strong><span>Ads from $49 · product videos $149 · movie scenes $249</span></a>
+          <a href={link('/projects/n8n/')} class="directory-card"><strong>Business Automation</strong><span>Done-for-you systems from $149 setup</span></a>
+          <a href={link('/academy/')} class="directory-card"><strong>Academy</strong><span>Shipyard fit-up training and MPL Coach</span></a>
+          <a href={link('/clubhouse/')} class="directory-card"><strong>Clubhouse</strong><span>Classroom, Glass Wall, Quest Atlas, and Proving Ground</span></a>
+          <a href={link('/games/')} class="directory-card"><strong>Free Games</strong><span>Browser games — no wallet needed</span></a>
+          <a href={link('/tools/')} class="directory-card"><strong>Tools &amp; Calculators</strong><span>Per-diem comparator and practical resources</span></a>
+          <a href={link('/games/casino/')} class="directory-card"><strong>MTX Casino</strong><span>Dice live on Polygon · Slots testnet-only</span></a>
+          <a href={link('/security/')} class="directory-card"><strong>Security &amp; Proof</strong><span>Contracts, reserves, and honest gaps</span></a>
         </div>
-        <p class="video-caption">
-          Blockchain tools, MTX token economy, provably-fair casino games, free arcade games,
-          and a community of builders choosing a different way. This is the Matrix Hub.
-        </p>
+        <p class="video-caption">Blockchain tools, MTX token economy, on-chain casino games, free arcade games, and a community of builders choosing a different way. This is the Matrix Hub.</p>
       </div>
 
       <!-- Free Games -->
@@ -191,63 +173,6 @@ export const navExclude = true;
     </section>
 
     <script>
-      // Matrix Rain
-      (function () {
-        const canvas = document.getElementById('matrix-canvas') as HTMLCanvasElement;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d')!;
-        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()';
-        const fs = 14;
-        let cols: number;
-        let drops: number[];
-
-        function resize() {
-          canvas.width  = window.innerWidth;
-          canvas.height = window.innerHeight;
-          cols = Math.floor(canvas.width / fs);
-          if (!drops || drops.length !== cols) {
-            drops = Array.from({ length: cols }, () => Math.random() * -50);
-          } else {
-            while (drops.length < cols) drops.push(0);
-            drops.length = cols;
-          }
-        }
-        resize();
-        window.addEventListener('resize', resize);
-
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion) {
-          // Keep the canvas visible but static — just draw one dim frame and stop
-          ctx.fillStyle = 'rgba(0,0,0,0.92)';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          return;
-        }
-
-        let rafId: number;
-        let paused = false;
-
-        function draw() {
-          if (!paused) {
-            ctx.fillStyle = 'rgba(0,0,0,0.06)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.font = `${fs}px monospace`;
-            ctx.fillStyle = '#00cc33';
-            for (let i = 0; i < drops.length; i++) {
-              ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fs, drops[i] * fs);
-              if (drops[i] * fs > canvas.height && Math.random() > 0.975) drops[i] = 0;
-              drops[i] += 1;
-            }
-          }
-          rafId = requestAnimationFrame(draw);
-        }
-
-        document.addEventListener('visibilitychange', () => {
-          paused = document.visibilityState !== 'visible';
-        });
-
-        rafId = requestAnimationFrame(draw);
-      })();
-
       // Typewriter effect
       (function () {
         const el = document.getElementById('typewriter');
@@ -270,25 +195,10 @@ export const navExclude = true;
         tick();
       })();
 
-      // Show real iframe only when video ID has been configured
-      (function () {
-        const videos: [string, string, string][] = [
-          ['video2-frame', 'ph-video2', 'YOUTUBE_VIDEO_ID_2'],
-        ];
-        for (const [frameId, phId, placeholder] of videos) {
-          const frame = document.getElementById(frameId) as HTMLIFrameElement | null;
-          const ph    = document.getElementById(phId);
-          if (!frame || !ph) continue;
-          if (!frame.src.includes(placeholder)) {
-            frame.style.display = '';
-            ph.style.display = 'none';
-          }
-        }
-      })();
     </script>
   
-<style is:global>
-      :root {
+<style>
+      #pill-choice, .offer-strip, #red-pill-reality {
         --green: #00ff41;
         --green-dim: #00cc33;
         --green-glow: rgba(0,255,65,0.6);
@@ -301,14 +211,11 @@ export const navExclude = true;
         --text-muted: rgba(0,255,65,0.65);
         --font: 'Courier New', 'Lucida Console', monospace;
       }
-      html { scroll-behavior: smooth; }
-      body { overflow-x: hidden; }
-      #matrix-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
       /* ── Pill Choice ── */
       #pill-choice {
         position: relative; z-index: 1;
-        min-height: 100vh; display: flex;
+        min-height: min(760px, calc(100vh - 180px)); display: flex;
         align-items: center; justify-content: center; padding: 2rem 1rem;
       }
       .pill-inner {
@@ -468,6 +375,12 @@ export const navExclude = true;
         border-color: #ffd700; background: rgba(255,200,0,0.08);
         box-shadow: 0 0 30px rgba(255,200,0,0.25); color: #fff;
       }
+
+      .directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1rem; }
+      .directory-card { display: grid; gap: 0.45rem; padding: 1.1rem; background: rgba(0,0,0,0.68); border: 1px solid rgba(0,255,65,0.28); border-radius: 12px; color: var(--green); text-decoration: none; }
+      .directory-card:hover { border-color: var(--green); background: rgba(0,255,65,0.07); }
+      .directory-card strong { letter-spacing: 1px; text-transform: uppercase; }
+      .directory-card span { color: rgba(220,255,220,0.78); line-height: 1.55; }
 
       /* CTA */
       .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }

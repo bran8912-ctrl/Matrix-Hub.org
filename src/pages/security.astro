@@ -90,7 +90,7 @@ const fingerprints = [
 ];
 ---
 
-<Layout title="Security & Proof - Matrix Hub">
+<Layout title="Security & Proof - Matrix Hub" description="Verified MTX and casino contracts, fake-token warning, direct mint facts, small-pool disclosure, Dice fee routing, and honest gaps.">
   <div class="security-page">
     <h1 class="page-title">Security &amp; Proof</h1>
     <p class="page-description">
@@ -207,10 +207,12 @@ const fingerprints = [
           with <strong>0.32 LINK</strong>.
         </li>
         <li>
-          <strong>Fee split:</strong> every bet is routed on-chain by the
-          contract: <strong>88% to the payout side, 6% to liquidity, 4% to
-          the reserve, 2% to development.</strong> No MTX is burned by
-          the casino.
+          <strong>Fee routing:</strong> every Dice bet is routed on-chain
+          by the contract: <strong>88% reserve-routing share + 4% reserve
+          share = 92% to CasinoReserve; 6% to liquidity; 2% to
+          development.</strong> The 88% share is not a player payout.
+          Player payouts come from the Dice game math and are paid from the
+          reserve. No MTX is burned by the casino.
         </li>
         <li>
           <strong>Limits:</strong> bets run <strong>1 to 1,000 MTX</strong>.

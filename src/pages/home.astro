@@ -14,17 +14,27 @@ import ReferralCodeEntry from "../components/ReferralCodeEntry.astro";
 
 export const prerender = true;
 
-export const title = "Home";
+export const title = "Hub Dashboard";
 export const navCategory = "home";
 ---
 
-<Layout title="The Matrix Hub - Blockchain Tools & Casino">
+<Layout title="Hub Dashboard — Matrix Hub" description="Matrix Hub dashboard: services, academy, MTX, casino status, tools, and community links.">
   <div class="homepage-header">
+    <p class="dashboard-eyebrow">Hub Dashboard</p>
     <h1 class="matrix-title">THE MATRIX HUB</h1>
     <p class="matrix-subtitle">
-      Your gateway to blockchain tools, MTX token ecosystem, and provably fair casino games.
+      Services, academy training, tools, free games, and the MTX ecosystem — with live status labelled plainly.
     </p>
   </div>
+
+  <section class="dashboard-directory" aria-label="Matrix Hub sections">
+    <a href={link('/video-studio/')}><strong>Video Studio</strong><span>Ads from $49</span></a>
+    <a href={link('/projects/n8n/')}><strong>Automation</strong><span>Systems from $149 setup</span></a>
+    <a href={link('/academy/')}><strong>Academy</strong><span>Training tracks</span></a>
+    <a href={link('/games/')}><strong>Free Games</strong><span>No wallet needed</span></a>
+    <a href={link('/tools/')}><strong>Tools</strong><span>Calculators &amp; resources</span></a>
+    <a href={link('/security/')}><strong>Security &amp; Proof</strong><span>Verify before you trust</span></a>
+  </section>
 
   <!-- Referral Program Phase 1: invite strip + code entry (approved design §1) -->
   <section class="invite-strip">
@@ -49,12 +59,11 @@ export const navCategory = "home";
   <section class="n8n-cta">
     <div class="n8n-cta-card">
       <div class="n8n-cta-badge">AI Automation</div>
-      <h2>Bring n8n into your Matrix Hub workflow</h2>
+      <h2>Business automation, done for you</h2>
       <p>
-        Launch workflows, route requests, and connect your site into a real automation layer using the
-        self-hostable n8n runtime.
+        Speed-to-lead, no-show, invoice, review, after-hours, and campaign systems — priced plainly and requested through one intake form.
       </p>
-      <a class="n8n-cta-link" href={link('/projects/n8n')}>Explore n8n</a>
+      <a class="n8n-cta-link" href={link('/projects/n8n/')}>Explore automation services</a>
     </div>
   </section>
 
@@ -72,8 +81,8 @@ export const navCategory = "home";
   <section class="profit-console-section">
     <div class="profit-console-header">
       <span class="profit-console-label">Local Engine</span>
-      <h2>💸 Matrix Profit Console</h2>
-      <p>Explore monetization ideas and estimate affiliate revenue. Runs entirely in your browser.</p>
+      <h2>Matrix Profit Console</h2>
+      <p>Explore monetization ideas and estimate affiliate revenue with your own assumptions. Runs entirely in your browser; estimates are not earnings promises.</p>
     </div>
     <MatrixProfitBot />
   </section>
@@ -89,6 +98,12 @@ export const navCategory = "home";
 </Layout>
 
 <style>
+  .dashboard-eyebrow { text-align: center; letter-spacing: 0.28em; text-transform: uppercase; color: var(--theme-primary); font-family: 'Courier New', monospace; font-weight: 700; margin-bottom: 0.5rem; }
+  .dashboard-directory { max-width: 980px; margin: 0 auto 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem; }
+  .dashboard-directory a { display: grid; gap: 0.35rem; padding: 1rem; border: 1px solid var(--mh-border); border-radius: var(--mh-radius); background: var(--mh-surface); color: var(--theme-text); text-decoration: none; }
+  .dashboard-directory a:hover { border-color: var(--theme-primary); }
+  .dashboard-directory strong { color: var(--theme-primary); }
+  .dashboard-directory span { opacity: 0.88; line-height: 1.45; }
   .invite-strip {
     max-width: 760px;
     margin: 0 auto 8px auto;

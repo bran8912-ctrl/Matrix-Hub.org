@@ -4,40 +4,34 @@ import Layout from "../components/Layout.astro";
 
 export const prerender = true;
 
-export const title = "AI Video Generator";
-export const navCategory = "tools";
+export const title = "Storyboard Builder";
+export const navCategory = "services";
 
-const PRICING = [
-  { tier: "Short Ad / Reel", price: "$49", features: ["15–30s vertical video", "1 concept", "Voiceover + captions", "1 revision"] },
-  { tier: "Product Video", price: "$149", features: ["30–60s product video", "Your photos animated", "2 concepts, 2 revisions", "9:16 + 16:9 versions"] },
-  { tier: "Short Movie Scene", price: "$249", features: ["Multi-scene short (up to ~90s)", "Consistent character", "Script + storyboard approval", "2 revisions"] },
-];
 
 const PIPELINE = [
   { step: "1. Brief", text: "You describe the video: business, offer, style, length, format." },
   { step: "2. Storyboard", text: "We draft a shot list you can review before any rendering starts." },
-  { step: "3. Generate", text: "CPU lane today: animated scenes, captions, voiceover. GPU-generated clips are coming in a later phase." },
+  { step: "3. Generate", text: "Animated scenes, captions, and voiceover are produced from the approved storyboard." },
   { step: "4. Voice + Edit", text: "Narration, captions burned in, end card with your call to action." },
   { step: "5. QA + Rights", text: "Every video is checked and carries an AI-generated disclosure before delivery." },
   { step: "6. Export", text: "MP4 in 9:16, 16:9, or 1:1 — yours to post anywhere." },
 ];
 ---
 
-<Layout title="AI Video Generator + Short Movie Maker - Matrix Hub">
+<Layout title="Storyboard Builder — Matrix Hub Video Studio" description="Build a video storyboard in your browser, then order the finished video through Matrix Hub Video Studio.">
   <div class="video-page">
     <div class="video-header">
-      <h1 class="page-title">AI VIDEO GENERATOR</h1>
+      <h1 class="page-title">Storyboard Builder</h1>
       <p class="page-subtitle">
-        Short ads, product videos, and short movie scenes — made by the Matrix Hub Video Studio.
-        Build a storyboard below in your browser, then request the finished video from our studio.
+        Sketch the ad before you order it. Build a storyboard below in your browser, then send the finished-video order through Video Studio.
       </p>
       <p class="disclosure-note">All videos from this studio are AI-generated and are labelled as such.</p>
-      <p class="disclosure-note"><a href={link('/video-studio')} style="color: var(--theme-primary);">For businesses: see live demos, packages, and ordering on the Video Studio page →</a></p>
+      <p class="disclosure-note"><a href={link('/video-studio/')} style="color: var(--theme-primary);">See live demos, packages, and ordering on the Video Studio page →</a></p>
     </div>
 
     <section class="studio-card">
-      <h2>🎬 Build Your Storyboard</h2>
-      <p class="hint">This preview runs entirely in your browser. It does not render a video — it drafts the storyboard our studio will produce from. When it looks right, use “Request this video”.</p>
+      <h2>Build your storyboard</h2>
+      <p class="hint">This preview runs entirely in your browser. It does not render a video — it drafts the storyboard our studio will produce from. When it looks right, continue to Video Studio to order.</p>
       <form id="brief-form" class="brief-form">
         <label>Business or project name
           <input id="f-business" type="text" placeholder="e.g. Sunrise Coffee — Farmington" required />
@@ -78,18 +72,13 @@ const PIPELINE = [
         <h3>Your storyboard</h3>
         <div id="shots"></div>
         <p id="sb-meta" class="hint"></p>
-        <button id="request-btn" type="button" class="tool-cta">Request this video</button>
-        <p id="request-note" class="hint" hidden>
-          Request noted in this browser only — online ordering opens in Phase 2.
-          For now, bring this storyboard to the studio: the Video Studio team reviews every
-          request, confirms price and timeline with you first, and only then renders.
-          No payment is taken on this page.
-        </p>
+        <a class="tool-cta" href={link('/video-studio/#order')}>Order this video in Video Studio →</a>
+        <p class="hint">No payment is taken on this page. Video Studio confirms your brief, price, and timeline before production starts.</p>
       </div>
     </section>
 
     <section>
-      <h2 class="section-title">HOW IT WORKS</h2>
+      <h2 class="section-title">How it works</h2>
       <div class="tools-grid">
         {PIPELINE.map((p) => (
           <div class="tool-card">
@@ -98,11 +87,11 @@ const PIPELINE = [
           </div>
         ))}
       </div>
-      <p class="hint center">Pipeline status: the CPU lane (animated scenes, captions, Kokoro voiceover, FFmpeg edit) is built and producing samples today. The GPU lane (fully generated motion clips) arrives in a later phase — we will not pretend a preview is a finished render.</p>
+      <p class="hint center">The storyboard is a preview, not a finished render. The studio confirms the brief before production.</p>
     </section>
 
     <section>
-      <h2 class="section-title">SAMPLE GALLERY</h2>
+      <h2 class="section-title">Sample</h2>
       <div class="tools-grid">
         <div class="tool-card">
           <div class="tool-header"><span class="tool-emoji">☕</span><span class="tool-badge">SAMPLE</span></div>
@@ -110,35 +99,21 @@ const PIPELINE = [
           <p class="tool-description">
             Fictional demo client. 27-second vertical ad (720×1280, 9:16), 5 scenes,
             Kokoro voiceover, burned-in captions, AI-disclosure end card.
-            Produced end-to-end by the CPU lane — no stock footage, no GPU.
+            Produced end-to-end by the studio pipeline.
           </p>
           <div class="tool-features"><span class="feature-tag">9:16</span><span class="feature-tag">27s</span><span class="feature-tag">Voiceover</span><span class="feature-tag">Captions</span></div>
         </div>
-        <div class="tool-card">
-          <div class="tool-header"><span class="tool-emoji">🎞️</span><span class="tool-badge">COMING</span></div>
-          <h3 class="tool-title">More samples in production</h3>
-          <p class="tool-description">Product-video and short-scene samples are next in the studio queue. Every sample will be labelled AI-generated and made only from licensed or owned assets.</p>
-          <div class="tool-features"><span class="feature-tag">Product</span><span class="feature-tag">Short Scene</span></div>
-        </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">PRICING</h2>
-      <p class="hint center">Quoted and confirmed with you before any work starts. Orders of $100 or more start with a 50% deposit, balance on delivery; orders under $100 are paid in full up front. Add-ons: extra revision $25 · extra format $25 · hook A/B variant $35 · rush 24-hour delivery $49. We never promise sales, views, or results — we deliver a finished video; what it earns depends on your offer and audience.</p>
-      <div class="tools-grid">
-        {PRICING.map((p) => (
-          <div class="tool-card">
-            <div class="tool-header"><span class="price">{p.price}</span></div>
-            <h3 class="tool-title">{p.tier}</h3>
-            <div class="tool-features">{p.features.map((f) => (<span class="feature-tag">{f}</span>))}</div>
-          </div>
-        ))}
-      </div>
+    <section class="studio-card">
+      <h2>Prices and ordering</h2>
+      <p class="hint">Short Ad / Reel $49 · Product Video $149 · Short Movie Scene $249 · Caption &amp; Burn-In $10 · Repurpose Engine $39. Orders of $100 or more start with a 50% deposit; orders under $100 are paid in full up front.</p>
+      <p><a class="tool-cta" href={link('/video-studio/#order')}>See packages and order →</a></p>
     </section>
 
     <div class="footer-card">
-      <h2>🤖 AI Disclosure</h2>
+      <h2>AI disclosure</h2>
       <p>Videos from Matrix Hub Video Studio are generated with AI tools and human review. Every delivered video carries an “AI-generated video — Matrix Hub Video Studio” end card. We only use licensed, owned, or client-supplied assets, and we never clone a voice without written consent.</p>
     </div>
   </div>
@@ -180,9 +155,6 @@ const PIPELINE = [
         'Format ' + aspect + ' · approx. ' + (per * n + 2) + 's incl. 2s end card with your call to action and AI disclosure.';
       document.getElementById('storyboard').hidden = false;
     });
-    document.getElementById('request-btn').addEventListener('click', function () {
-      document.getElementById('request-note').hidden = false;
-    });
   })();
 </script>
 
@@ -207,7 +179,7 @@ const PIPELINE = [
   .storyboard { margin-top: 1.5rem; }
   .storyboard h3 { color: var(--theme-primary); margin-bottom: 0.75rem; }
   .shot { background: rgba(0,0,0,0.45); border: 1px solid rgba(0,255,153,0.2); border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 0.5rem; color: var(--theme-text); }
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
   .tool-card { background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,153,0.2); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; }
   .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
   .tool-emoji { font-size: 2.5rem; }

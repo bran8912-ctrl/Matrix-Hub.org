@@ -15,19 +15,29 @@ const isDeployed = MTX.isDeployed;
 const contractAddress = MTX.address;
 ---
 
-<Layout title="Buy MTX - Matrix Hub">
+<Layout title="Buy MTX - Matrix Hub" description="Buy MTX by direct mint at 1 POL = 1,000 MTX or through the small QuickSwap pool. MTX has no guaranteed value and is not an investment.">
   <div class="buy-mtx-page">
     <h1 class="page-title">Buy MTX</h1>
     <p class="page-description">
-      Purchase MTX tokens directly with POL using our secure direct mint feature.
-      The QuickSwap pool is live too (1 POL + 1,000 MTX) — but the pool is small, so direct mint at the fixed 1 POL = 1,000 MTX rate is the better deal right now.
+      Mint MTX directly with POL at the fixed contract rate of
+      1 POL = 1,000 MTX, or compare the small QuickSwap pool
+      (1 POL + 1,000 MTX) before swapping.
     </p>
+
+    <div class="risk-notice" role="note">
+      <strong>Read before buying:</strong> MTX is a utility token for Matrix
+      Hub. It has <strong>no guaranteed value</strong>, is
+      <strong>not an investment</strong>, and the QuickSwap pool is small —
+      larger sells can move the price as they fill. Verify the contract on
+      <a href={link('/security/')}>Security &amp; Proof</a> and read the
+      <a href={link('/docs/disclaimer/')}>Disclaimer</a> first.
+    </div>
 
     <!-- First-visit guided tour (Card 4) — placement: Maya Chen -->
     <GuidedTour tour="buy" />
 
     <!-- Direct Mint Component -->
-    <div class="buy-section">
+    <div class="buy-section" id="direct-mint">
       <BuyMTX client:load />
     </div>
 
@@ -36,28 +46,28 @@ const contractAddress = MTX.address;
       
       <div class="purchase-options">
         <div class="option-card">
-          <h3>🚀 Direct Mint (Recommended for Onboarding)</h3>
+          <h3>Direct Mint</h3>
           <ul>
             <li><strong>Fixed Rate:</strong> 1 POL = 1,000 MTX</li>
-            <li><strong>Lower Gas:</strong> Single transaction, lower fees</li>
-            <li><strong>Instant:</strong> Immediate MTX minting to your wallet</li>
-            <li><strong>Perfect For:</strong> Small purchases, first-time users</li>
-            <li><strong>Security:</strong> Direct interaction with verified contract</li>
+            <li><strong>One contract call:</strong> POL is sent to the MTX contract and MTX is minted to your wallet</li>
+            <li><strong>Settlement:</strong> Minted when the Polygon transaction confirms</li>
+            <li><strong>Start small:</strong> A small first mint lets you verify the address and network</li>
+            <li><strong>Verify first:</strong> Check the contract address against Security &amp; Proof</li>
           </ul>
           <div class="cta">
-            <a href="#" class="cta-button direct">Use Direct Mint Above ↑</a>
+            <a href="#direct-mint" class="cta-button direct">Go to Direct Mint ↑</a>
           </div>
         </div>
 
         <div class="option-card">
-          <h3>💱 QuickSwap DEX (Live — Small Pool)</h3>
+          <h3>QuickSwap Pool — Live, Small</h3>
           <ul>
             <li><strong>Live pool:</strong> 1 POL + 1,000 MTX on QuickSwap — you can swap WPOL for MTX there right now.</li>
-            <li><strong>Direct mint is the better rate:</strong> the fixed 1 POL = 1,000 MTX mint has no slippage; the pool is small, so its price can move on larger swaps.</li>
+            <li><strong>Compare before swapping:</strong> direct mint uses the fixed 1 POL = 1,000 MTX rate with no pool slippage; the pool price can move, especially on larger swaps.</li>
             <li><strong>Check the price:</strong> before swapping, compare the pool price with the fixed mint rate.</li>
           </ul>
           <div class="cta">
-            <a href="https://quickswap.exchange/#/swap?inputCurrency=0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270&outputCurrency=0x53307e1db6c5cb6773c9495ca140372016dfe266" target="_blank" rel="noopener noreferrer" class="cta-button uniswap" title="Small pool (1 POL + 1,000 MTX) — direct mint is the better rate for now">
+            <a href="https://quickswap.exchange/#/swap?inputCurrency=0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270&outputCurrency=0x53307e1db6c5cb6773c9495ca140372016dfe266" target="_blank" rel="noopener noreferrer" class="cta-button uniswap" title="Small pool (1 POL + 1,000 MTX) — compare with the fixed direct-mint rate before swapping">
               Trade on QuickSwap ↗
             </a>
           </div>
@@ -65,7 +75,7 @@ const contractAddress = MTX.address;
       </div>
 
       <div class="token-facts">
-        <h3>📋 Token Facts — Verified On-Chain Nov 10, 2026</h3>
+        <h3>Token Facts — Verified On-Chain Nov 10, 2026</h3>
         <ul>
           <li><strong>Contract:</strong> {contractAddress} (<a href={`https://polygonscan.com/address/${contractAddress}`} target="_blank" rel="noopener noreferrer">view on PolygonScan</a>)</li>
           <li><strong>Direct mint:</strong> Live — minting is not paused</li>
@@ -111,7 +121,7 @@ const contractAddress = MTX.address;
         <ol>
           <li><strong>Add MTX to Wallet:</strong> Use the "Add MTX to Wallet" button to track your balance</li>
           <li><strong>Connect Wallet:</strong> Visit the <a href={link('/wallet')}>wallet page</a> to view your MTX holdings</li>
-          <li><strong>Explore Features:</strong> Use MTX to access premium tools and more</li>
+          <li><strong>Use MTX where accepted:</strong> Dice is live; other casino tables keep their stated status</li>
           <li><strong>Join Community:</strong> Connect with other users on Telegram</li>
         </ol>
         <p class="sell-link">Want to sell later? <a href={link('/sell-mtx')}>See how cashing out works →</a></p>
@@ -147,6 +157,22 @@ const contractAddress = MTX.address;
     margin-right: auto;
   }
 
+  .risk-notice {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255, 193, 7, 0.55);
+    border-radius: 8px;
+    background: rgba(255, 193, 7, 0.08);
+    color: var(--theme-text);
+    line-height: 1.65;
+  }
+
+  .risk-notice a {
+    color: var(--theme-primary);
+    font-weight: bold;
+  }
+
   .buy-section {
     margin: 2rem 0 3rem 0;
     display: flex;
@@ -174,7 +200,7 @@ const contractAddress = MTX.address;
 
   .purchase-options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 2rem;
     margin-bottom: 3rem;
   }
