@@ -43,7 +43,7 @@ if (!OWNERS_PASSWORD_HASH || OWNERS_PASSWORD_HASH === 'sha256-placeholder' || OW
     <div id="password-gate" class="password-gate">
       <div class="password-container">
         <h1 class="portal-title">🔐 MATRIX-HUB OWNERS PORTAL</h1>
-        <p class="portal-subtitle">Authorized Access Only</p>
+        <p class="portal-subtitle">Owner tools page — the unlock below is a convenience gate, not access control; nothing sensitive lives behind it.</p>
         
         <div class="wallet-section">
           <button type="button" id="wallet-unlock-btn" class="submit-btn wallet-btn">
@@ -95,15 +95,13 @@ if (!OWNERS_PASSWORD_HASH || OWNERS_PASSWORD_HASH === 'sha256-placeholder' || OW
         note. The owner ordered this trade-off: the portal holds nothing
         sensitive, and anything with real authority is gated on-chain. */}
     <div id="portal-content" class="portal-content" style="display: none;">
-      <h1 class="welcome-title">🎯 WELCOME TO THE MATRIX-HUB COMMAND CENTER</h1>
+      <h1 class="welcome-title">🛠️ OWNER TOOLS</h1>
       
       <div class="intro-section">
         <p class="intro-text">
-          This is your central hub for managing the Matrix-Hub ecosystem. From here, you control 
-          content workflows, marketing feeds, analytics, and ecosystem updates.
-        </p>
-        <p class="highlight-text">
-          <strong>🚀 Matrix-Hub</strong> is investor-ready, feature-rich, and built for scale.
+          Owner tools and reference notes for running Matrix Hub. This page
+          is a convenience view; anything with real authority still requires
+          the owner wallet signature on-chain.
         </p>
       </div>
 
@@ -207,59 +205,8 @@ if (!OWNERS_PASSWORD_HASH || OWNERS_PASSWORD_HASH === 'sha256-placeholder' || OW
           </ul>
           <p class="feed-info">
             Location: <code>/public/content-analytics.json</code><br>
-            Use for investor presentations and ecosystem reporting
+            Internal reference only
           </p>
-        </div>
-      </section>
-
-      <!-- Ecosystem Management Section -->
-      <section class="tool-section">
-        <h2 class="section-title">🎮 Matrix-Hub Ecosystem Management</h2>
-        
-        <div class="tool-card">
-          <h3>💎 What Makes Matrix-Hub Powerful</h3>
-          <ul>
-            <li><strong>MTX Token Economy</strong> - Utility token with real use cases in casino and tools</li>
-            <li><strong>Provably Fair Casino</strong> - On-chain gaming with Slots, Blackjack, Roulette</li>
-            <li><strong>Modular Architecture</strong> - Expandable tools and features ecosystem</li>
-            <li><strong>Web3 Integration</strong> - Wallet connectivity and blockchain interactions</li>
-            <li><strong>Community-Driven</strong> - GitHub-to-MTX rewards for contributors</li>
-            <li><strong>Professional Build</strong> - Astro 5 + React 19 + TypeScript + TailwindCSS</li>
-          </ul>
-        </div>
-
-        <div class="tool-card">
-          <h3>📢 Messaging for Investors & Marketing</h3>
-          <p><strong>Elevator Pitch:</strong></p>
-          <blockquote class="pitch">
-            Matrix-Hub is a live blockchain-powered platform combining web tools, 
-            casino games, and a token economy. Built on Polygon with MTX token, 
-            featuring provably fair gaming, expandable tooling modules, and a 
-            community-driven GitHub-to-MTX reward system. Investor-ready with 
-            smart contracts, documentation, and professional architecture.
-          </blockquote>
-
-          <p><strong>Key Stats to Highlight:</strong></p>
-          <ul>
-            <li>✓ Production-ready smart contracts on Polygon</li>
-            <li>✓ 3 casino games with on-chain transactions</li>
-            <li>✓ Comprehensive tokenomics and DAO governance</li>
-            <li>✓ Modern tech stack (Astro 5, React 19, TypeScript)</li>
-            <li>✓ Active community and contribution system</li>
-            <li>✓ Fully documented codebase and APIs</li>
-          </ul>
-        </div>
-
-        <div class="tool-card">
-          <h3>🚀 Quick Action Checklist</h3>
-          <ol>
-            <li><strong>Run Analytics:</strong> <code>node content-workflow.js analytics</code></li>
-            <li><strong>Generate Feed:</strong> <code>node content-workflow.js generate</code></li>
-            <li><strong>Start Watch Mode:</strong> <code>node content-workflow.js watch</code> (for live updates)</li>
-            <li><strong>Review Metrics:</strong> Check <code>public/content-analytics.json</code></li>
-            <li><strong>Update Marketing:</strong> Use <code>public/public-feed.json</code> for campaigns</li>
-            <li><strong>Monitor Errors:</strong> Check <code>content-workflow-errors.log</code></li>
-          </ol>
         </div>
       </section>
 
