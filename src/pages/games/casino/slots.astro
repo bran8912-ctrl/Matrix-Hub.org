@@ -1,4 +1,5 @@
 ---
+import { link } from "../../../utils/site";
 import Layout from "../../../components/Layout.astro";
 import SlotsPage from "../../../components/SlotsPage";
 import ReferralGamePanel from "../../../components/ReferralGamePanel.astro";
@@ -9,8 +10,11 @@ export const title = "Slots";
 export const navCategory = "casino";
 ---
 
-<Layout title="Slots - Matrix-Hub Casino">
+<Layout title="Slots — Testnet Only - Matrix Hub Casino" description="Slots is built and proven on the Amoy testnet with mock VRF. It is not live on Polygon mainnet.">
   <div class="container mx-auto px-4 py-8">
+    <p class="mb-2 text-sm text-green-300/80"><a href={link('/games/casino/')} class="hover:text-green-300">← MTX Casino</a></p>
+    <h1 class="text-4xl font-bold mb-3 text-yellow-200">Slots — Testnet Only</h1>
+    <p class="text-xl text-gray-300 mb-8">Built and proven on the Amoy testnet with mock VRF. Slots is not live on Polygon mainnet, and no mainnet Slots wagers are offered here.</p>
     <SlotsPage client:only="react" />
   </div>
 

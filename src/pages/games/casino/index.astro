@@ -10,9 +10,9 @@ export const title = "Casino Games";
 export const navCategory = "casino";
 ---
 
-<Layout title="Casino - Matrix-Hub">
+<Layout title="MTX Casino - Matrix Hub" description="MTX Casino status: Dice is live on Polygon with Chainlink VRF, Slots is Amoy testnet only, free-play practice tables are open, and other tables are coming soon.">
   <div class="container mx-auto px-4 py-8">
-    <h1 class="text-4xl font-bold mb-6 text-green-400">🎰 MTX Casino</h1>
+    <h1 class="text-4xl font-bold mb-6 text-green-400"><span aria-hidden="true">🎰</span> MTX Casino</h1>
     <p class="text-xl text-gray-300 mb-4">
       Dice is live on Polygon — wagers are settled by Chainlink VRF. Slots is built and proven on the Amoy testnet and is not live on mainnet yet. Other games arrive as their outcomes move on-chain.
     </p>
@@ -30,9 +30,9 @@ export const navCategory = "casino";
       class="block bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-dashed border-green-500 transition-colors mb-8"
     >
       <div class="text-4xl mb-2 text-center">🃏🎴</div>
-      <h3 class="text-2xl font-bold text-green-400 mb-2 text-center">
+      <h2 class="text-2xl font-bold text-green-400 mb-2 text-center">
         Free-Play Floor — practice first, free
-      </h3>
+      </h2>
       <p class="text-gray-300 mb-2 text-center">
         Blackjack and Jacks or Better video poker with play chips. No wallet,
         no MTX, nothing to win or lose — just learn the games.
@@ -40,58 +40,69 @@ export const navCategory = "casino";
       <p class="text-sm text-green-400 text-center">Free — play now</p>
     </a>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-      <!-- Slots -->
-      <a href={link('/games/casino/slots')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-green-500 transition-colors">
-        <div class="text-5xl mb-3 text-center">🎰</div>
-        <h3 class="text-2xl font-bold text-green-400 mb-2">Slots</h3>
-        <p class="text-gray-300 mb-2">On-chain spins are built and proven on the Amoy testnet (mock VRF) — not live on Polygon mainnet yet.</p>
-        <p class="text-sm text-yellow-400">In build — testnet only</p>
-      </a>
+    <section aria-labelledby="casino-games-heading" class="mb-8">
+      <h2 id="casino-games-heading" class="text-3xl font-bold text-green-400 mb-2">Games by status</h2>
+      <p class="text-gray-300 mb-6">
+        Live first, testnet second, coming-soon tables last. Status is written
+        on every card — colour is never the only signal.
+      </p>
 
-      <!-- Blackjack -->
-      <a href={link('/games/casino/blackjack')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-green-500 transition-colors">
-        <div class="text-5xl mb-3 text-center">🃏</div>
-        <h3 class="text-2xl font-bold text-green-400 mb-2">Blackjack</h3>
-        <p class="text-gray-300 mb-2">Disabled until hand actions and outcomes are settled on-chain.</p>
-        <p class="text-sm text-yellow-400">Coming soon</p>
-      </a>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dice: the only live mainnet game -->
+        <a href={link('/games/casino/dice')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-green-400 transition-colors" aria-label="Dice, live on Polygon mainnet">
+          <div class="text-5xl mb-3 text-center" aria-hidden="true">🎲</div>
+          <p class="text-sm font-bold uppercase tracking-wide text-green-300 mb-2">Live — Polygon mainnet</p>
+          <h3 class="text-2xl font-bold text-green-400 mb-2">Dice</h3>
+          <p class="text-gray-300 mb-2">Single-round Dice; the settled on-chain Chainlink VRF roll is authoritative.</p>
+          <p class="text-sm font-semibold text-green-300">Play Dice →</p>
+        </a>
 
-      <!-- Roulette -->
-      <a href={link('/games/casino/roulette')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-green-500 transition-colors">
-        <div class="text-5xl mb-3 text-center">🎡</div>
-        <h3 class="text-2xl font-bold text-green-400 mb-2">Roulette</h3>
-        <p class="text-gray-300 mb-2">Disabled until wheel outcomes and payouts are settled on-chain.</p>
-        <p class="text-sm text-yellow-400">Coming soon</p>
-      </a>
+        <!-- Slots: testnet only -->
+        <a href={link('/games/casino/slots')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-dashed border-yellow-500 transition-colors" aria-label="Slots, Amoy testnet only, not live on mainnet">
+          <div class="text-5xl mb-3 text-center" aria-hidden="true">🎰</div>
+          <p class="text-sm font-bold uppercase tracking-wide text-yellow-300 mb-2">Testnet only — not mainnet</p>
+          <h3 class="text-2xl font-bold text-yellow-200 mb-2">Slots</h3>
+          <p class="text-gray-300 mb-2">Built and proven on the Amoy testnet with mock VRF. No mainnet Slots wagers are live.</p>
+          <p class="text-sm font-semibold text-yellow-300">View testnet status →</p>
+        </a>
 
-      <!-- Plinko -->
-      <a href={link('/games/casino/plinko')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-green-500 transition-colors">
-        <div class="text-5xl mb-3 text-center">🎯</div>
-        <h3 class="text-2xl font-bold text-green-400 mb-2">Plinko</h3>
-        <p class="text-gray-300 mb-2">Disabled until the VRF-backed game flow is implemented.</p>
-        <p class="text-sm text-yellow-400">Coming soon</p>
-      </a>
+        <!-- Coming soon tables -->
+        <a href={link('/games/casino/blackjack')} class="bg-gray-900 hover:bg-gray-800 p-6 rounded-lg border border-gray-600 transition-colors" aria-label="Blackjack, coming soon, not live">
+          <div class="text-5xl mb-3 text-center opacity-70" aria-hidden="true">🃏</div>
+          <p class="text-sm font-bold uppercase tracking-wide text-gray-400 mb-2">Coming soon — not live</p>
+          <h3 class="text-2xl font-bold text-gray-200 mb-2">Blackjack</h3>
+          <p class="text-gray-400 mb-2">Disabled until hand actions and outcomes are settled on-chain. Practice free on the Free-Play Floor.</p>
+          <p class="text-sm font-semibold text-gray-300">View status →</p>
+        </a>
 
-      <!-- Dice -->
-      <a href={link('/games/casino/dice')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-green-500 transition-colors">
-        <div class="text-5xl mb-3 text-center">🎲</div>
-        <h3 class="text-2xl font-bold text-green-400 mb-2">Dice</h3>
-        <p class="text-gray-300 mb-2">Single-round Dice; the settled on-chain roll is authoritative.</p>
-        <p class="text-sm text-green-400">Live — play now</p>
-      </a>
+        <a href={link('/games/casino/roulette')} class="bg-gray-900 hover:bg-gray-800 p-6 rounded-lg border border-gray-600 transition-colors" aria-label="Roulette, coming soon, not live">
+          <div class="text-5xl mb-3 text-center opacity-70" aria-hidden="true">🎡</div>
+          <p class="text-sm font-bold uppercase tracking-wide text-gray-400 mb-2">Coming soon — not live</p>
+          <h3 class="text-2xl font-bold text-gray-200 mb-2">Roulette</h3>
+          <p class="text-gray-400 mb-2">Disabled until wheel outcomes and payouts are settled on-chain.</p>
+          <p class="text-sm font-semibold text-gray-300">View status →</p>
+        </a>
 
-      <!-- Mines -->
-      <a href={link('/games/casino/mines')} class="bg-gray-800 hover:bg-gray-700 p-6 rounded-lg border-2 border-green-500 transition-colors">
-        <div class="text-5xl mb-3 text-center">💣</div>
-        <h3 class="text-2xl font-bold text-green-400 mb-2">Mines</h3>
-        <p class="text-gray-300 mb-2">Disabled until game actions and payouts are settled on-chain.</p>
-        <p class="text-sm text-yellow-400">Coming soon</p>
-      </a>
-    </div>
+        <a href={link('/games/casino/plinko')} class="bg-gray-900 hover:bg-gray-800 p-6 rounded-lg border border-gray-600 transition-colors" aria-label="Plinko, coming soon, not live">
+          <div class="text-5xl mb-3 text-center opacity-70" aria-hidden="true">🎯</div>
+          <p class="text-sm font-bold uppercase tracking-wide text-gray-400 mb-2">Coming soon — not live</p>
+          <h3 class="text-2xl font-bold text-gray-200 mb-2">Plinko</h3>
+          <p class="text-gray-400 mb-2">Disabled until the VRF-backed game flow is implemented.</p>
+          <p class="text-sm font-semibold text-gray-300">View status →</p>
+        </a>
+
+        <a href={link('/games/casino/mines')} class="bg-gray-900 hover:bg-gray-800 p-6 rounded-lg border border-gray-600 transition-colors" aria-label="Mines, coming soon, not live">
+          <div class="text-5xl mb-3 text-center opacity-70" aria-hidden="true">💣</div>
+          <p class="text-sm font-bold uppercase tracking-wide text-gray-400 mb-2">Coming soon — not live</p>
+          <h3 class="text-2xl font-bold text-gray-200 mb-2">Mines</h3>
+          <p class="text-gray-400 mb-2">Disabled until game actions and payouts are settled on-chain.</p>
+          <p class="text-sm font-semibold text-gray-300">View status →</p>
+        </a>
+      </div>
+    </section>
 
     <div class="bg-yellow-900 border-2 border-yellow-500 rounded-lg p-6">
-      <h2 class="text-2xl font-bold text-yellow-300 mb-4">How It Works</h2>
+      <h2 class="text-2xl font-bold text-yellow-300 mb-4">How Dice works</h2>
       <ul class="space-y-2 text-yellow-100">
         <li class="flex items-start">
           <span class="text-green-400 mr-2">✓</span>
@@ -114,6 +125,12 @@ export const navCategory = "casino";
           <span>Pending bets settle via Chainlink VRF; a bet still pending after the 1-hour refund timeout may be refunded in full by governance</span>
         </li>
       </ul>
+      <p class="mt-5 text-yellow-100">
+        Before playing, read
+        <a class="font-semibold underline" href={link('/docs/responsible-play/')}>Responsible Play</a>,
+        the <a class="font-semibold underline" href={link('/docs/disclaimer/')}>Disclaimer</a>,
+        and <a class="font-semibold underline" href={link('/security/')}>Security &amp; Proof</a>.
+      </p>
     </div>
   </div>
 </Layout>

@@ -1,4 +1,5 @@
 ---
+import { link } from "../../../utils/site";
 import Layout from "../../../components/Layout.astro";
 import CasinoGameWrapper from "../../../components/CasinoGameWrapper";
 import BlackjackGame from "../../../casino/blackjack/BlackjackGame";
@@ -9,8 +10,11 @@ export const title = "BlackJack";
 export const navCategory = "casino";
 ---
 
-<Layout title="Blackjack - Matrix-Hub Casino">
+<Layout title="Blackjack — Coming Soon - Matrix Hub Casino" description="Blackjack is not live for MTX wagers. Practice the table free while the on-chain version is in build.">
   <div class="container mx-auto px-4 py-8">
+    <p class="mb-2 text-sm text-green-300/80"><a href={link('/games/casino/')} class="hover:text-green-300">← MTX Casino</a></p>
+    <h1 class="text-4xl font-bold mb-3 text-green-400">Blackjack — Coming Soon</h1>
+    <p class="text-xl text-gray-300 mb-8">Blackjack is not live for MTX wagers. Practice the table free while the on-chain version is in build. Dice is live; Slots is testnet only.</p>
     <CasinoGameWrapper client:only="react">
       {(props: any) => <BlackjackGame {...props} />}
     </CasinoGameWrapper>
