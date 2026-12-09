@@ -151,7 +151,7 @@ const NAV_OVERRIDES: Record<string, NavOverride> = {
   'docs/casino-games.astro': { category: 'resources', title: 'Casino Games Guide', order: 50 },
   'docs/casino-game-math.astro': { category: 'resources', title: 'Casino Game Math', order: 60 },
   'docs/casino-architecture.astro': { category: 'resources', title: 'Casino Architecture', order: 70 },
-  'docs/provably-fair-system.astro': { category: 'resources', title: 'Provably Fair System', order: 80 },
+  'docs/provably-fair-system.astro': { category: 'resources', title: 'On-Chain Fairness System', order: 80 },
   'docs/dao-governance.astro': { category: 'resources', title: 'DAO Governance', order: 90 },
   'content-feed.astro': { category: 'resources', title: 'Site Index', order: 100 },
   'affiliates.astro': { category: 'resources', title: 'Affiliates', order: 110 },
