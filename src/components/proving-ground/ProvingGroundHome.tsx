@@ -89,7 +89,7 @@ export default function ProvingGroundHome() {
   const shareText = encodeURIComponent(
     'I completed the Matrix Hub Proving Ground — hands-on training for checking a token contract yourself: spot the fake address, see how a mint works, read a contract like a pro.',
   );
-  const shareUrl = encodeURIComponent('https://matrix-hub.org/proving-ground/');
+  const shareUrl = encodeURIComponent('https://bran8912-ctrl.github.io/Matrix-Hub.org/proving-ground/');
 
   const reset = () => {
     resetProgress();

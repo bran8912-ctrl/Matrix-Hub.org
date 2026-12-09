@@ -764,7 +764,7 @@ export default function SpotTheFake() {
                     color: '#4ade80',
                   }}
                 >
-                  matrix-hub.org/proving-ground
+                  bran8912-ctrl.github.io/Matrix-Hub.org/proving-ground
                 </span>
               </div>
             </div>
