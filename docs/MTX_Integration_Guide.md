@@ -384,12 +384,12 @@ async function addTokenToWallet() {
 
 ### Fetch Balance
 ```bash
-curl "https://matrix-hub.org/api/mtx-balance?address=0xYOUR_ADDRESS"
+curl "https://bran8912-ctrl.github.io/Matrix-Hub.org/api/mtx-balance?address=0xYOUR_ADDRESS"
 ```
 
 ### Fetch Stats
 ```bash
-curl "https://matrix-hub.org/api/mtx-stats"
+curl "https://bran8912-ctrl.github.io/Matrix-Hub.org/api/mtx-stats"
 ```
 
 ## Related Documentation
@@ -404,7 +404,7 @@ curl "https://matrix-hub.org/api/mtx-stats"
 
 For issues or questions:
 - GitHub Issues: [Matrix-Hub.org Issues](https://github.com/bran8912-ctrl/Matrix-Hub.org/issues)
-- Documentation: [docs/](https://matrix-hub.org/docs/)
+- Documentation: [docs/](https://bran8912-ctrl.github.io/Matrix-Hub.org/docs/)
 - Community: [Telegram](https://t.me/matrixhub)
 
 ## Version History

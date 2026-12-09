@@ -207,7 +207,7 @@ import MTXTransactionHistory from "../components/MTXTransactionHistory.tsx";
 
 **Example**:
 ```bash
-curl "https://matrix-hub.org/api/mtx-balance?address=0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"
+curl "https://bran8912-ctrl.github.io/Matrix-Hub.org/api/mtx-balance?address=0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"
 ```
 
 #### GET /api/mtx-stats
@@ -241,7 +241,7 @@ curl "https://matrix-hub.org/api/mtx-balance?address=0x742d35Cc6634C0532925a3b84
 
 **Example**:
 ```bash
-curl "https://matrix-hub.org/api/mtx-stats"
+curl "https://bran8912-ctrl.github.io/Matrix-Hub.org/api/mtx-stats"
 ```
 
 ### Smart Contracts
@@ -487,8 +487,8 @@ console.log('Transaction:', txHash);
 
 ### Technical Support
 - GitHub Issues: [Report bugs or request features](https://github.com/bran8912-ctrl/Matrix-Hub.org/issues)
-- Documentation: [Comprehensive guides](https://matrix-hub.org/docs/)
-- Code Examples: [Integration examples in docs](https://matrix-hub.org/docs/mtx-integration-guide)
+- Documentation: [Comprehensive guides](https://bran8912-ctrl.github.io/Matrix-Hub.org/docs/)
+- Code Examples: [Integration examples in docs](https://bran8912-ctrl.github.io/Matrix-Hub.org/docs/mtx-integration-guide)
 
 ---
 

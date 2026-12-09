@@ -36,8 +36,8 @@ export const projectId = import.meta.env.PUBLIC_WALLETCONNECT_PROJECT_ID || 'YOU
 export const metadata = {
   name: 'Matrix Hub',
   description: 'Matrix Hub - Tools, Modules, and MTX Token Ecosystem',
-  url: 'https://matrix-hub.org',
-  icons: ['https://matrix-hub.org/favicon.ico']
+  url: 'https://bran8912-ctrl.github.io/Matrix-Hub.org',
+  icons: ['https://bran8912-ctrl.github.io/Matrix-Hub.org/favicon.ico']
 }
 ```
 
