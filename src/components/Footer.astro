@@ -20,37 +20,50 @@ const shortAddress = MTX.address.startsWith("0x")
     <div class="footer-col footer-brand">
       <div class="footer-logo">⬡ THE MATRIX HUB</div>
       <p class="footer-tagline">
-        Blockchain tools, on-chain casino games, and the MTX token
-        ecosystem — all in one decentralized hub.
+        Video ads, business automation, academy training, free games,
+        practical tools, and the MTX ecosystem — organized in one hub.
       </p>
       <div class="footer-badges">
-        <span class="badge">⛓ Polygon</span>
-        <span class="badge">🔐 Non-Custodial</span>
-        <span class="badge">✅ On-Chain</span>
+        <span class="badge">Video Studio</span>
+        <span class="badge">Automation</span>
+        <span class="badge">Academy</span>
       </div>
     </div>
 
     <!-- Quick links column -->
     <div class="footer-col">
-      <h3 class="footer-heading">Quick Links</h3>
+      <h2 class="footer-heading">Services</h2>
       <ul class="footer-links">
-        <li><a href={link('/')}>Home</a></li>
-        <li><a href={link('/casino')}>Casino</a></li>
-        <li><a href={link('/wallet')}>Wallet</a></li>
-        <li><a href={link('/buy-mtx')}>Buy MTX</a></li>
-        <li><a href={link('/affiliates')}>Affiliates</a></li>
+        <li><a href={link('/video-studio/')}>Video Studio</a></li>
+        <li><a href={link('/projects/n8n/')}>Business Automation</a></li>
+        <li><a href={link('/video/')}>Storyboard Builder</a></li>
+        <li><a href={link('/academy/')}>Academy</a></li>
+        <li><a href={link('/tools/')}>Tools &amp; Calculators</a></li>
       </ul>
     </div>
 
     <!-- Resources column -->
     <div class="footer-col">
-      <h3 class="footer-heading">Resources</h3>
+      <h2 class="footer-heading">Explore</h2>
       <ul class="footer-links">
-        <li><a href={link('/mtx-contract')}>MTX Contract</a></li>
-        <li><a href={link('/security')}>Security &amp; Proof</a></li>
-        <li><a href={link('/owners')}>Ownership</a></li>
-        <li><a href={link('/money-printer')}>Money Printer</a></li>
-        <li><a href={link('/content-feed')}>Content Feed</a></li>
+        <li><a href={link('/')}>Start Here</a></li>
+        <li><a href={link('/home/')}>Hub Dashboard</a></li>
+        <li><a href={link('/clubhouse/')}>Clubhouse</a></li>
+        <li><a href={link('/games/')}>Free Games</a></li>
+        <li><a href={link('/games/casino/')}>MTX Casino</a></li>
+        <li><a href={link('/search/')}>Search</a></li>
+      </ul>
+    </div>
+
+    <!-- MTX / proof column -->
+    <div class="footer-col">
+      <h2 class="footer-heading">MTX &amp; Proof</h2>
+      <ul class="footer-links">
+        <li><a href={link('/buy-mtx/')}>Buy MTX</a></li>
+        <li><a href={link('/sell-mtx/')}>Sell MTX</a></li>
+        <li><a href={link('/mtx-contract/')}>MTX Contract</a></li>
+        <li><a href={link('/security/')}>Security &amp; Proof</a></li>
+        <li><a href={link('/docs/responsible-play/')}>Responsible Play</a></li>
         <li>
           <a
             href={GITHUB_REPO}
@@ -70,11 +83,11 @@ const shortAddress = MTX.address.startsWith("0x")
 
     <!-- Contact column -->
     <div class="footer-col footer-contact">
-      <h3 class="footer-heading">Contact Us</h3>
+      <h2 class="footer-heading">Contact</h2>
       <ul class="footer-links contact-list">
         <li>
           <a href="mailto:bran8925@gmail.com" class="contact-item">
-            <span class="contact-icon">✉</span>
+            <span class="contact-icon" aria-hidden="true">✉</span>
             <span>bran8925@gmail.com</span>
           </a>
         </li>
@@ -85,7 +98,7 @@ const shortAddress = MTX.address.startsWith("0x")
             rel="noopener noreferrer"
             class="contact-item"
           >
-            <span class="contact-icon">📢</span>
+            <span class="contact-icon" aria-hidden="true">📢</span>
             <span>Telegram Channel</span>
           </a>
         </li>
@@ -96,7 +109,7 @@ const shortAddress = MTX.address.startsWith("0x")
             rel="noopener noreferrer"
             class="contact-item"
           >
-            <span class="contact-icon">🐛</span>
+            <span class="contact-icon" aria-hidden="true">🐛</span>
             <span>Report a Bug</span>
           </a>
         </li>
@@ -107,7 +120,7 @@ const shortAddress = MTX.address.startsWith("0x")
             rel="noopener noreferrer"
             class="contact-item"
           >
-            <span class="contact-icon">🔧</span>
+            <span class="contact-icon" aria-hidden="true">🔧</span>
             <span>Contribute on GitHub</span>
           </a>
         </li>
@@ -120,12 +133,12 @@ const shortAddress = MTX.address.startsWith("0x")
   <div class="footer-bottom">
     <div class="footer-bottom-inner">
       <span class="copyright" id="footer-copyright">
-        &copy; <span id="footer-year">{currentYear}</span> Matrix-Hub.org — All rights reserved.
+        &copy; <span id="footer-year">{currentYear}</span> Matrix Hub — All rights reserved.
       </span>
       <div class="footer-bottom-links">
-        <a href={link('/docs/disclaimer')} aria-label="Privacy Policy">Privacy Policy</a>
+        <a href={link('/docs/disclaimer/')}>Disclaimer</a>
         <span class="separator" aria-hidden="true">|</span>
-        <a href={link('/docs/responsible-play')} aria-label="Terms of Service">Terms of Service</a>
+        <a href={link('/docs/responsible-play/')}>Responsible Play</a>
         <span class="separator" aria-hidden="true">|</span>
         <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" aria-label="Open Source on GitHub">Open Source</a>
       </div>
@@ -179,7 +192,7 @@ const shortAddress = MTX.address.startsWith("0x")
   /* ── Main grid ────────────────────────────────────────────── */
   .footer-inner {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr 1.35fr;
     gap: 2.5rem;
     max-width: 1152px;
     margin: 0 auto;
@@ -262,10 +275,12 @@ const shortAddress = MTX.address.startsWith("0x")
   }
 
   .footer-links a {
-    font-size: 0.85rem;
+    display: inline-block;
+    padding: 0.28rem 0;
+    font-size: 0.9rem;
     color: var(--theme-text, #00ffff);
     text-decoration: none;
-    opacity: 0.85;
+    opacity: 0.95;
     transition: all 0.2s ease;
   }
 
@@ -308,7 +323,7 @@ const shortAddress = MTX.address.startsWith("0x")
   .copyright {
     font-size: 0.8rem;
     color: var(--theme-text, #00ffff);
-    opacity: 0.7;
+    opacity: 0.9;
   }
 
   .footer-bottom-links {
@@ -322,7 +337,7 @@ const shortAddress = MTX.address.startsWith("0x")
     font-size: 0.78rem;
     color: var(--theme-text, #00ffff);
     text-decoration: none;
-    opacity: 0.7;
+    opacity: 0.9;
     transition: all 0.2s ease;
   }
 
@@ -341,7 +356,7 @@ const shortAddress = MTX.address.startsWith("0x")
   .footer-mtx-note {
     font-size: 0.78rem;
     color: var(--theme-text, #00ffff);
-    opacity: 0.6;
+    opacity: 0.9;
   }
 
   .address-link {

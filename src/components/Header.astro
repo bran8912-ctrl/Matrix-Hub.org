@@ -1,9 +1,57 @@
 ---
+import { link } from '../utils/site';
 import WalletConnect from "./WalletConnect.tsx";
 ---
 
-<header class="max-w-4xl mx-auto mt-6 mb-16">
-  <nav class="flex justify-end items-center">
+<header class="site-header">
+  <a class="site-brand" href={link('/')} aria-label="Matrix Hub — Start Here">
+    <span aria-hidden="true">⬡</span> Matrix Hub
+  </a>
+  <nav class="site-header-actions" aria-label="Quick actions">
+    <a href={link('/video-studio/')}>Video Studio</a>
+    <a href={link('/projects/n8n/')}>Automation</a>
+    <a href="mailto:bran8925@gmail.com">Contact</a>
     <WalletConnect client:only="react" />
   </nav>
 </header>
+
+<style>
+  .site-header {
+    width: min(1152px, calc(100% - 2rem));
+    margin: 1rem auto 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .site-brand {
+    color: var(--theme-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .site-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .site-header-actions > a {
+    color: var(--theme-text);
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.45rem 0.25rem;
+    text-decoration: none;
+  }
+  .site-header-actions > a:hover { color: var(--theme-primary); text-decoration: underline; }
+  @media (max-width: 640px) {
+    .site-header { justify-content: center; text-align: center; }
+    .site-header-actions { justify-content: center; }
+  }
+</style>

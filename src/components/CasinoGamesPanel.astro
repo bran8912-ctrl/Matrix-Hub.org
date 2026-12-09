@@ -9,12 +9,12 @@ const mtxDeployed = MTX.isDeployed;
 const casinoDeployed = Casino.isFullyDeployed;
 ---
 
-<Panel title="MTX COIN CASINO" class="casino-panel">
+<Panel title="MTX Casino" class="casino-panel">
   <div class="panel-text">
-    <strong style="color:var(--theme-primary);">VRF-backed Casino Games with MTX</strong><br>
+    <strong style="color:var(--theme-primary);">Dice is live; other tables keep their stated status</strong><br>
     <span style="color:var(--theme-secondary);">
     The first on-chain release is a single-round Dice wager using Chainlink VRF and MTX.<br>
-    Slots, blackjack, roulette, and other games remain disabled until their outcomes and payouts are settled on-chain.
+    Slots is Amoy testnet only. Blackjack, Roulette, Plinko, and Mines remain disabled until their outcomes and payouts are settled on-chain.
     </span>
   </div>
   
@@ -37,10 +37,9 @@ const casinoDeployed = Casino.isFullyDeployed;
   <div class="games-list">
     <h3 style="color:var(--theme-primary); font-size: 1.13rem; margin-bottom: 10px;">MTX Casino Games</h3>
     <ul>
-      <li><strong>Dice Roll:</strong> The first supported game. A Chainlink VRF result determines the roll; winners claim settled MTX payouts.</li>
-      <li><strong>Slots, blackjack, roulette, mines, plinko, and crash:</strong> Disabled until their game rules and payouts are implemented on-chain.</li>
-      <li><strong>Crash <span style="color:var(--theme-secondary);">(Phase 2)</span>:</strong> Multiplier increases until crash. Cash out before crash. High engagement, volatility limited by reserve, transparent logic.</li>
-      <li><strong>PvP Wager Arena <span style="color:var(--theme-secondary);">(Phase 3)</span>:</strong> Player-versus-player MTX wagers. No house edge, MTX utility expansion, community-driven.</li>
+      <li><strong>Dice — live:</strong> A Chainlink VRF result determines the roll; winners claim settled MTX payouts.</li>
+      <li><strong>Slots — testnet only:</strong> Built and proven on Amoy with mock VRF; not live on Polygon mainnet.</li>
+      <li><strong>Blackjack, Roulette, Plinko, and Mines — coming soon:</strong> Disabled until their game rules and payouts are implemented on-chain.</li>
     </ul>
   </div>
   
@@ -55,7 +54,7 @@ const casinoDeployed = Casino.isFullyDeployed;
   </div>
   
   <div class="casino-links">
-    <h4 style="color:var(--theme-primary); margin-bottom: 10px;">Learn More:</h4>
+    <h3 style="color:var(--theme-primary); margin-bottom: 10px;">Learn More:</h3>
     <ul>
       <li><a href={link('/docs/casino-architecture')}>Casino Architecture</a></li>
       <li><a href={link('/docs/casino-games')}>Casino Games</a></li>

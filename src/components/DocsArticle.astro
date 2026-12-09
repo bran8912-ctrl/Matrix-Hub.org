@@ -1,0 +1,214 @@
+---
+import { link } from '../utils/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<div class="docs-shell">
+  <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+    <a href={link('/docs/')}>Documentation</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{title}</span>
+  </nav>
+
+  <p class="docs-kicker">Matrix Hub documentation</p>
+  <p class="docs-description">{description}</p>
+
+  <article class="markdown-content">
+    <slot />
+  </article>
+
+  <aside class="docs-next" aria-label="Related documentation">
+    <h2>Keep reading</h2>
+    <ul>
+      <li><a href={link('/docs/')}>Documentation index</a></li>
+      <li><a href={link('/security/')}>Security &amp; Proof</a></li>
+      <li><a href={link('/docs/disclaimer/')}>Disclaimer</a></li>
+      <li><a href={link('/docs/responsible-play/')}>Responsible Play</a></li>
+    </ul>
+  </aside>
+</div>
+
+<style>
+  .docs-shell {
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1rem 0 2rem;
+  }
+
+  .docs-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    color: var(--mh-muted, #c9d1d9);
+    font-family: 'Courier New', monospace;
+    font-size: 0.92rem;
+  }
+
+  .docs-breadcrumb a {
+    color: var(--theme-primary);
+    font-weight: bold;
+  }
+
+  .docs-kicker {
+    margin: 0 0 0.5rem;
+    color: var(--theme-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .docs-description {
+    max-width: 44rem;
+    margin: 0 0 2rem;
+    color: var(--mh-muted, #c9d1d9);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .markdown-content {
+    color: var(--theme-text, #e8e8e8);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-content :global(h1) {
+    margin: 0 0 1.25rem;
+    color: var(--theme-primary);
+    font-family: 'Courier New', monospace;
+    font-size: clamp(2rem, 6vw, 2.7rem);
+    line-height: 1.12;
+  }
+
+  .markdown-content :global(h2) {
+    margin: 2.25rem 0 0.85rem;
+    color: var(--theme-primary);
+    font-family: 'Courier New', monospace;
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    line-height: 1.25;
+  }
+
+  .markdown-content :global(h3) {
+    margin: 1.75rem 0 0.65rem;
+    color: var(--theme-secondary, var(--theme-primary));
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  .markdown-content :global(p),
+  .markdown-content :global(ul),
+  .markdown-content :global(ol),
+  .markdown-content :global(blockquote) {
+    margin: 0 0 1rem;
+  }
+
+  .markdown-content :global(ul),
+  .markdown-content :global(ol) {
+    padding-left: 1.5rem;
+  }
+
+  .markdown-content :global(li) {
+    margin-bottom: 0.45rem;
+  }
+
+  .markdown-content :global(a) {
+    color: var(--theme-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .markdown-content :global(hr) {
+    margin: 2rem 0;
+    border: 0;
+    border-top: 1px solid var(--mh-border, rgba(255, 255, 255, 0.25));
+  }
+
+  .markdown-content :global(code) {
+    padding: 0.12rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.09);
+    font-family: 'Courier New', monospace;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-content :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--mh-border, rgba(255, 255, 255, 0.25));
+    border-radius: var(--mh-radius-sm, 8px);
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .markdown-content :global(pre code) {
+    padding: 0;
+    background: transparent;
+    overflow-wrap: normal;
+  }
+
+  .markdown-content :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .markdown-content :global(th),
+  .markdown-content :global(td) {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--mh-border, rgba(255, 255, 255, 0.25));
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .markdown-content :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .markdown-content :global(blockquote) {
+    padding: 0.9rem 1rem;
+    border-left: 4px solid var(--theme-primary);
+    background: var(--mh-surface-soft, rgba(255, 255, 255, 0.04));
+  }
+
+  .docs-next {
+    margin-top: 2.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--mh-border, rgba(255, 255, 255, 0.25));
+    border-radius: var(--mh-radius, 12px);
+    background: var(--mh-surface-soft, rgba(255, 255, 255, 0.04));
+  }
+
+  .docs-next h2 {
+    margin: 0 0 0.85rem;
+    color: var(--theme-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+  }
+
+  .docs-next ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .docs-next a {
+    color: var(--theme-text, #e8e8e8);
+    font-weight: bold;
+  }
+</style>

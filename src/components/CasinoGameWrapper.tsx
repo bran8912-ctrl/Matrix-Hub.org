@@ -147,13 +147,21 @@ export default function CasinoGameWrapper({ game, children }: CasinoGameWrapperP
   if (game !== 'dice' && game !== 'slots') {
     return (
       <div className="max-w-2xl mx-auto p-6 bg-gray-900 rounded-lg border-2 border-yellow-500 text-center">
-        <h3 className="text-2xl font-bold text-yellow-300 mb-3">Coming soon</h3>
+        <h2 className="text-2xl font-bold text-yellow-300 mb-3">Coming soon — not live</h2>
         <p className="text-gray-300">
-          This game isn't live yet — Dice and Slots are the casino games with on-chain outcomes. Blackjack, Roulette, Mines and Plinko arrive as their outcomes move on-chain.
+          This game isn't live yet. Dice is the only casino game live on Polygon mainnet; Slots is Amoy testnet only and is not live on mainnet. Blackjack, Roulette, Mines and Plinko arrive only when their outcomes move on-chain.
         </p>
-        <a href={link('/games/casino/dice')} className="inline-block mt-4 text-green-400 underline">
-          Play Dice
-        </a>
+        <p className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <a href={link('/games/casino/dice')} className="text-green-400 underline">
+            Play live Dice
+          </a>
+          <a href={link('/games/casino/free-play')} className="text-green-400 underline">
+            Practice free
+          </a>
+          <a href={link('/games/casino')} className="text-green-400 underline">
+            Casino overview
+          </a>
+        </p>
       </div>
     );
   }

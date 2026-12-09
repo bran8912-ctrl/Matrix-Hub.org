@@ -4,27 +4,27 @@ import Panel from './Panel.astro';
 import { MTX } from '../config/mtx';
 ---
 
-<Panel title="MTX ECOSYSTEM" class="mtx-panel">
+<Panel title="MTX Ecosystem" class="mtx-panel">
   <div class="panel-text">
-    <strong>MTX</strong> is the key token powering Matrix-Hub on Polygon.<br>
-    Buy MTX by direct mint, earn it as casino winnings, and spend it on premium tools and Casino games.
+    <strong>MTX</strong> is the Matrix Hub utility token on Polygon.<br>
+    It can be minted directly, won or lost in live Dice, and checked on-chain. It has no guaranteed value and is not an investment.
   </div>
   
   <ul class="mtx-features">
     <li><span class="feature-label">Buy MTX:</span> Direct mint with POL (1 POL = 1,000 MTX)</li>
-    <li><span class="feature-label">Earn MTX:</span> Casino winnings — Dice pays out in MTX. Referral perks are cosmetic site features only. No cash, no crypto, no monetary value.</li>
-    <li><span class="feature-label">Spend MTX:</span> Premium tools, priority execution, experimental modules, Casino games</li>
-    <li><span class="feature-label">Casino:</span> Play Dice now — slots, blackjack, roulette coming as they move on-chain</li>
+    <li><span class="feature-label">Dice:</span> Winning Dice bets pay MTX from the reserve; losing bets route MTX on-chain. Referral perks are cosmetic site features only.</li>
+    <li><span class="feature-label">Use MTX:</span> Dice is live; Slots is testnet only and other casino tables are coming soon</li>
+    <li><span class="feature-label">Casino status:</span> Dice live on Polygon mainnet; Slots Amoy testnet only; Blackjack, Roulette, Plinko, and Mines not live</li>
     <li><span class="feature-label">Verify:</span> every contract is on <a href={link('/security')}>/security</a></li>
   </ul>
   
   <div class="panel-text mtx-summary">
-    MTX is useful, accessible, and designed for sustainable growth—no hype cycles required.
+    Verify the real contract and read the honest gaps before buying or playing.
   </div>
 
   <!-- Contract Information -->
   <div class="contract-info">
-    <h4>📋 Contract Information</h4>
+    <h3>Contract Information</h3>
     <div class="info-grid">
       <div class="info-item">
         <span class="info-label">Network:</span>
@@ -54,12 +54,12 @@ import { MTX } from '../config/mtx';
   </div>
   
   <div class="mtx-purchase-cta">
-    <h4 style="color:var(--theme-primary); margin-bottom: 10px;">Get Started with MTX:</h4>
+    <h3 style="color:var(--theme-primary); margin-bottom: 10px;">Get Started with MTX:</h3>
     <div class="cta-buttons">
       <a href={link('/buy-mtx')} class="cta-btn primary">
         Buy MTX (Direct Mint)
       </a>
-      <a href="https://quickswap.exchange/#/swap?inputCurrency=0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270&outputCurrency=0x53307e1db6c5cb6773c9495ca140372016dfe266" target="_blank" rel="noopener noreferrer" class="cta-btn secondary" title="Small pool (1 POL + 1,000 MTX) — direct mint is the better rate for now">
+      <a href="https://quickswap.exchange/#/swap?inputCurrency=0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270&outputCurrency=0x53307e1db6c5cb6773c9495ca140372016dfe266" target="_blank" rel="noopener noreferrer" class="cta-btn secondary" title="Small pool (1 POL + 1,000 MTX) — compare with the fixed direct-mint rate before swapping">
         QuickSwap Pool ↗
       </a>
       <a href={link('/wallet')} class="cta-btn tertiary">Connect Wallet</a>
@@ -67,7 +67,7 @@ import { MTX } from '../config/mtx';
   </div>
   
   <div class="mtx-links">
-    <h4 style="color:var(--theme-primary); margin-bottom: 10px;">Learn More About MTX:</h4>
+    <h3 style="color:var(--theme-primary); margin-bottom: 10px;">Learn More About MTX:</h3>
     <ul>
       <li><a href={link('/docs/mtx-whitepaper')}>MTX Whitepaper</a></li>
       <li><a href={link('/docs/mtx-tokenomics')}>MTX Tokenomics</a></li>
