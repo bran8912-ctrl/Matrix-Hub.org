@@ -1,0 +1,291 @@
+---
+/**
+ * Email capture for the per-diem tools: cheat-sheet delivery and
+ * mini-pack preorder interest. No payment is taken by this form.
+ *
+ * Delivery order: PER_DIEM_N8N_WEBHOOK_URL (primary, placeholder until
+ * HQ wires the n8n webhook in src/config/intake.ts) → automatic
+ * fallback to the Apps Script LEAD_INTAKE_URL when the webhook is unset
+ * or fails. The Apps Script contract requires businessName + email and
+ * always answers HTTP 200, so success is read from the body's `ok`
+ * flag, never the HTTP status. An individual's name is mapped to
+ * businessName so the existing CRM intake accepts it unchanged, and
+ * also sent as contactName (supported by the Apps Script intake, which
+ * writes it to the Leads tab contactName column) and name, so the
+ * person's name is never lost in the mapping.
+ *
+ * Automation contract (exact values, derived from `kind` below — do not
+ * rename without updating the automation):
+ *   cheat sheet → source "per-diem-cheat-sheet", package "free-cheat-sheet"
+ *   preorder    → source "per-diem-preorder-intent",
+ *                 package "mini-pack-preorder-intent"
+ * `details` always carries the consent timestamp (ISO) and a
+ * client-generated submissionId, so both survive the Apps Script
+ * fallback (which folds source/package/details into the CRM row).
+ */
+import { LEAD_INTAKE_URL, PER_DIEM_N8N_WEBHOOK_URL } from "../config/intake";
+
+interface Props {
+  /** Distinguishes the two funnels in the CRM / webhook payload. */
+  kind: "cheat_sheet" | "preorder_intent";
+  /** Exact automation source value for this funnel (see contract above). */
+  source: string;
+  heading: string;
+  blurb: string;
+  buttonLabel: string;
+  /** Optional link revealed only after a successful submit (cheat sheet). */
+  successLinkHref?: string;
+  successLinkLabel?: string;
+  successText: string;
+}
+
+const { kind, source, heading, blurb, buttonLabel, successLinkHref, successLinkLabel, successText } = Astro.props;
+const uid = `pd-lead-${kind}-${source}`.replace(/[^a-z0-9-]/gi, "-");
+---
+
+<section class="pd-lead" aria-labelledby={`${uid}-h`}>
+  <h2 id={`${uid}-h`}>{heading}</h2>
+  <p class="pd-lead-blurb">{blurb}</p>
+  <form
+    class="pd-lead-form"
+    data-pd-lead-form
+    data-kind={kind}
+    data-source={source}
+    data-success-text={successText}
+    data-success-href={successLinkHref || ""}
+    data-success-label={successLinkLabel || ""}
+    novalidate
+  >
+    <label>
+      Your name
+      <input type="text" name="name" autocomplete="name" required maxlength="120" placeholder="e.g. Sam Carter" />
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="you@example.com" />
+    </label>
+    <label class="pd-consent">
+      <input type="checkbox" name="consent" required />
+      <span>
+        Yes — email me about this{kind === "cheat_sheet" ? " cheat sheet" : " mini-pack"} and related
+        trade tools. No payment is taken here, and I can unsubscribe at any time.
+      </span>
+    </label>
+    <button type="submit" class="pd-lead-btn">{buttonLabel}</button>
+    <p class="pd-lead-status" role="status" aria-live="polite" hidden></p>
+  </form>
+</section>
+
+<script is:inline define:vars={{ LEAD_INTAKE_URL, PER_DIEM_N8N_WEBHOOK_URL }}>
+  (function () {
+    if (window.__pdLeadFormsWired) return;
+    window.__pdLeadFormsWired = true;
+
+    function postJson(url, payload, contentType) {
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": contentType },
+        body: JSON.stringify(payload),
+      }).then(function (res) {
+        return res
+          .json()
+          .catch(function () {
+            return null;
+          })
+          .then(function (data) {
+            // Apps Script always answers HTTP 200: the body's ok flag
+            // decides. For the n8n webhook, require a 2xx AND no ok:false.
+            var bodyOk = data ? data.ok !== false : res.ok;
+            if (!res.ok || !bodyOk || (data && data.ok === false)) {
+              throw new Error((data && data.error) || "Intake declined the submission.");
+            }
+            return data;
+          });
+      });
+    }
+
+    function submitLead(payload) {
+      var webhook = (PER_DIEM_N8N_WEBHOOK_URL || "").trim();
+      if (!webhook) {
+        // Webhook not wired yet: go straight to the Apps Script intake.
+        // text/plain keeps it a CORS "simple request" (no preflight,
+        // which Apps Script cannot answer); the script parses JSON either way.
+        return postJson(LEAD_INTAKE_URL, payload, "text/plain;charset=utf-8");
+      }
+      return postJson(webhook, payload, "application/json").catch(function () {
+        // Primary failed — fall back so the lead is not lost.
+        return postJson(LEAD_INTAKE_URL, payload, "text/plain;charset=utf-8");
+      });
+    }
+
+    document.querySelectorAll("[data-pd-lead-form]").forEach(function (form) {
+      var sending = false;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (sending) return;
+        var status = form.querySelector(".pd-lead-status");
+        var btn = form.querySelector('button[type="submit"]');
+        var name = form.elements.name.value.trim();
+        var email = form.elements.email.value.trim();
+        var consent = form.elements.consent.checked;
+        function show(msg) {
+          status.hidden = false;
+          status.textContent = msg;
+        }
+        if (!name) return show("Please add your name.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show("Please add a valid email address.");
+        if (!consent) return show("Please tick the consent box so we can email you.");
+
+        var kind = form.getAttribute("data-kind");
+        // Exact automation contract values, derived from kind so a
+        // call-site typo cannot drift them.
+        var source = kind === "cheat_sheet" ? "per-diem-cheat-sheet" : "per-diem-preorder-intent";
+        var pkg = kind === "cheat_sheet" ? "free-cheat-sheet" : "mini-pack-preorder-intent";
+        var consentTimestamp = new Date().toISOString();
+        var submissionId =
+          "pd-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+        var page = window.location ? window.location.pathname : "";
+        var payload = {
+          // Existing CRM intake requires businessName; these are
+          // individual (not business) leads, so the person's name is
+          // the sensible businessName value. contactName is supported
+          // by the Apps Script intake (Leads tab column) and `name`
+          // rides along for n8n, so the name survives every mapping.
+          businessName: name,
+          contactName: name,
+          name: name,
+          email: email,
+          source: source,
+          package: pkg,
+          leadType: pkg,
+          consent: true,
+          consentTimestamp: consentTimestamp,
+          submissionId: submissionId,
+          details:
+            (kind === "cheat_sheet"
+              ? "Per-diem cheat sheet request"
+              : "Shipfitter fit-up/print-reading mini-pack ($9) preorder interest — NO payment taken") +
+            " | name: " + name +
+            " | consent: yes | consentTimestamp: " + consentTimestamp +
+            " | submissionId: " + submissionId +
+            " | source: " + source + " | package: " + pkg +
+            (page ? " | page: " + page : ""),
+        };
+
+        sending = true;
+        if (btn) btn.disabled = true;
+        show("Sending…");
+        submitLead(payload)
+          .then(function () {
+            try {
+              window.trackMatrixEvent &&
+                window.trackMatrixEvent("per_diem_lead", { kind: kind, source: source });
+            } catch (err) {}
+            var href = form.getAttribute("data-success-href");
+            var label = form.getAttribute("data-success-label");
+            form.innerHTML =
+              '<p class="pd-lead-done"><strong>' +
+              form.getAttribute("data-success-text") +
+              "</strong></p>" +
+              (href
+                ? '<p><a class="pd-lead-link" href="' + href + '">' + label + "</a></p>"
+                : "");
+          })
+          .catch(function () {
+            sending = false;
+            if (btn) btn.disabled = false;
+            show("That didn't go through — nothing was sent. Check your connection and try again.");
+          });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .pd-lead {
+    background: rgba(0, 255, 153, 0.06);
+    border: 1px solid var(--theme-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+  .pd-lead h2 {
+    color: var(--theme-primary);
+    font-family: "Courier New", monospace;
+    font-size: 1.35rem;
+    margin: 0 0 0.6rem;
+  }
+  .pd-lead-blurb {
+    color: var(--theme-text);
+    line-height: 1.6;
+    margin: 0 0 1rem;
+    opacity: 0.92;
+  }
+  .pd-lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 480px;
+  }
+  .pd-lead-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--theme-text);
+    font-size: 0.95rem;
+  }
+  .pd-lead-form input[type="text"],
+  .pd-lead-form input[type="email"] {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--theme-border);
+    border-radius: 4px;
+    color: var(--theme-text);
+    padding: 0.7rem;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .pd-lead-form .pd-consent {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .pd-consent input {
+    margin-top: 0.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+  }
+  .pd-lead-btn {
+    background: rgba(0, 255, 153, 0.18);
+    border: 1px solid var(--theme-border);
+    color: var(--theme-primary);
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .pd-lead-btn:hover:not(:disabled) {
+    background: rgba(0, 255, 153, 0.3);
+  }
+  .pd-lead-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+  .pd-lead-status {
+    color: var(--theme-text);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .pd-lead-done {
+    color: var(--theme-text);
+    line-height: 1.6;
+  }
+  .pd-lead-link {
+    color: var(--theme-primary);
+    font-weight: bold;
+  }
+</style>
