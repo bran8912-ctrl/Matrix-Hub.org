@@ -59,6 +59,69 @@ const endpointPath = LEAD_INTAKE_URL;
     </section>
 
     <section class="content-card">
+      <h2>Automation services menu</h2>
+      <p>
+        Eight done-for-you systems, each built to plug one specific leak — slow first replies,
+        empty appointment slots, unpaid invoices, missed after-hours calls. Pick one, or stack
+        a few. Setup covers connecting your tools and your approved message wording; you approve
+        every template before anything sends, and customer replies that mention money, legal
+        issues, or emergencies always land in front of you, never auto-answered. Texting-provider
+        per-message fees, if any apply to your number, are confirmed in writing before setup —
+        no surprise line items.
+      </p>
+      <div class="service-grid">
+        <article class="service-card">
+          <h3>Speed-to-Lead Responder</h3>
+          <p class="service-price">$199 setup + $79/mo</p>
+          <p>A customer fills out your form or taps your Facebook ad — and gets a text and an email back in under a minute, while your phone buzzes with everything you need to call them first.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request Speed-to-Lead Responder</a>
+        </article>
+        <article class="service-card">
+          <h3>No-Show Killer</h3>
+          <p class="service-price">$149 setup + $49/mo</p>
+          <p>Every appointment gets texted at 48 hours, 24 hours, and 2 hours, with confirm-or-reschedule replies — and when someone cancels, the slot is offered to your waitlist automatically instead of sitting empty.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request No-Show Killer</a>
+        </article>
+        <article class="service-card">
+          <h3>Invoice Chaser</h3>
+          <p class="service-price">$149 setup + $49/mo</p>
+          <p>Polite, escalating reminders on overdue invoices with your payment link included — and they stop the moment the invoice is paid, so you never chase money twice or chase a customer who already paid.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request Invoice Chaser</a>
+        </article>
+        <article class="service-card">
+          <h3>Review Rescue</h3>
+          <p class="service-price">$149 setup + $79/mo</p>
+          <p>After every job, a quick satisfaction check by text. Happy customers get your Google review link; unhappy ones reach you privately first, so you can make it right before it becomes a public review.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request Review Rescue</a>
+        </article>
+        <article class="service-card">
+          <h3>After-Hours Receptionist</h3>
+          <p class="service-price">$249 setup + $99/mo</p>
+          <p>A missed call becomes a text conversation that answers the basics, captures the job details, and queues a morning callback — booking requests are never bot-confirmed, and emergencies escalate to you.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request After-Hours Receptionist</a>
+        </article>
+        <article class="service-card">
+          <h3>Job Photo → Social Post</h3>
+          <p class="service-price">$149 setup + $49/mo</p>
+          <p>Your crew texts job photos to a number; they come back captioned and formatted for Facebook and Instagram, scheduled only after you approve the caption.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request Job Photo → Social Post</a>
+        </article>
+        <article class="service-card">
+          <h3>Referral Engine</h3>
+          <p class="service-price">$149 setup + $49/mo</p>
+          <p>A post-job referral ask with a tracked link or code, automatic thank-yous, and reward tracking — rewards are always approved by you, never auto-paid.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request Referral Engine</a>
+        </article>
+        <article class="service-card">
+          <h3>Seasonal Campaign Autopilot</h3>
+          <p class="service-price">$199 setup + $39/mo</p>
+          <p>Pre-built text and email campaigns timed to your season — plow contracts in October, tune-ups in April — set once and firing yearly, with your copy approval each season and opt-outs always honored.</p>
+          <a class="action-button primary" href="#n8n-cta-form">Request Seasonal Campaign Autopilot</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-card">
       <h2>How requests are delivered</h2>
       <p>
         The form below posts to the Matrix Hub lead-intake endpoint. Each request is logged as a row in the
@@ -99,6 +162,14 @@ const endpointPath = LEAD_INTAKE_URL;
             <label><input type="checkbox" name="automationNeeds" value="Missed call text-back" /> Missed call text-back</label>
             <label><input type="checkbox" name="automationNeeds" value="AI follow-up" /> AI follow-up</label>
             <label><input type="checkbox" name="automationNeeds" value="Overdue invoice reminders" /> Overdue invoice reminders</label>
+            <label><input type="checkbox" name="automationNeeds" value="Speed-to-Lead Responder ($199 + $79/mo)" /> Speed-to-Lead Responder — $199 + $79/mo</label>
+            <label><input type="checkbox" name="automationNeeds" value="No-Show Killer ($149 + $49/mo)" /> No-Show Killer — $149 + $49/mo</label>
+            <label><input type="checkbox" name="automationNeeds" value="Invoice Chaser ($149 + $49/mo)" /> Invoice Chaser — $149 + $49/mo</label>
+            <label><input type="checkbox" name="automationNeeds" value="Review Rescue ($149 + $79/mo)" /> Review Rescue — $149 + $79/mo</label>
+            <label><input type="checkbox" name="automationNeeds" value="After-Hours Receptionist ($249 + $99/mo)" /> After-Hours Receptionist — $249 + $99/mo</label>
+            <label><input type="checkbox" name="automationNeeds" value="Job Photo to Social Post ($149 + $49/mo)" /> Job Photo → Social Post — $149 + $49/mo</label>
+            <label><input type="checkbox" name="automationNeeds" value="Referral Engine ($149 + $49/mo)" /> Referral Engine — $149 + $49/mo</label>
+            <label><input type="checkbox" name="automationNeeds" value="Seasonal Campaign Autopilot ($199 + $39/mo)" /> Seasonal Campaign Autopilot — $199 + $39/mo</label>
           </fieldset>
 
           <label>
@@ -354,6 +425,41 @@ const endpointPath = LEAD_INTAKE_URL;
 
   .service-list input {
     width: auto;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .service-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .service-card h3 {
+    margin: 0;
+    color: var(--theme-text, #ffffff);
+  }
+
+  .service-card p {
+    margin: 0;
+  }
+
+  .service-price {
+    color: var(--theme-primary, #00ff99);
+    font-weight: 700;
+  }
+
+  .service-card .action-button {
+    margin-top: 0.5rem;
   }
 
   pre {
