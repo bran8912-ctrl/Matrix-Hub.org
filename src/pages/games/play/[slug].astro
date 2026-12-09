@@ -25,13 +25,13 @@ const sandboxPolicy = isLocal
   : "allow-scripts allow-forms allow-pointer-lock allow-popups";
 ---
 
-<Layout title={`Play ${game.name} | Matrix Hub`}>
+<Layout title={`Play ${game.name} | Matrix Hub`} description={`Play ${game.name} in your browser on Matrix Hub. ${game.tag}`}>
   <div class="play-page" data-game-slug={game.slug}>
     <!-- Top bar -->
     <div class="play-bar">
       <a href={link('/games')} class="back-link">← Games</a>
       <div class="game-info">
-        <span class="game-title">{game.name}</span>
+        <h1 class="game-title">{game.name}</h1>
         <span class="game-tag">{game.tag}</span>
       </div>
       <div class="play-actions">
@@ -70,7 +70,7 @@ const sandboxPolicy = isLocal
       <!-- Fallback banner shown for external games after IFRAME_LOAD_TIMEOUT_MS.
            It overlays the bottom of the iframe so the "Open in new tab" link is
            always reachable even if the embed was silently blocked by X-Frame-Options. -->
-      <div class="iframe-fallback" id="iframe-fallback">
+      <div class="iframe-fallback" id="iframe-fallback" role="status" aria-live="polite">
         <p>⚠️ Embedding may be blocked by browser security settings.</p>
         <a
           href={game.playUrl}
@@ -92,8 +92,8 @@ const sandboxPolicy = isLocal
   .play-page {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - var(--player-height, 0px) - 4rem);
-    min-height: 500px;
+    height: calc(100dvh - var(--player-height, 0px) - var(--ticker-tape-height, 46px) - 10rem);
+    min-height: min(500px, 70dvh);
   }
 
   .play-bar {
@@ -129,6 +129,7 @@ const sandboxPolicy = isLocal
   }
 
   .game-title {
+    margin: 0;
     font-family: 'Courier New', monospace;
     font-weight: bold;
     color: rgb(134, 239, 172);
