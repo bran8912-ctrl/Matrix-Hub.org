@@ -40,7 +40,7 @@ export const POST: APIRoute = async ({ request }) => {
       source: 'matrix-hub-astro',
       leadSource: normalizeText(body?.leadSource) || 'website-automation-page',
       submittedAt: new Date().toISOString(),
-      site: 'matrix-hub.org',
+      site: 'https://bran8912-ctrl.github.io/Matrix-Hub.org',
       businessName: normalizeText(body?.businessName),
       contactName: normalizeText(body?.contactName),
       name: normalizeText(body?.name),
