@@ -84,7 +84,7 @@ const Wallet = () => {
             symbol: MTX.symbol,
             decimals: MTX.decimals,
             // Optional: add image URL when available
-            // image: 'https://matrix-hub.org/mtx-logo.png',
+            // image: 'https://bran8912-ctrl.github.io/Matrix-Hub.org/mtx-logo.png',
           },
         },
       });
