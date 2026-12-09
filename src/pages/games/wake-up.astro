@@ -21,7 +21,7 @@ const urls = {
 };
 ---
 
-<Layout title="Wake Up — Find Your Door | Matrix Hub">
+<Layout title="Wake Up — Find Your Door | Matrix Hub" description="Answer four quick questions and find your Matrix Hub door: a game, MTX 101, or the community. Free, no account or wallet.">
   <div class="wake-up">
     <!-- Skip is visible on EVERY step — nobody is trapped in the journey. -->
     <div class="wu-topbar">
@@ -29,7 +29,7 @@ const urls = {
       <a href={urls.games} class="wu-skip">Skip &rarr; Games</a>
     </div>
 
-    <div id="wu-stage" class="wu-stage">
+    <div id="wu-stage" class="wu-stage" aria-live="polite">
       <!-- Entry — rendered server-side so the page means something with no JS. -->
       <div id="wu-entry">
         <p class="wu-kicker">MORPHEUS IS WAITING</p>
@@ -483,13 +483,15 @@ const urls = {
     function renderQuestion(index) {
       var q = QUESTIONS[index];
       var html = '<p class="wu-progress">QUESTION ' + (index + 1) + ' OF 4</p>'
-        + '<h2 class="wu-question">' + esc(q.text) + '</h2>'
+        + '<h2 class="wu-question" tabindex="-1">' + esc(q.text) + '</h2>'
         + '<div class="wu-options">';
       q.options.forEach(function (opt, i) {
         html += '<button type="button" class="wu-option" data-opt="' + i + '">' + esc(opt.label) + '</button>';
       });
       html += '</div>';
       stage.innerHTML = html;
+      var questionHeading = stage.querySelector('.wu-question');
+      if (questionHeading) questionHeading.focus({ preventScroll: true });
       stage.querySelectorAll('.wu-option').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var opt = q.options[Number(btn.getAttribute('data-opt'))];
@@ -514,7 +516,7 @@ const urls = {
       var game = GAMES[gameForTime(time)];
       var others = ORDER.filter(function (k) { return k !== door; });
 
-      var html = '<h2 class="wu-door">' + esc(d.name) + '</h2>'
+      var html = '<h2 class="wu-door" tabindex="-1">' + esc(d.name) + '</h2>'
         + '<p class="wu-sentence">&ldquo;' + esc(d.sentence) + '&rdquo;</p>';
 
       if (door === 'player') {
@@ -556,6 +558,8 @@ const urls = {
         + '</div>';
 
       stage.innerHTML = html;
+      var doorHeading = stage.querySelector('.wu-door');
+      if (doorHeading) doorHeading.focus({ preventScroll: true });
 
       stage.querySelectorAll('[data-door]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -581,6 +585,8 @@ const urls = {
         + '<p class="wu-skip-line"><a href="' + urls.games + '">Skip &rarr; go straight to the games</a></p>';
       wireEntry();
       showRemembered();
+      var entryHeading = stage.querySelector('.wu-title');
+      if (entryHeading) entryHeading.focus({ preventScroll: true });
     }
 
     function showRemembered() {

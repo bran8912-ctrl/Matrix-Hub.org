@@ -11,7 +11,7 @@ export const title = "Free Games";
 export const navCategory = "games";
 ---
 
-<Layout title="Free Games | Matrix Hub">
+<Layout title="Free Games | Matrix Hub" description="Free browser games, playgrounds, and instruments on Matrix Hub — search the catalog and play instantly, no install required.">
   <!-- Hero Section -->
   <div class="games-hero">
     <h1 class="hero-title">🎮 Matrix Games Arcade</h1>
@@ -20,11 +20,56 @@ export const navCategory = "games";
       All games sourced from the open-source community.
     </p>
     <p class="hero-count">{games.length} titles available</p>
-    <p class="hero-invite">
-      Invite friends, unlock perks — <a href={link('/wallet#invite')}>get your invite link</a>
-    </p>
+    <p class="hero-invite"><a href="#game-catalog">Browse the catalog ↓</a> · <a href="#featured-games">Featured experiences</a></p>
   </div>
 
+  <section id="game-catalog" class="catalog-section" aria-labelledby="catalog-heading">
+    <div class="section-heading">
+      <h2 id="catalog-heading">Game catalog</h2>
+      <p>Filter by type, search by name, or show mobile-friendly titles only.</p>
+    </div>
+  <!-- Controls: filters + search -->
+  <div class="controls">
+    <!-- Category filter tabs -->
+    <div class="filter-tabs" role="group" aria-label="Filter by category">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="game" aria-pressed="false">🕹️ Games</button>
+      <button class="filter-btn" data-filter="playground" aria-pressed="false">🌱 Playgrounds</button>
+      <button class="filter-btn" data-filter="instrument" aria-pressed="false">🎵 Instruments</button>
+    </div>
+
+    <div class="search-row">
+      <!-- Search bar -->
+      <input
+        type="search"
+        id="game-search"
+        placeholder="Search games…"
+        class="search-input"
+        aria-label="Search games by name"
+      />
+
+      <!-- Mobile-only toggle -->
+      <label class="mobile-toggle" for="mobile-only">
+        <input type="checkbox" id="mobile-only" />
+        <span>📱 Mobile only</span>
+      </label>
+    </div>
+  </div>
+
+  <p id="results-count" class="results-count" role="status" aria-live="polite">{games.length} titles shown</p>
+  <!-- No results message -->
+  <p id="no-results" class="no-results" hidden>No games match your filters. Clear the search or choose All.</p>
+
+  <!-- Games grid -->
+  <div class="games-grid" id="games-grid">
+    {games.map((game) => <GameCard game={game} />)}
+  </div>
+  </section>
+  <section id="featured-games" class="featured-section" aria-labelledby="featured-heading">
+    <div class="section-heading">
+      <h2 id="featured-heading">Featured experiences</h2>
+      <p>Practice tables, a fortune toy, a first-visit journey, and your device-local daily challenge.</p>
+    </div>
   <!-- Daily challenge + streak (Competitive Phase 1, HUB 155).
        Filled client-side by the shared matrix-best module; stays hidden
        when storage or the module is unavailable. All data is local to
@@ -77,6 +122,13 @@ export const navCategory = "games";
     <a class="freeplay-banner-btn" href={link('/games/wake-up/')}>Find your door ▶</a>
   </div>
 
+  </section>
+  <section class="community-section" aria-labelledby="community-heading">
+    <div class="section-heading">
+      <h2 id="community-heading">Themes, invites, and arcade chat</h2>
+      <p>Optional extras after the games: invite perks, theme choice, and the arcade discussion room.</p>
+      <p class="hero-invite">Invite friends and unlock perks — <a href={link('/wallet#invite')}>get your invite link</a>.</p>
+    </div>
   <!-- Referral Program Phase 1: perk theme picker ("Neon Grid") -->
   <ReferralThemePicker />
 
@@ -151,41 +203,7 @@ export const navCategory = "games";
     />
   </div>
 
-  <!-- Controls: filters + search -->
-  <div class="controls">
-    <!-- Category filter tabs -->
-    <div class="filter-tabs" role="group" aria-label="Filter by category">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter-btn" data-filter="game" aria-pressed="false">🕹️ Games</button>
-      <button class="filter-btn" data-filter="playground" aria-pressed="false">🌱 Playgrounds</button>
-      <button class="filter-btn" data-filter="instrument" aria-pressed="false">🎵 Instruments</button>
-    </div>
-
-    <div class="search-row">
-      <!-- Search bar -->
-      <input
-        type="search"
-        id="game-search"
-        placeholder="Search games…"
-        class="search-input"
-        aria-label="Search games by name"
-      />
-
-      <!-- Mobile-only toggle -->
-      <label class="mobile-toggle" for="mobile-only">
-        <input type="checkbox" id="mobile-only" />
-        <span>📱 Mobile only</span>
-      </label>
-    </div>
-  </div>
-
-  <!-- No results message -->
-  <p id="no-results" class="no-results" hidden>No games match your filters.</p>
-
-  <!-- Games grid -->
-  <div class="games-grid" id="games-grid">
-    {games.map((game) => <GameCard game={game} />)}
-  </div>
+  </section>
 </Layout>
 
 <style>
@@ -193,6 +211,38 @@ export const navCategory = "games";
   .games-hero {
     text-align: center;
     margin-bottom: 2.5rem;
+  }
+
+  .catalog-section,
+  .featured-section,
+  .community-section {
+    margin-bottom: 3rem;
+  }
+
+  .section-heading {
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+  }
+
+  .section-heading h2 {
+    color: rgb(34, 197, 94);
+    font-size: 1.6rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .section-heading p {
+    color: rgb(156, 163, 175);
+    margin: 0.25rem 0;
+    line-height: 1.55;
+  }
+
+  .results-count {
+    color: rgb(156, 163, 175);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    margin: -1rem 0 1rem;
   }
 
   /* Live Chat */
@@ -297,8 +347,8 @@ export const navCategory = "games";
   }
 
   .mh-local-note {
-    color: rgb(107, 114, 128);
-    font-size: 0.8rem;
+    color: rgb(156, 163, 175);
+    font-size: 0.85rem;
     margin: 0.6rem 0 0;
   }
 
@@ -473,6 +523,7 @@ export const navCategory = "games";
 <script>
   const grid = document.getElementById('games-grid') as HTMLElement;
   const noResults = document.getElementById('no-results') as HTMLElement;
+  const resultsCount = document.getElementById('results-count') as HTMLElement;
   const searchInput = document.getElementById('game-search') as HTMLInputElement;
   const mobileOnly = document.getElementById('mobile-only') as HTMLInputElement;
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
@@ -500,6 +551,7 @@ export const navCategory = "games";
     });
 
     noResults.hidden = visible > 0;
+    resultsCount.textContent = `${visible} ${visible === 1 ? 'title' : 'titles'} shown`;
   }
 
   filterBtns.forEach((btn) => {
