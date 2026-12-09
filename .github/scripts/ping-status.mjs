@@ -93,15 +93,15 @@ import { pathToFileURL } from 'node:url';
 // so renaming a check resets its "since" time (correctly: it is, to
 // the feed, a new check).
 const CHECKS = [
-  { name: 'Matrix Hub — Homepage', url: 'https://matrix-hub.org/' },
-  { name: 'Clubhouse — Glass Wall', url: 'https://matrix-hub.org/clubhouse/glass-wall/' },
-  { name: 'Casino — Dice', url: 'https://matrix-hub.org/games/casino/dice/' },
-  { name: 'Video Studio', url: 'https://matrix-hub.org/video-studio/' },
-  { name: 'Proving Ground', url: 'https://matrix-hub.org/proving-ground/' },
+  { name: 'Matrix Hub — Homepage', url: 'https://bran8912-ctrl.github.io/Matrix-Hub.org/' },
+  { name: 'Clubhouse — Glass Wall', url: 'https://bran8912-ctrl.github.io/Matrix-Hub.org/clubhouse/glass-wall/' },
+  { name: 'Casino — Dice', url: 'https://bran8912-ctrl.github.io/Matrix-Hub.org/games/casino/dice/' },
+  { name: 'Video Studio', url: 'https://bran8912-ctrl.github.io/Matrix-Hub.org/video-studio/' },
+  { name: 'Proving Ground', url: 'https://bran8912-ctrl.github.io/Matrix-Hub.org/proving-ground/' },
 ];
 
 const USER_AGENT =
-  'MatrixHubStatusPing/1.0 (+https://matrix-hub.org/clubhouse/glass-wall/)';
+  'MatrixHubStatusPing/1.0 (+https://bran8912-ctrl.github.io/Matrix-Hub.org/clubhouse/glass-wall/)';
 
 // Pinned API version — the version every current GitHub REST example
 // targets; explicit is better than drifting with the server default.
