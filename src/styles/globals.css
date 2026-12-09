@@ -11,6 +11,14 @@
   --theme-text: #ffeb80;
   --theme-border: #ffd700;
   --theme-name: 'Gold Elite';
+  --mh-container: 1152px;
+  --mh-surface: rgba(0, 0, 0, 0.72);
+  --mh-surface-soft: rgba(255, 255, 255, 0.04);
+  --mh-border: color-mix(in srgb, var(--theme-primary) 42%, transparent);
+  --mh-radius: 12px;
+  --mh-radius-sm: 8px;
+  --mh-muted: #c9d1d9;
+  --mh-focus: #ffffff;
   
   /* Audio-reactive UI pulse (0..1) – all set by PersistentMusicPlayer each frame */
   --matrix-bass: 0;
@@ -399,4 +407,39 @@ html.mh-theme-neon-grid body {
     linear-gradient(rgba(0, 229, 255, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 229, 255, 0.07) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+/* Professionalization shell system (2026-12-09) */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: #000;
+  color: #fff;
+  border: 2px solid var(--theme-primary);
+  border-radius: var(--mh-radius-sm);
+  font-weight: 700;
+}
+.skip-link:focus { top: calc(var(--ticker-tape-height, 46px) + 0.75rem); }
+.site-main { min-height: 60vh; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--mh-focus);
+  outline-offset: 3px;
+}
+/* TabNav itself is untouched; keyboard focus opens its dropdowns too. */
+.tab-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.tab-dropdown:focus-within .dropdown-arrow { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
