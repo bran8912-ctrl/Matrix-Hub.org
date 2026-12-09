@@ -75,37 +75,37 @@ function loadUserInfo() {
 // Feature functions
 function openDailyDrops() {
     tg.HapticFeedback.impactOccurred('medium');
-    tg.openLink('https://matrix-hub.org/#daily-drops-bot', { try_instant_view: true });
+    tg.openLink('https://bran8912-ctrl.github.io/Matrix-Hub.org/#daily-drops-bot', { try_instant_view: true });
 }
 
 function openOracle() {
     tg.HapticFeedback.impactOccurred('medium');
-    tg.openLink('https://matrix-hub.org/#oracle-section', { try_instant_view: true });
+    tg.openLink('https://bran8912-ctrl.github.io/Matrix-Hub.org/#oracle-section', { try_instant_view: true });
 }
 
 function openMusicPlayer() {
     tg.HapticFeedback.impactOccurred('medium');
-    tg.openLink('https://matrix-hub.org/#music-player', { try_instant_view: true });
+    tg.openLink('https://bran8912-ctrl.github.io/Matrix-Hub.org/#music-player', { try_instant_view: true });
 }
 
 function openArtGenerator() {
     tg.HapticFeedback.impactOccurred('medium');
-    tg.openLink('https://matrix-hub.org/#art-generator', { try_instant_view: true });
+    tg.openLink('https://bran8912-ctrl.github.io/Matrix-Hub.org/#art-generator', { try_instant_view: true });
 }
 
 function openVideoGenerator() {
     tg.HapticFeedback.impactOccurred('medium');
-    tg.openLink('https://matrix-hub.org/#video-generator', { try_instant_view: true });
+    tg.openLink('https://bran8912-ctrl.github.io/Matrix-Hub.org/#video-generator', { try_instant_view: true });
 }
 
 function openDealScanner() {
     tg.HapticFeedback.impactOccurred('medium');
-    tg.openLink('https://matrix-hub.org/#deal-scanner', { try_instant_view: true });
+    tg.openLink('https://bran8912-ctrl.github.io/Matrix-Hub.org/#deal-scanner', { try_instant_view: true });
 }
 
 function openWebsite() {
     tg.HapticFeedback.impactOccurred('light');
-    tg.openLink('https://matrix-hub.org');
+    tg.openLink('https://bran8912-ctrl.github.io/Matrix-Hub.org');
 }
 
 function shareApp() {
