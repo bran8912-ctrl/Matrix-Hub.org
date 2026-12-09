@@ -680,14 +680,14 @@
 
   /* ------------------------- Shareable score card ------------------------- */
   // Design Phase 1 item 3: text-first card, e.g.
-  // "I scored 42 on Snake — my best yet! 🎮 matrix-hub.org".
+  // "I scored 42 on Snake — my best yet! 🎮 bran8912-ctrl.github.io/Matrix-Hub.org".
 
   function buildShareText(opts) {
     opts = opts || {};
     var label = opts.gameLabel || GAME_LABELS[opts.slug] || 'a Matrix Hub game';
     var text = (opts.verb ? opts.verb + ' ' : 'I scored ') + opts.scoreText + ' on ' + label;
     if (opts.isNewBest) text += ' — my best yet!';
-    text += ' 🎮 Play free at matrix-hub.org/games';
+    text += ' 🎮 Play free at bran8912-ctrl.github.io/Matrix-Hub.org/games';
     if (opts.challengeCompleted) text += ' · Daily challenge complete ✓';
     if (opts.streak && opts.streak > 1) text += ' · 🔥 ' + opts.streak + '-day streak';
     return text;

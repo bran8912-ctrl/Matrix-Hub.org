@@ -84,9 +84,9 @@ export function generateInviteCode(): string {
   return randomFromAlphabet(CODE_ALPHABET, INVITE_CODE_LENGTH);
 }
 
-/** Invite link format (design §1): `https://matrix-hub.org/?ref=XXXXXX` */
+/** Invite link format (design §1): `https://bran8912-ctrl.github.io/Matrix-Hub.org/?ref=XXXXXX` */
 export function buildInviteLink(code: string, origin?: string): string {
-  const base = (origin || "https://matrix-hub.org").replace(/\/$/, "");
+  const base = (origin || "https://bran8912-ctrl.github.io/Matrix-Hub.org").replace(/\/$/, "");
   return `${base}/?ref=${normalizeInviteCode(code)}`;
 }
 
