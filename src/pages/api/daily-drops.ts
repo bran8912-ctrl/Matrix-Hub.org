@@ -13,35 +13,36 @@ export async function GET() {
 
   // Featured Affiliate Deals
   const featuredAffiliate: Drop[] = [
-    { category: 'CRYPTO', title: 'Ledger Hardware Wallet', url: 'https://shop.ledger.com/?r=5b26c17b2e98', description: 'Protect your digital assets with military-grade security' },
-    { category: 'INVESTING', title: 'Acorns Investing - FREE $5', url: 'https://acorns.com/share/?shareable_code=CQ1T7GA&first_name=Brandon&friend_reward=5', description: 'Start investing spare change automatically' },
+    { category: 'CRYPTO', title: 'Ledger Hardware Wallet', url: 'https://shop.ledger.com/?r=5b26c17b2e98', description: 'Hardware wallet for offline key storage; check Ledger terms and compatibility' },
+    { category: 'INVESTING', title: 'Acorns Investing', url: 'https://acorns.com/share/?shareable_code=CQ1T7GA&first_name=Brandon&friend_reward=5', description: 'Invest spare change automatically; a $5 referral bonus may apply under Acorns terms' },
     { category: 'AI TOOLS', title: 'VEED - AI Video Editor', url: 'https://veed.sjv.io/7aj7Pr', description: 'Professional video editing powered by AI' },
-    { category: 'STREAMING', title: 'Amazon Prime', url: 'https://amzn.to/48AEXgW', description: 'Free shipping, streaming & more' },
+    { category: 'STREAMING', title: 'Amazon Prime', url: 'https://amzn.to/48AEXgW', description: 'Shipping and streaming benefits; trial and price terms are on Amazon' },
   ];
 
   // Discount Codes
   const featuredDiscounts: Drop[] = [
-    { category: 'HOT DEALS', title: 'TEMU - $200 Coupon Bundle', url: 'https://temu.to/k/plk7nt89x6c', description: 'Massive savings coupon bundle', code: 'SAVE200' },
-    { category: 'EXCLUSIVE', title: 'TEMU - Exclusive Deal', url: 'https://temu.to/k/pssqr37haqj', description: 'Special offer just for you' },
-    { category: 'HOT DEALS', title: 'TEMU - Best Sellers', url: 'https://temu.to/k/pjbw6mpytbx', description: 'Shop the most popular items' },
+    { category: 'SHOPPING', title: 'TEMU - Coupon Offers', url: 'https://temu.to/k/plk7nt89x6c', description: 'Coupon offers may be available; amounts and eligibility are set by Temu' },
+    { category: 'SHOPPING', title: 'TEMU - Shopping Offers', url: 'https://temu.to/k/pssqr37haqj', description: 'Shopping offers may be available; terms are set by Temu' },
+    { category: 'SHOPPING', title: 'TEMU - Best Sellers', url: 'https://temu.to/k/pjbw6mpytbx', description: 'Browse items Temu presents as best sellers; prices and ratings change' },
   ];
 
   // Digital Products
   const featuredDigital: Drop[] = [
-    { category: 'AUDIO', title: 'Audible Premium Plus', url: 'https://amzn.to/44p4Mhw', description: 'Unlimited audiobooks & originals' },
-    { category: 'READING', title: 'Kindle Unlimited', url: 'https://amzn.to/3XhTl7x', description: 'Unlimited reading on any device' },
-    { category: 'MUSIC', title: 'Amazon Music Unlimited', url: 'https://amzn.to/4rtHuBg', description: '100M+ songs ad-free' },
+    { category: 'AUDIO', title: 'Audible Premium Plus', url: 'https://amzn.to/44p4Mhw', description: 'Audiobooks and originals; catalogue and trial terms are on Audible' },
+    { category: 'READING', title: 'Kindle Unlimited', url: 'https://amzn.to/3XhTl7x', description: 'E-book reading library; catalogue and trial terms are on Amazon' },
+    { category: 'MUSIC', title: 'Amazon Music Unlimited', url: 'https://amzn.to/4rtHuBg', description: 'Music streaming; catalogue and trial terms are on Amazon' },
   ];
 
   // Crypto & Hosting
   const featuredCrypto: Drop[] = [
-    { category: 'CRYPTO', title: 'Binance US - Trade Crypto', url: 'https://www.binance.us/universal_JHHGDSKDJ/auth/registration?ref=614205735', description: 'Trade 100+ cryptocurrencies with low fees' },
-    { category: 'CRYPTO', title: 'BTCC Exchange', url: 'https://btcc.com/invite/Ufihz4l', description: 'Advanced crypto trading platform with bonuses' },
-    { category: 'FREE STOCK', title: 'Robinhood - Get Free Stock', url: 'https://join.robinhood.com/brandol-06d7e3', description: 'Commission-free trading with sign-up bonus' },
+    { category: 'CRYPTO', title: 'Binance US - Trade Crypto', url: 'https://www.binance.us/universal_JHHGDSKDJ/auth/registration?ref=614205735', description: 'Crypto trading; fees and any signup offer are on Binance US' },
+    { category: 'CRYPTO', title: 'BTCC Exchange', url: 'https://btcc.com/invite/Ufihz4l', description: 'Crypto trading platform; any bonus terms are on BTCC' },
+    { category: 'INVESTING', title: 'Robinhood', url: 'https://join.robinhood.com/brandol-06d7e3', description: 'Stock, ETF, and options trading; a free stock may apply under Robinhood referral terms' },
   ];
 
   const data = {
     timestamp,
+    disclosure: 'Affiliate links: Matrix Hub may earn a commission if you sign up or buy through a link, at no extra cost to you. Offers are not independently verified; partner terms control eligibility, amounts, and expiry.', 
     featuredAffiliate,
     featuredDiscounts,
     featuredDigital,
