@@ -18,7 +18,7 @@ import {
 import { link } from '../../utils/site';
 import { CREW_LOG_FEED_URL, STATUS_FEED_URL } from '../../config/glass-wall';
 
-// The Glass Wall island — Clubhouse Phase 2, the live transparency room.
+// The Glass Wall island — the Clubhouse transparency room.
 //
 // Six panels, one rule: show a real value or say, in so many words,
 // that it couldn't be read. Chain figures are read fresh from Polygon
@@ -28,7 +28,7 @@ import { CREW_LOG_FEED_URL, STATUS_FEED_URL } from '../../config/glass-wall';
 // the same Terminal snapshot (per-field failure states, nothing cached
 // or backfilled). The status and crew-log panels read the JSON feeds
 // configured in src/config/glass-wall.ts; while a feed URL is empty
-// the panel renders its "being wired" state and fetches nothing.
+// the panel renders its unavailable state and fetches nothing.
 
 type FeedState<T> =
   | { kind: 'unwired' }
@@ -448,7 +448,7 @@ export default function GlassWall() {
           ) : (
             <>These reads failed on every endpoint just now · </>
           )}
-          for context, HQ's daily watch alerts if this balance falls
+          for context, the daily watch alerts if this balance falls
           below {VRF_WATCH_ALERT_THRESHOLD_LINK} LINK · how the draw is
           verified is set out on{' '}
           <a href={link('/security')} className="text-green-400 hover:underline">
@@ -475,13 +475,11 @@ export default function GlassWall() {
         {statusFeed.kind === 'unwired' && (
           <p className="text-gray-300">
             <strong className="text-yellow-300">
-              Status feed being wired.
+              Status feed unavailable.
             </strong>{' '}
-            This panel will be fed by our Upptime status monitors (the $0,
-            open-source setup prepared in our ops repo) watching this site,
-            the Proving Ground, the Clubhouse, and the lead-intake endpoint.
-            Until that feed is live, this panel shows no status at all —
-            rather than a green tick nobody measured.
+            No published service-status feed is available to this page right
+            now, so this panel shows no status at all — rather than a green
+            tick nobody measured.
           </p>
         )}
         {statusFeed.kind === 'loading' && (
@@ -542,9 +540,8 @@ export default function GlassWall() {
         {crewLog.kind === 'unwired' && (
           <p className="text-gray-300">
             <strong className="text-yellow-300">No entries published yet.</strong>{' '}
-            The publisher that turns the runners' local logs into this feed
-            is built and run by HQ on a cadence; the first publish will
-            appear here. Until then the log is honestly empty.
+            No published crew-log feed is available to this page right now.
+            Until entries are published, the log is honestly empty.
           </p>
         )}
         {crewLog.kind === 'loading' && (
