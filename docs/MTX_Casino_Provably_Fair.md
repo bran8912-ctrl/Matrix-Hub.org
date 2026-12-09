@@ -1,4 +1,4 @@
-# Provably Fair System
+# On-Chain Fairness System
 
 The initial on-chain Dice game uses Chainlink VRF v2.5. It does not use a
 browser-generated result, player-controlled seed, or the former synchronous
