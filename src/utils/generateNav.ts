@@ -45,6 +45,7 @@ const EXCLUDED_PATHS = [
   '**/api.{astro,ts,js,tsx,jsx}', // API files in pages root
   
   // Moved-notice stubs - direct URL access only, never in nav (both titled "MTX Casino")
+  '**/casino.astro',              // Moved stub for the casino hub
   '**/mtx-casino.astro',          // Moved stub for the old MTX Casino URL
   '**/games/casino/mtx-casino.astro', // Moved stub for the old in-casino URL
 
@@ -79,7 +80,98 @@ interface NavigationPage {
   title: string;
   path: string;
   isIndex: boolean;
+  order: number;
 }
+
+interface NavOverride {
+  category: string;
+  title?: string;
+  order: number;
+}
+
+// Professionalization IA (2026-12-09): one deliberate map for the public
+// navigation. Page files keep their routes; this only decides tab, label,
+// and order so services are not buried by legacy folder/category names.
+const TAB_LABELS: Record<string, string> = {
+  home: 'Home',
+  services: 'Services',
+  academy: 'Academy',
+  clubhouse: 'Clubhouse',
+  games: 'Games',
+  casino: 'Casino',
+  mtx: 'MTX',
+  tools: 'Tools',
+  resources: 'Resources',
+  search: 'Search',
+};
+
+const TAB_ORDER = ['home', 'services', 'academy', 'clubhouse', 'games', 'casino', 'mtx', 'tools', 'resources', 'search'];
+
+const NAV_OVERRIDES: Record<string, NavOverride> = {
+  'index.astro': { category: 'home', title: 'Start Here', order: 10 },
+  'home.astro': { category: 'home', title: 'Hub Dashboard', order: 20 },
+  'video-studio.astro': { category: 'services', title: 'Video Studio', order: 10 },
+  'projects/n8n.astro': { category: 'services', title: 'Business Automation', order: 20 },
+  'video.astro': { category: 'services', title: 'Storyboard Builder', order: 30 },
+  'academy/index.astro': { category: 'academy', title: 'Academy Overview', order: 10 },
+  'academy/shipyard-fitup.astro': { category: 'academy', title: 'Shipyard Fit-Up', order: 20 },
+  'industrial-simulation.astro': { category: 'academy', title: 'Industrial Simulation', order: 30 },
+  'clubhouse/index.astro': { category: 'clubhouse', title: 'Clubhouse Overview', order: 10 },
+  'clubhouse/atlas.astro': { category: 'clubhouse', title: 'Quest Atlas', order: 20 },
+  'clubhouse/classroom.astro': { category: 'clubhouse', title: 'MTX 101 Classroom', order: 30 },
+  'clubhouse/glass-wall.astro': { category: 'clubhouse', title: 'The Glass Wall', order: 40 },
+  'proving-ground/index.astro': { category: 'clubhouse', title: 'The Proving Ground', order: 50 },
+  'clubhouse/studio.astro': { category: 'clubhouse', title: 'The Reel Foundry', order: 60 },
+  'games/index.astro': { category: 'games', title: 'Games Overview', order: 10 },
+  'games/oracle.astro': { category: 'games', title: 'The Oracle', order: 20 },
+  'games/wake-up.astro': { category: 'games', title: 'Wake Up', order: 30 },
+  'games/casino/index.astro': { category: 'casino', title: 'Casino Overview', order: 10 },
+  'games/casino/dice.astro': { category: 'casino', title: 'Dice — Live', order: 20 },
+  'games/casino/free-play.astro': { category: 'casino', title: 'Free-Play Floor', order: 30 },
+  'games/casino/slots.astro': { category: 'casino', title: 'Slots — Testnet', order: 40 },
+  'games/casino/blackjack.astro': { category: 'casino', title: 'Blackjack — Coming Soon', order: 50 },
+  'games/casino/roulette.astro': { category: 'casino', title: 'Roulette — Coming Soon', order: 60 },
+  'games/casino/plinko.astro': { category: 'casino', title: 'Plinko — Coming Soon', order: 70 },
+  'games/casino/mines.astro': { category: 'casino', title: 'Mines — Coming Soon', order: 80 },
+  'buy-mtx.astro': { category: 'mtx', title: 'Buy MTX', order: 10 },
+  'sell-mtx.astro': { category: 'mtx', title: 'Sell MTX', order: 20 },
+  'wallet.astro': { category: 'mtx', title: 'Wallet', order: 30 },
+  'enhanced-wallet.astro': { category: 'mtx', title: 'Enhanced Wallet', order: 40 },
+  'mtx-contract.astro': { category: 'mtx', title: 'MTX Contract', order: 50 },
+  'security.astro': { category: 'mtx', title: 'Security & Proof', order: 60 },
+  'money-printer.astro': { category: 'mtx', title: 'Hypothetical Calculator', order: 70 },
+  'tools.astro': { category: 'tools', title: 'Tools & Calculators', order: 10 },
+  'tools/per-diem-comparator.astro': { category: 'tools', title: 'Per-Diem Offer Comparator', order: 20 },
+  'useful-tools/index.astro': { category: 'tools', title: 'Market Charts & Quant Resources', order: 30 },
+  'docs/index.astro': { category: 'resources', title: 'Documentation', order: 5 },
+  'docs/disclaimer.astro': { category: 'resources', title: 'Disclaimer', order: 10 },
+  'docs/responsible-play.astro': { category: 'resources', title: 'Responsible Play', order: 20 },
+  'docs/mtx-whitepaper.astro': { category: 'resources', title: 'MTX Whitepaper', order: 30 },
+  'docs/mtx-tokenomics.astro': { category: 'resources', title: 'MTX Tokenomics', order: 40 },
+  'docs/casino-games.astro': { category: 'resources', title: 'Casino Games Guide', order: 50 },
+  'docs/casino-game-math.astro': { category: 'resources', title: 'Casino Game Math', order: 60 },
+  'docs/casino-architecture.astro': { category: 'resources', title: 'Casino Architecture', order: 70 },
+  'docs/provably-fair-system.astro': { category: 'resources', title: 'Provably Fair System', order: 80 },
+  'docs/dao-governance.astro': { category: 'resources', title: 'DAO Governance', order: 90 },
+  'content-feed.astro': { category: 'resources', title: 'Site Index', order: 100 },
+  'affiliates.astro': { category: 'resources', title: 'Affiliates', order: 110 },
+  'search.astro': { category: 'search', title: 'Search', order: 10 },
+};
+
+const LEGACY_CATEGORY_MAP: Record<string, string> = {
+  home: 'home',
+  casino: 'casino',
+  'mtx-token': 'mtx',
+  resources: 'resources',
+  dao: 'resources',
+  affiliates: 'resources',
+  academy: 'academy',
+  clubhouse: 'clubhouse',
+  'proving-ground': 'clubhouse',
+  games: 'games',
+  tools: 'tools',
+  'useful-tools': 'tools',
+};
 
 interface NavigationTab {
   id: string;
@@ -171,8 +263,11 @@ function filePathToUrlPath(filePath: string): string {
     urlPath = '/' + urlPath;
   }
 
+  if (!urlPath.endsWith('/')) urlPath += '/';
+
   // Prefix with the deploy base (/Matrix-Hub.org on GitHub Pages) so nav
   // links resolve on the subpath address instead of the github.io root.
+  // Trailing slashes match Astro.url.pathname, so active-tab state renders.
   return link(urlPath);
 }
 
@@ -183,7 +278,7 @@ function filePathToUrlPath(filePath: string): string {
  */
 function sortTabs(tabs: NavigationTab[]): NavigationTab[] {
   // Define preferred order for navigation tabs
-  const order = ['home', 'casino', 'mtx-token', 'leaderboards', 'useful-tools', 'resources', 'dao'];
+  const order = TAB_ORDER;
   
   return tabs.sort((a, b) => {
     const aIndex = order.indexOf(a.id.toLowerCase());
@@ -227,8 +322,16 @@ export async function generateNavigation(): Promise<NavigationTab[]> {
     const { title, navCategory, navExclude } = extractPageMetadata(fullPath);
     const urlPath = filePathToUrlPath(file);
 
-    // Skip pages that have opted out of navigation
-    if (navExclude) continue;
+    const override = NAV_OVERRIDES[file];
+
+    // Lessons and Proving Ground modules are reached from their hub pages,
+    // not as a 13-item nav dropdown. Routes themselves are unchanged.
+    if (/^clubhouse\/classroom\/lesson-\d+\.astro$/.test(file)) continue;
+    if (file.startsWith('proving-ground/') && file !== 'proving-ground/index.astro') continue;
+
+    // Skip pages that have opted out of navigation, unless the IA map
+    // deliberately includes them (root Start Here page).
+    if (navExclude && !override) continue;
 
     // Skip dynamic route files (e.g. games/play/[slug].astro) — they are
     // templates, not pages; their literal "[slug]" path would be a dead link.
@@ -236,10 +339,12 @@ export async function generateNavigation(): Promise<NavigationTab[]> {
     
     // Determine category
     let category: string;
-    
-    if (navCategory) {
+
+    if (override) {
+      category = override.category;
+    } else if (navCategory) {
       // Use custom category from frontmatter
-      category = navCategory;
+      category = LEGACY_CATEGORY_MAP[navCategory] ?? navCategory;
     } else if (file === 'index.astro') {
       // Root index is home
       category = 'home';
@@ -269,28 +374,7 @@ export async function generateNavigation(): Promise<NavigationTab[]> {
     
     // Initialize category if not exists
     if (!navMap.has(category)) {
-      // Create a readable label for the category
-      let label: string;
-      if (category === 'home') {
-        label = 'Home';
-      } else if (category === 'casino') {
-        label = 'Casino';
-      } else if (category === 'mtx-token') {
-        label = 'MTX Token';
-      } else if (category === 'leaderboards') {
-        label = 'Leaderboards';
-      } else if (category === 'resources') {
-        label = 'Resources';
-      } else if (category === 'dao') {
-        label = 'DAO';
-      } else if (category === 'useful-tools') {
-        label = 'Free Financial Tools';
-      } else if (category === 'games') {
-        label = 'Free Games';
-      } else {
-        // Fallback: convert kebab-case to Title Case
-        label = category.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-      }
+      const label = TAB_LABELS[category] ?? category.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
       
       navMap.set(category, {
         id: category,
@@ -307,9 +391,10 @@ export async function generateNavigation(): Promise<NavigationTab[]> {
                        file === 'index.astro';
     
     navMap.get(category)!.pages.push({
-      title,
+      title: override?.title ?? title,
       path: urlPath,
-      isIndex: isIndexFile
+      isIndex: isIndexFile,
+      order: override?.order ?? 999,
     });
   }
   
@@ -319,9 +404,10 @@ export async function generateNavigation(): Promise<NavigationTab[]> {
   // Sort pages within each tab (index first, then alphabetically)
   tabs.forEach(tab => {
     tab.pages.sort((a, b) => {
+      if (a.order !== b.order) return a.order - b.order;
       if (a.isIndex && !b.isIndex) return -1;
       if (!a.isIndex && b.isIndex) return 1;
-      return a.title.localeCompare(b.title);
+      return a.title.localeCompare(b.title, undefined, { numeric: true });
     });
   });
   
