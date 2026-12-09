@@ -1,5 +1,6 @@
 ---
 import Layout from "../components/Layout.astro";
+import { link } from "../utils/site";
 
 export const prerender = true;
 
@@ -77,6 +78,33 @@ const groupedTools = TOOLS.reduce((acc, tool) => {
         </ul>
       </div>
     </div>
+
+
+    <!-- Internal Matrix Hub tools (built here, not referral links) -->
+    <section class="tools-section">
+      <h2 class="section-title">MATRIX HUB TOOLS</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-emoji">🧮</span>
+            <span class="tool-badge">FREE</span>
+          </div>
+          <h3 class="tool-title">Per-Diem Offer Comparator</h3>
+          <p class="tool-description">
+            Comparing road-job offers? Put wage, hours, per diem (7-day vs days-worked),
+            lodging, food, and travel side by side and see the true weekly stack and
+            assignment total for each offer before you take the job.
+          </p>
+          <div class="tool-features">
+            <span class="feature-tag">Shipfitters &amp; Welders</span>
+            <span class="feature-tag">No Sign-Up</span>
+          </div>
+          <a href={link("/tools/per-diem-comparator/")} class="tool-cta">
+            Compare Offers →
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- Tools by Category -->
     {Object.entries(groupedTools).map(([category, tools]) => (
