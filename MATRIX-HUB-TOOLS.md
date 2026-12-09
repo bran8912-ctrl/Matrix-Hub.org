@@ -246,7 +246,7 @@ Displays usage information and command reference.
 }
 ```
 
-**Access:** `https://matrix-hub.org/public-feed.json` (when deployed)
+**Access:** `https://bran8912-ctrl.github.io/Matrix-Hub.org/public-feed.json` (when deployed)
 
 **Uses:**
 
@@ -370,7 +370,7 @@ Add to your build scripts in `package.json`:
 
 ### Access
 
-**URL:** `https://matrix-hub.org/owners` (or `/owners` on your local dev server)
+**URL:** `https://bran8912-ctrl.github.io/Matrix-Hub.org/owners` (or `/owners` on your local dev server)
 
 **Access Control:** Protected via admin-configured credentials (never document real passwords here; use environment configuration or your auth provider settings).
 
@@ -421,7 +421,7 @@ Password is checked client-side for convenience. For production use with sensiti
 1. **Marketing Automation:**
 
    ```javascript
-   fetch('https://matrix-hub.org/public-feed.json')
+   fetch('https://bran8912-ctrl.github.io/Matrix-Hub.org/public-feed.json')
      .then(res => res.json())
      .then(data => {
        console.log(`Total content: ${data.totalFiles}`);

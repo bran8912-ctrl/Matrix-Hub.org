@@ -456,7 +456,7 @@ npm run deploy:polygon
 
 ### Option 1: Direct Mint (Recommended for First-Time Users)
 
-1. **Visit** [matrix-hub.org/buy-mtx](https://matrix-hub.org/buy-mtx)
+1. **Visit** [bran8912-ctrl.github.io/Matrix-Hub.org/buy-mtx](https://bran8912-ctrl.github.io/Matrix-Hub.org/buy-mtx)
 2. **Connect** your Polygon wallet (MetaMask or compatible)
 3. **Send MATIC** directly to the MTX contract to mint tokens
 4. **Rate**: 1 MATIC = 1,000 MTX (fixed)
