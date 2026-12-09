@@ -5,7 +5,7 @@ User-agent: *
 Allow: /
 
 # Disallow private/admin pages
-Disallow: /owners
+Disallow: /Matrix-Hub.org/owners
 
 # Sitemap location
-Sitemap: https://matrix-hub.org/sitemap.xml
+Sitemap: https://bran8912-ctrl.github.io/Matrix-Hub.org/sitemap.xml
