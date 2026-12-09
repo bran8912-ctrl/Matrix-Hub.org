@@ -1,0 +1,148 @@
+---
+import Layout from "../../components/Layout.astro";
+import { link } from "../../utils/site";
+
+export const prerender = true;
+export const title = "Per-Diem Offer Checklist";
+export const navExclude = true;
+
+const QUESTIONS = [
+  {
+    q: "How many days per week is per diem actually paid — 7, or only days worked?",
+    why: "$120/day × 7 days ($840/wk) beats $150/day × 5 days ($750/wk). This one answer flips comparisons.",
+  },
+  {
+    q: "Is the per diem tax-free under an accountable plan, or taxable in the paycheck?",
+    why: "Tax-free generally requires an accountable plan, being away from your tax home, and an assignment expected to last one year or less. Get the treatment in writing.",
+  },
+  {
+    q: "What is the exact hourly wage, and what counts as straight time vs overtime?",
+    why: "Ask the OT trigger (over 40/week? over 8/day? weekends?) and the multiplier — time-and-a-half is common, not guaranteed.",
+  },
+  {
+    q: "How many hours a week are realistically scheduled — and is that guaranteed or 'expected'?",
+    why: "A 60-hour offer that runs 40 changes the stack more than any per-diem rate. Ask what the crew actually worked last month.",
+  },
+  {
+    q: "How long is the assignment, and what happens if it ends early or extends?",
+    why: "Length drives the assignment total, and crossing one year can change per-diem tax treatment.",
+  },
+  {
+    q: "Who pays lodging — you, a company hotel, or a lodging allowance on top of per diem?",
+    why: "If lodging comes out of your per diem, price real rooms near the site before you accept, including taxes and fees.",
+  },
+  {
+    q: "Is travel paid — mileage, flight, drive time — and when is it reimbursed?",
+    why: "Up-front travel you float for weeks is a real cost. Ask the rate, the cap, and the pay timing.",
+  },
+  {
+    q: "Are there unpaid gap days — orientation, waiting on badges/tests, weather or shutdown days?",
+    why: "You still pay lodging and food on unpaid days. Ask if per diem runs during orientation and downtime.",
+  },
+  {
+    q: "When does per diem start and stop — travel days, first/last day, days off at home?",
+    why: "Per diem that stops every time you go home for a weekend is worth less than the weekly rate suggests.",
+  },
+  {
+    q: "What will you spend weekly on food, fuel, laundry, and parking out there?",
+    why: "Road costs come straight off the stack. Estimate them honestly for that town, not your home town.",
+  },
+  {
+    q: "What is the pay schedule — weekly or biweekly, and how long until the first check?",
+    why: "A two-week lag plus travel and a hotel deposit can mean floating thousands before the first dollar lands.",
+  },
+  {
+    q: "Can you get the whole offer in writing before you travel?",
+    why: "Wage, hours, OT rule, per-diem rate and days paid, tax treatment, lodging, travel, and start date — if it is not written, it is not promised.",
+  },
+];
+---
+
+<Layout title="Per-Diem Offer Checklist - Matrix Hub">
+  <article class="pd-sheet">
+    <header class="pd-sheet-head">
+      <h1>Per-diem offer checklist: 12 questions to ask before you take the road job</h1>
+      <p class="pd-byline">By Brandon Letourneau, shipfitter/welder with experience at Bath Iron Works and Portsmouth Naval Shipyard; NAVSEA 248 WPQ4-D02 qualified in FCAW 3F/4F.</p>
+      <p class="pd-intro">
+        Headline wage and per-diem rate are only half the offer. Ask these 12 questions,
+        write the answers down, then run the numbers in the
+        <a href={link("/tools/per-diem-comparator/")}>Per-Diem Offer Comparator</a>.
+      </p>
+      <button type="button" class="pd-print-btn no-print" onclick="window.print()">Print this checklist</button>
+    </header>
+
+    <ol class="pd-questions">
+      {QUESTIONS.map((item) => (
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span class="pd-q">{item.q}</span>
+          </label>
+          <p class="pd-why">{item.why}</p>
+          <p class="pd-answer" aria-hidden="true">Answer: ________________________________________</p>
+        </li>
+      ))}
+    </ol>
+
+    <footer class="pd-sheet-foot">
+      <p>
+        <strong>Quick math:</strong> weekly stack = (wage × straight hrs) + (wage × OT multiplier × OT hrs)
+        + (per diem × days paid) − lodging − food − travel share. Compare that number, not the headline rate.
+      </p>
+      <p>
+        Estimate only, not tax or financial advice. Per diem is generally tax-free only under an
+        accountable plan, away from your tax home, on an assignment expected to last one year or
+        less — confirm your situation with the employer and a tax professional.
+      </p>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .pd-sheet { max-width: 820px; margin: 0 auto; color: var(--theme-text); }
+  .pd-sheet-head h1 {
+    color: var(--theme-primary); font-family: "Courier New", monospace;
+    font-size: clamp(1.4rem, 5vw, 2.1rem); line-height: 1.3; margin: 0 0 0.6rem;
+  }
+  .pd-byline { color: var(--theme-primary); font-weight: bold; margin: 0 0 0.8rem; }
+  .pd-intro { line-height: 1.6; }
+  .pd-intro a { color: var(--theme-primary); font-weight: bold; }
+  .pd-print-btn {
+    background: rgba(0, 255, 153, 0.14); border: 1px solid var(--theme-border);
+    color: var(--theme-primary); border-radius: 4px; padding: 0.65rem 1rem;
+    font-weight: bold; cursor: pointer; margin: 0.5rem 0 1rem;
+  }
+  .pd-questions { padding-left: 1.4rem; }
+  .pd-questions li { margin-bottom: 1.1rem; line-height: 1.55; }
+  .pd-questions label { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; }
+  .pd-questions input { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; flex: none; }
+  .pd-q { font-weight: bold; }
+  .pd-why { margin: 0.3rem 0 0 1.7rem; opacity: 0.9; }
+  .pd-answer { margin: 0.4rem 0 0 1.7rem; opacity: 0.65; }
+  .pd-sheet-foot {
+    border-top: 1px solid var(--theme-border); margin-top: 1.5rem;
+    padding-top: 1rem; line-height: 1.6; font-size: 0.95rem;
+  }
+</style>
+
+<style is:global>
+  /* Printable one-pager: hide the site shell (ticker, nav, header,
+     footer, bots, banners) and print only the checklist, black on white. */
+  @media print {
+    @page { margin: 0.5in; }
+    body > *:not(main) { display: none !important; }
+    main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+    main > *:not(.pd-sheet) { display: none !important; }
+    .no-print { display: none !important; }
+    .pd-sheet, .pd-sheet * {
+      color: #000 !important;
+      background: #fff !important;
+      text-shadow: none !important;
+      box-shadow: none !important;
+    }
+    .pd-sheet { max-width: none; font-size: 11pt; }
+    .pd-sheet-head h1 { font-size: 16pt; }
+    .pd-questions li { margin-bottom: 0.55rem; break-inside: avoid; }
+    .pd-sheet a { text-decoration: none; }
+  }
+</style>

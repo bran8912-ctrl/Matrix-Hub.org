@@ -1,0 +1,468 @@
+---
+import Layout from "../../components/Layout.astro";
+import PerDiemLeadForm from "../../components/PerDiemLeadForm.astro";
+import { link } from "../../utils/site";
+
+export const prerender = true;
+export const title = "Per-Diem Offer Comparator";
+export const navCategory = "tools";
+
+// Example offers are illustrations, not promises or real job postings.
+// They are set up to show the classic trap: Offer B headlines a higher
+// wage and a higher per-diem rate, but pays per diem on days worked
+// only and carries higher road costs — so Offer A stacks more per week.
+const OFFERS = [
+  {
+    id: "a",
+    heading: "Offer A",
+    label: "Example A — $36/hr, per diem 7 days",
+    wage: 36, stHrs: 40, otHrs: 20, otMult: 1.5,
+    pdRate: 120, pdDays: 7, workDays: 6, tax: "taxfree",
+    lodging: 550, food: 180, travel: 500, weeks: 12, gapDays: 2,
+  },
+  {
+    id: "b",
+    heading: "Offer B",
+    label: "Example B — $40/hr, per diem days worked only",
+    wage: 40, stHrs: 40, otHrs: 20, otMult: 1.5,
+    pdRate: 150, pdDays: 5, workDays: 6, tax: "taxfree",
+    lodging: 700, food: 220, travel: 900, weeks: 8, gapDays: 3,
+  },
+  {
+    id: "c",
+    heading: "Offer C",
+    label: "Example C — longer run, lower wage",
+    wage: 34, stHrs: 40, otHrs: 12, otMult: 1.5,
+    pdRate: 120, pdDays: 6, workDays: 6, tax: "taxfree",
+    lodging: 450, food: 160, travel: 300, weeks: 16, gapDays: 0,
+  },
+];
+---
+
+<Layout title="Per-Diem Offer Comparator - Matrix Hub">
+  <div class="pd-page">
+    <header class="pd-header">
+      <h1>Per-Diem Offer Comparator</h1>
+      <p class="pd-sub">
+        Two road-job offers can headline the same money and stack very differently.
+        Put each offer's wage, hours, per diem, and road costs in below and compare
+        what is actually left each week — and over the whole assignment.
+      </p>
+      <p class="pd-byline">By Brandon Letourneau, shipfitter/welder with experience at Bath Iron Works and Portsmouth Naval Shipyard; NAVSEA 248 WPQ4-D02 qualified in FCAW 3F/4F.</p>
+      <p class="pd-note">
+        The pre-filled offers are <strong>examples to show the math, not job postings or promises</strong>.
+        Example B looks better on headline wage and per-diem rate, but pays per diem on
+        days worked only — watch which one stacks more per week. Replace every number with your real offers.
+      </p>
+    </header>
+
+    <div class="pd-toolbar">
+      <button type="button" id="pd-toggle-c" class="pd-btn" aria-expanded="false">+ Add a third offer</button>
+      <button type="button" id="pd-copy-link" class="pd-btn">Copy link to this comparison</button>
+      <span id="pd-copy-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="pd-grid" id="pd-grid">
+      {OFFERS.map((o) => (
+        <section class="pd-card" data-offer={o.id} hidden={o.id === "c"} aria-label={o.heading}>
+          <div class="pd-card-head">
+            <h2>{o.heading}</h2>
+            <span class="pd-winner" data-out="winner" hidden>Highest weekly stack here</span>
+          </div>
+          <label class="pd-field pd-field-wide">
+            Offer label
+            <input type="text" data-in="label" value={o.label} maxlength="80" />
+          </label>
+          <div class="pd-fields">
+            <label class="pd-field">Hourly wage ($)
+              <input type="number" data-in="wage" value={o.wage} min="0" step="0.25" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Straight-time hrs / week
+              <input type="number" data-in="stHrs" value={o.stHrs} min="0" step="1" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Overtime hrs / week
+              <input type="number" data-in="otHrs" value={o.otHrs} min="0" step="1" inputmode="decimal" />
+            </label>
+            <label class="pd-field">OT multiplier (× wage)
+              <input type="number" data-in="otMult" value={o.otMult} min="0" step="0.1" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Days worked / week
+              <input type="number" data-in="workDays" value={o.workDays} min="0" max="7" step="1" inputmode="numeric" />
+            </label>
+            <label class="pd-field">Per diem ($ / day)
+              <input type="number" data-in="pdRate" value={o.pdRate} min="0" step="5" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Per-diem days paid / week
+              <input type="number" data-in="pdDays" value={o.pdDays} min="0" max="7" step="1" inputmode="numeric" />
+            </label>
+            <label class="pd-field">Per diem tax treatment
+              <select data-in="tax">
+                <option value="taxfree" selected={o.tax === "taxfree"}>Tax-free (accountable plan)</option>
+                <option value="taxable" selected={o.tax === "taxable"}>Taxable (in paycheck)</option>
+                <option value="unsure" selected={o.tax === "unsure"}>Not sure — ask</option>
+              </select>
+            </label>
+          </div>
+          <div class="pd-presets" role="group" aria-label={`${o.heading} per-diem days presets`}>
+            <span>Per diem paid:</span>
+            <button type="button" class="pd-chip" data-preset="seven">7 days / week</button>
+            <button type="button" class="pd-chip" data-preset="worked">Days worked only</button>
+          </div>
+          <div class="pd-fields">
+            <label class="pd-field">Lodging ($ / week)
+              <input type="number" data-in="lodging" value={o.lodging} min="0" step="10" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Food ($ / week)
+              <input type="number" data-in="food" value={o.food} min="0" step="10" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Travel total, whole job ($)
+              <input type="number" data-in="travel" value={o.travel} min="0" step="25" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Assignment length (weeks)
+              <input type="number" data-in="weeks" value={o.weeks} min="0" step="1" inputmode="decimal" />
+            </label>
+            <label class="pd-field">Unpaid gap / travel days (total)
+              <input type="number" data-in="gapDays" value={o.gapDays} min="0" step="1" inputmode="numeric" />
+            </label>
+          </div>
+          <p class="pd-help">
+            Gap days are unpaid days you still pay lodging + food for; the assignment
+            total subtracts that daily cost for each one. Travel is spread evenly
+            across the assignment weeks.
+          </p>
+          <dl class="pd-out" aria-live="off">
+            <div><dt>Straight-time pay / week</dt><dd data-out="straight">—</dd></div>
+            <div><dt>Overtime pay / week</dt><dd data-out="otPay">—</dd></div>
+            <div><dt>Gross wage / week</dt><dd data-out="gross">—</dd></div>
+            <div><dt>Per diem / week</dt><dd data-out="weeklyPd">—</dd></div>
+            <div><dt>Road costs / week (lodging + food + travel share)</dt><dd data-out="roadCosts">—</dd></div>
+            <div class="pd-out-main"><dt>True weekly stack (before tax)</dt><dd data-out="trueWeekly">—</dd></div>
+            <div class="pd-out-main"><dt>Assignment-total stack</dt><dd data-out="assignment">—</dd></div>
+            <div><dt>Effective $ / hour worked</dt><dd data-out="effHour">—</dd></div>
+            <div><dt>Weekly stack vs Offer A</dt><dd data-out="deltaWeekly">—</dd></div>
+            <div><dt>Assignment stack vs Offer A</dt><dd data-out="deltaAssign">—</dd></div>
+          </dl>
+          <p class="pd-taxflag" data-out="taxFlag"></p>
+        </section>
+      ))}
+    </div>
+
+    <section class="pd-explain">
+      <h2>How to read this</h2>
+      <ul>
+        <li><strong>True weekly stack</strong> = gross wage + weekly per diem − weekly road costs. It is before income tax, so it compares offers on equal footing rather than predicting take-home pay.</li>
+        <li><strong>The 7-day trap:</strong> $150/day paid 5 days is $750/week; $120/day paid 7 days is $840/week. The lower rate can pay more — always ask how many days per week per diem is actually paid.</li>
+        <li><strong>Assignment total</strong> matters when lengths differ: a slightly lower weekly stack on a longer run can bank more overall, but it also ties you up longer. Neither number alone says which job to take.</li>
+        <li><strong>Effective $/hour worked</strong> divides the weekly stack by all hours worked (straight + OT), so heavy-OT offers don't hide behind a big weekly number.</li>
+      </ul>
+      <p class="pd-taxnote">
+        <strong>Tax note — estimate only, not tax advice.</strong> Per diem is generally tax-free only
+        when paid under an accountable plan, while you are away from your tax home, on an
+        assignment expected to last one year or less. If it is taxable, it lands in your
+        paycheck and withholding applies, so your take-home will be lower than the stack
+        shown here. Confirm the treatment with the employer in writing, and talk to a tax
+        professional about your own situation.
+      </p>
+    </section>
+
+    <PerDiemLeadForm
+      kind="cheat_sheet"
+      source="per-diem-cheat-sheet"
+      heading="Free: Per-Diem Offer Checklist (printable one-pager)"
+      blurb="The 12 questions to ask before you take the road job — per-diem days, tax treatment, lodging, travel pay, gap days, and the rest — as a printable one-page checklist. Enter your email and we will show you the checklist page right here; it is a printable web page, not a PDF."
+      buttonLabel="Send me the checklist"
+      successText="You're in — here is your checklist:"
+      successLinkHref={link("/tools/per-diem-cheat-sheet/")}
+      successLinkLabel="Open the printable Per-Diem Offer Checklist →"
+    />
+
+    <PerDiemLeadForm
+      kind="preorder_intent"
+      source="per-diem-preorder-intent"
+      heading="Coming: $9 Shipfitter Fit-Up & Print-Reading Mini-Pack"
+      blurb="A small practice pack in the works: 40–60 printable flashcards (plus an Anki CSV), 6–10 worksheets with answer keys, and a one-page symbol/offset cheat sheet. Join the interest list and we will email you if and when it is ready. This is preorder interest only — no payment is taken now."
+      buttonLabel="Join the $9 mini-pack interest list"
+      successText="You're on the interest list — no payment was taken. We will email you if the pack goes ahead."
+    />
+    <p class="pd-more">
+      <a href={link("/tools/per-diem-preorder/")}>More about the mini-pack →</a>
+    </p>
+  </div>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var NUM_FIELDS = ["wage","stHrs","otHrs","otMult","workDays","pdRate","pdDays","lodging","food","travel","weeks","gapDays"];
+    var cards = {};
+    document.querySelectorAll("[data-offer]").forEach(function (card) {
+      cards[card.getAttribute("data-offer")] = card;
+    });
+    var showC = false;
+
+    function num(card, field) {
+      var el = card.querySelector('[data-in="' + field + '"]');
+      var v = parseFloat(el && el.value);
+      return isFinite(v) && v > 0 ? v : 0;
+    }
+    function money(v) {
+      var sign = v < 0 ? "-" : "";
+      return sign + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function signedMoney(v) {
+      if (Math.abs(v) < 0.005) return "$0.00 (same as A)";
+      return (v > 0 ? "+" : "-") + money(Math.abs(v));
+    }
+
+    // Core math. Kept formula-identical to the worked examples in the
+    // build notes so the page and the proof script agree.
+    function compute(o) {
+      var straight = o.wage * o.stHrs;
+      var otPay = o.wage * o.otMult * o.otHrs;
+      var gross = straight + otPay;
+      var weeklyPd = o.pdRate * o.pdDays;
+      var travelWeekly = o.weeks > 0 ? o.travel / o.weeks : o.travel;
+      var roadCosts = o.lodging + o.food + travelWeekly;
+      var trueWeekly = gross + weeklyPd - roadCosts;
+      var gapCost = o.gapDays * ((o.lodging + o.food) / 7);
+      var assignment = trueWeekly * o.weeks - gapCost;
+      var hours = o.stHrs + o.otHrs;
+      var effHour = hours > 0 ? trueWeekly / hours : 0;
+      return { straight: straight, otPay: otPay, gross: gross, weeklyPd: weeklyPd,
+        roadCosts: roadCosts, trueWeekly: trueWeekly, assignment: assignment, effHour: effHour };
+    }
+
+    function readOffer(id) {
+      var card = cards[id], o = {};
+      NUM_FIELDS.forEach(function (f) { o[f] = num(card, f); });
+      o.label = card.querySelector('[data-in="label"]').value;
+      o.tax = card.querySelector('[data-in="tax"]').value;
+      return o;
+    }
+
+    function setOut(card, key, text) {
+      var el = card.querySelector('[data-out="' + key + '"]');
+      if (el) el.textContent = text;
+    }
+
+    function render() {
+      var ids = showC ? ["a", "b", "c"] : ["a", "b"];
+      var results = {};
+      ids.forEach(function (id) { results[id] = compute(readOffer(id)); });
+      var best = Math.max.apply(null, ids.map(function (id) { return results[id].trueWeekly; }));
+      ids.forEach(function (id) {
+        var card = cards[id], r = results[id], o = readOffer(id);
+        setOut(card, "straight", money(r.straight));
+        setOut(card, "otPay", money(r.otPay));
+        setOut(card, "gross", money(r.gross));
+        setOut(card, "weeklyPd", money(r.weeklyPd) + "  (" + money(o.pdRate) + " × " + o.pdDays + " days)");
+        setOut(card, "roadCosts", money(r.roadCosts));
+        setOut(card, "trueWeekly", money(r.trueWeekly));
+        setOut(card, "assignment", money(r.assignment) + "  over " + o.weeks + " wks");
+        setOut(card, "effHour", money(r.effHour) + " / hr");
+        setOut(card, "deltaWeekly", id === "a" ? "— (baseline)" : signedMoney(r.trueWeekly - results.a.trueWeekly) + " / week");
+        setOut(card, "deltaAssign", id === "a" ? "— (baseline)" : signedMoney(r.assignment - results.a.assignment) + " total");
+        var winner = card.querySelector('[data-out="winner"]');
+        var isBest = Math.abs(r.trueWeekly - best) < 0.005;
+        winner.hidden = !isBest;
+        card.classList.toggle("pd-is-best", isBest);
+        setOut(card, "taxFlag",
+          o.tax === "taxable"
+            ? "Per diem marked taxable: it is counted above before tax, so take-home will be lower than this stack."
+            : o.tax === "unsure"
+              ? "Tax treatment not confirmed — ask the employer before you rely on this stack."
+              : "Per diem marked tax-free (accountable plan). Confirm that in writing — see the tax note below.");
+      });
+      updateUrl();
+    }
+
+    // ── Shareable state in the URL (same pattern as /useful-tools/) ──
+    function stateParams() {
+      var params = new URLSearchParams();
+      ["a", "b", "c"].forEach(function (id) {
+        var o = readOffer(id);
+        params.set(id + "_label", o.label);
+        NUM_FIELDS.forEach(function (f) { params.set(id + "_" + f, String(o[f])); });
+        params.set(id + "_tax", o.tax);
+      });
+      if (showC) params.set("show", "3");
+      return params;
+    }
+    var urlTimer = null;
+    function updateUrl() {
+      clearTimeout(urlTimer);
+      urlTimer = setTimeout(function () {
+        try {
+          var url = new URL(window.location.href);
+          url.search = stateParams().toString();
+          window.history.replaceState(null, "", url.toString());
+        } catch (e) { /* convenience only; copy button builds its own link */ }
+      }, 250);
+    }
+    function applyUrlState() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (!params.toString()) return;
+        ["a", "b", "c"].forEach(function (id) {
+          var card = cards[id];
+          var label = params.get(id + "_label");
+          if (label !== null) card.querySelector('[data-in="label"]').value = label.slice(0, 80);
+          NUM_FIELDS.forEach(function (f) {
+            var v = params.get(id + "_" + f);
+            if (v !== null && isFinite(parseFloat(v))) {
+              card.querySelector('[data-in="' + f + '"]').value = String(Math.max(0, parseFloat(v)));
+            }
+          });
+          var tax = params.get(id + "_tax");
+          if (tax === "taxfree" || tax === "taxable" || tax === "unsure") {
+            card.querySelector('[data-in="tax"]').value = tax;
+          }
+        });
+        if (params.get("show") === "3") setShowC(true);
+      } catch (e) { /* malformed params: keep the examples */ }
+    }
+
+    function setShowC(on) {
+      showC = on;
+      cards.c.hidden = !on;
+      var btn = document.getElementById("pd-toggle-c");
+      btn.textContent = on ? "− Hide third offer" : "+ Add a third offer";
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+
+    document.getElementById("pd-toggle-c").addEventListener("click", function () {
+      setShowC(!showC);
+      render();
+      try { window.trackMatrixEvent && window.trackMatrixEvent("per_diem_toggle_third", { shown: showC }); } catch (e) {}
+    });
+
+    document.querySelectorAll("[data-offer]").forEach(function (card) {
+      card.addEventListener("input", render);
+      card.addEventListener("change", render);
+      card.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var pdDays = card.querySelector('[data-in="pdDays"]');
+          if (btn.getAttribute("data-preset") === "seven") {
+            pdDays.value = "7";
+          } else {
+            pdDays.value = String(Math.min(7, num(card, "workDays") || 5));
+          }
+          render();
+          try {
+            window.trackMatrixEvent &&
+              window.trackMatrixEvent("per_diem_preset", { preset: btn.getAttribute("data-preset") });
+          } catch (e) {}
+        });
+      });
+    });
+
+    document.getElementById("pd-copy-link").addEventListener("click", function () {
+      var url = new URL(window.location.origin + window.location.pathname);
+      url.search = stateParams().toString();
+      var linkText = url.toString();
+      var status = document.getElementById("pd-copy-status");
+      function done(ok) {
+        status.textContent = ok ? "Link copied ✓" : "Copy failed — copy the address bar link manually.";
+        setTimeout(function () { status.textContent = ""; }, 4000);
+      }
+      try { window.trackMatrixEvent && window.trackMatrixEvent("per_diem_copy_link", { offers: showC ? 3 : 2 }); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkText).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = linkText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { done(document.execCommand("copy")); } catch (err) { done(false); }
+        document.body.removeChild(ta);
+      }
+    });
+
+    applyUrlState();
+    render();
+  })();
+</script>
+
+<style>
+  .pd-page { width: 100%; padding: 1rem 0 2rem; box-sizing: border-box; }
+  .pd-header { max-width: 820px; margin: 0 auto 1.5rem; text-align: center; }
+  .pd-header h1 {
+    font-size: clamp(1.7rem, 6vw, 2.6rem);
+    color: var(--theme-primary);
+    text-shadow: 0 0 20px var(--theme-glow);
+    font-family: "Courier New", monospace;
+    letter-spacing: 2px;
+    margin: 0 0 0.8rem;
+  }
+  .pd-sub { color: var(--theme-text); font-size: 1.05rem; line-height: 1.6; margin: 0 0 0.6rem; }
+  .pd-byline { color: var(--theme-primary); font-weight: bold; margin: 0 0 0.8rem; }
+  .pd-note {
+    color: var(--theme-text); opacity: 0.9; line-height: 1.6; text-align: left;
+    background: rgba(0, 255, 153, 0.06); border: 1px solid var(--theme-border);
+    border-radius: 8px; padding: 1rem 1.2rem; margin: 0;
+  }
+  .pd-toolbar {
+    display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center;
+    justify-content: center; margin-bottom: 1.2rem;
+  }
+  .pd-btn, .pd-chip {
+    background: rgba(0, 255, 153, 0.14); border: 1px solid var(--theme-border);
+    color: var(--theme-primary); border-radius: 4px; padding: 0.65rem 1rem;
+    font-weight: bold; font-size: 0.95rem; cursor: pointer;
+  }
+  .pd-btn:hover, .pd-chip:hover { background: rgba(0, 255, 153, 0.28); }
+  #pd-copy-status { color: var(--theme-text); font-size: 0.9rem; }
+  .pd-grid {
+    display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: start;
+  }
+  @media (min-width: 900px) {
+    .pd-grid { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  }
+  .pd-card {
+    background: rgba(0, 0, 0, 0.5); border: 1px solid var(--theme-border);
+    border-radius: 8px; padding: 1.2rem; box-sizing: border-box; min-width: 0;
+  }
+  .pd-card.pd-is-best { box-shadow: 0 0 18px var(--theme-glow); }
+  .pd-card-head { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }
+  .pd-card-head h2 { color: var(--theme-primary); font-family: "Courier New", monospace; margin: 0; font-size: 1.4rem; }
+  .pd-winner {
+    background: rgba(0, 255, 153, 0.22); color: var(--theme-primary);
+    border: 1px solid var(--theme-border); border-radius: 20px;
+    padding: 0.25rem 0.7rem; font-size: 0.78rem; font-weight: bold; text-transform: uppercase;
+  }
+  .pd-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.9rem; }
+  @media (max-width: 420px) { .pd-fields { grid-template-columns: 1fr; } }
+  .pd-field { display: flex; flex-direction: column; gap: 0.35rem; color: var(--theme-text); font-size: 0.9rem; }
+  .pd-field-wide { margin-top: 0.9rem; }
+  .pd-field input, .pd-field select {
+    background: rgba(0, 0, 0, 0.6); border: 1px solid var(--theme-border);
+    border-radius: 4px; color: var(--theme-text); padding: 0.65rem;
+    font-size: 1rem; width: 100%; box-sizing: border-box; min-width: 0;
+  }
+  .pd-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.9rem; color: var(--theme-text); font-size: 0.9rem; }
+  .pd-chip { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
+  .pd-help { color: var(--theme-text); opacity: 0.8; font-size: 0.85rem; line-height: 1.5; }
+  .pd-out { margin: 1rem 0 0; border-top: 1px solid var(--theme-border); }
+  .pd-out > div {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pd-out dt { color: var(--theme-text); opacity: 0.9; font-size: 0.92rem; }
+  .pd-out dd { color: var(--theme-text); font-weight: bold; margin: 0; text-align: right; white-space: nowrap; }
+  .pd-out-main dt, .pd-out-main dd { color: var(--theme-primary); font-size: 1.02rem; }
+  @media (max-width: 420px) {
+    .pd-out > div { flex-direction: column; gap: 0.15rem; }
+    .pd-out dd { text-align: left; white-space: normal; }
+  }
+  .pd-taxflag { color: var(--theme-text); opacity: 0.85; font-size: 0.85rem; line-height: 1.5; margin: 0.8rem 0 0; }
+  .pd-explain { max-width: 820px; margin: 2rem auto 0; color: var(--theme-text); line-height: 1.65; }
+  .pd-explain h2 { color: var(--theme-primary); font-family: "Courier New", monospace; }
+  .pd-explain li { margin-bottom: 0.6rem; }
+  .pd-taxnote {
+    background: rgba(0, 255, 153, 0.06); border: 1px solid var(--theme-border);
+    border-radius: 8px; padding: 1rem 1.2rem;
+  }
+  .pd-more { text-align: center; }
+  .pd-more a { color: var(--theme-primary); font-weight: bold; }
+</style>

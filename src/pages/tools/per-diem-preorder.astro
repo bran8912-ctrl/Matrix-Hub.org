@@ -1,0 +1,103 @@
+---
+import Layout from "../../components/Layout.astro";
+import PerDiemLeadForm from "../../components/PerDiemLeadForm.astro";
+import { link } from "../../utils/site";
+
+export const prerender = true;
+export const title = "Shipfitter Fit-Up & Print-Reading Mini-Pack — $9 Preorder Interest";
+export const navExclude = true;
+---
+
+<Layout title="Shipfitter Fit-Up Mini-Pack ($9) — Preorder Interest - Matrix Hub">
+  <div class="pd-pre">
+    <header class="pd-pre-head">
+      <p class="pd-kicker">PREORDER INTEREST — NO PAYMENT TAKEN TODAY</p>
+      <h1>Shipfitter Fit-Up &amp; Print-Reading Mini-Pack — $9</h1>
+      <p class="pd-byline">By Brandon Letourneau, shipfitter/welder with experience at Bath Iron Works and Portsmouth Naval Shipyard; NAVSEA 248 WPQ4-D02 qualified in FCAW 3F/4F.</p>
+      <p class="pd-sub">
+        A small, practical practice pack for shipfitters and welders who want to get
+        faster at reading prints and thinking through fit-up before the steel is in
+        front of them. It is not finished yet — this page collects interest first, so
+        it only gets built if enough people actually want it.
+      </p>
+      <p class="pd-author">Brandon Letourneau is a shipfitter/welder with naval shipyard experience at Bath Iron Works and Portsmouth Naval Shipyard, where his duties included blueprint reading, structural fit-up, grinding and cutting, training new employees, and completing training courses to work on nuclear submarines. He was issued NAVSEA 248 Welder Performance Qualification WPQ4-D02 by Fincantieri Marinette Marine on April 4, 2024, certified to NAVSEA S9074-AQ-GIB-010/248 for FCAW with E71T-1 filler on S-1 steel plate (AH36/DH36/EH36) in the 3F and 4F positions, passing visual inspection and the fillet break test.</p>
+    </header>
+
+    <section class="pd-card">
+      <h2>What's planned in the pack</h2>
+      <ul>
+        <li><strong>40–60 flashcards</strong> on fit-up and print-reading basics — printable PDF plus an Anki CSV you can import into the Anki app.</li>
+        <li><strong>6–10 worksheets with answer keys</strong> — symbol reading, dimension and offset problems, and fit-up sequencing exercises you can work through on paper.</li>
+        <li><strong>One-page symbol &amp; offset cheat sheet</strong> — the common weld symbols and offset references on a single printable page for the toolbox or the break room.</li>
+      </ul>
+      <p>
+        Planned price is <strong>$9</strong> for the digital pack. Contents above are the
+        production target; final counts will be confirmed before anyone is asked to pay.
+      </p>
+    </section>
+
+    <section class="pd-card">
+      <h2>How this preorder works</h2>
+      <ul>
+        <li><strong>No payment is taken now.</strong> Joining the list below is interest only — no card, no charge, no obligation.</li>
+        <li><strong>Timing is conditional.</strong> If enough people join, the pack gets produced and list members get an email with the purchase link. If demand is not there, it may not ship at all — and since nothing was charged, there is nothing to refund.</li>
+        <li><strong>Digital delivery.</strong> If it ships, it ships as downloadable files (PDF + CSV), so there is no shipping cost or wait for a package.</li>
+      </ul>
+    </section>
+
+    <section class="pd-card">
+      <h2>What this pack is — and is not</h2>
+      <p>
+        It is self-study practice material: flashcards, worksheets, and a reference
+        sheet to help you drill the basics at your own pace. It is
+        <strong>not</strong> a certification course, it is not affiliated with or
+        endorsed by AWS, NAVSEA, or any shipyard or employer, and it does not
+        guarantee passing any test, qualification, or hiring process. What it can do
+        is give you structured reps on symbols, dimensions, and fit-up thinking —
+        the rest is practice on the job.
+      </p>
+    </section>
+
+    <PerDiemLeadForm
+      kind="preorder_intent"
+      source="per-diem-preorder-intent"
+      heading="Join the $9 mini-pack interest list"
+      blurb="Leave your name and email and we will let you know if the pack goes into production and when it is ready to buy. No payment now, no obligation later."
+      buttonLabel="Join the interest list — no payment"
+      successText="You're on the interest list — no payment was taken. We will email you if the pack goes ahead."
+    />
+
+    <p class="pd-more">
+      While you wait, run your next road offer through the
+      <a href={link("/tools/per-diem-comparator/")}>Per-Diem Offer Comparator</a>.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .pd-pre { max-width: 820px; margin: 0 auto; padding: 1rem 0 2rem; }
+  .pd-pre-head { text-align: center; margin-bottom: 1.8rem; }
+  .pd-kicker {
+    color: var(--theme-primary); font-family: "Courier New", monospace;
+    letter-spacing: 2px; font-weight: bold; font-size: 0.85rem; margin: 0 0 0.8rem;
+  }
+  .pd-pre-head h1 {
+    color: var(--theme-primary); text-shadow: 0 0 20px var(--theme-glow);
+    font-family: "Courier New", monospace; letter-spacing: 1px;
+    font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.3; margin: 0 0 0.7rem;
+  }
+  .pd-byline { color: var(--theme-primary); font-weight: bold; margin: 0 0 0.9rem; }
+  .pd-sub { color: var(--theme-text); line-height: 1.65; font-size: 1.05rem; margin: 0; }
+  .pd-author { color: var(--theme-text); line-height: 1.65; font-size: 0.95rem; margin: 1rem 0 0; opacity: 0.92; text-align: left; }
+  .pd-card {
+    background: rgba(0, 255, 153, 0.06); border: 1px solid var(--theme-border);
+    border-radius: 8px; padding: 1.4rem 1.6rem; margin-bottom: 1.2rem;
+    color: var(--theme-text); line-height: 1.65;
+  }
+  .pd-card h2 { color: var(--theme-primary); font-family: "Courier New", monospace; margin: 0 0 0.8rem; font-size: 1.3rem; }
+  .pd-card ul { padding-left: 1.3rem; margin: 0 0 0.8rem; }
+  .pd-card li { margin-bottom: 0.6rem; }
+  .pd-card p { margin: 0; }
+  .pd-more { text-align: center; color: var(--theme-text); }
+  .pd-more a { color: var(--theme-primary); font-weight: bold; }
+</style>
