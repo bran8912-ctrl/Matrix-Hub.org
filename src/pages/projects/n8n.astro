@@ -1,14 +1,14 @@
 ---
 import Layout from "../../components/Layout.astro";
 import { LEAD_INTAKE_URL } from "../../config/intake";
+import { link } from "../../utils/site";
 
 export const prerender = true;
-export const title = "n8n Automation";
-export const navCategory = "resources";
+export const title = "Business Automation";
+export const navCategory = "services";
 
 const repoUrl = "https://github.com/bran8912-ctrl/n8n";
 const docsUrl = "https://docs.n8n.io";
-const localUiUrl = "http://localhost:5678";
 // The intake form POSTs to the shared lead-intake endpoint
 // (src/config/intake.ts): submissions are logged in the Matrix Hub
 // CRM spreadsheet and the team is notified by email; the n8n
@@ -16,22 +16,27 @@ const localUiUrl = "http://localhost:5678";
 const endpointPath = LEAD_INTAKE_URL;
 ---
 
-<Layout title="Automation Services — Matrix Hub">
+<Layout title="Business Automation — Matrix Hub" description="Done-for-you business automation: speed-to-lead, no-show, invoice, review, after-hours, referral, and campaign systems with exact setup and monthly prices.">
   <div class="project-page">
     <div class="page-header">
-      <div class="header-badge">AI AUTOMATION</div>
-      <h1 class="page-title">Sell automation services from your site</h1>
+      <div class="header-badge">BUSINESS AUTOMATION</div>
+      <h1 class="page-title">Stop losing leads, bookings, and invoices to slow follow-up</h1>
       <p class="page-subtitle">
-        Capture new business leads, route them into a real n8n workflow, and turn your website into a service desk for setup, hosting, and ongoing support.
+        Done-for-you automation for local businesses: fast first replies, appointment reminders,
+        invoice chasing, review requests, after-hours capture, and seasonal campaigns.
+        You approve every message before anything sends.
       </p>
+      <div class="action-row hero-actions">
+        <a class="action-button primary" href="#automation-menu">See services &amp; prices</a>
+        <a class="action-button" href="#n8n-cta-form">Request setup</a>
+      </div>
     </div>
 
     <section class="content-card">
-      <h2>What you can sell</h2>
+      <h2>What this fixes</h2>
       <p>
-        This page is designed for local businesses and service providers who want a complete automation stack. The idea is simple:
-        a customer fills out a lead-inquiry form, receives an email confirmation, the business is notified, their details are logged in a spreadsheet,
-        and your follow-up or reminder workflows can keep running automatically.
+        Most small businesses do not need more software. They need the follow-up that already
+        should happen to happen every time — quickly, politely, and without another login to babysit.
       </p>
 
       <ul>
@@ -41,24 +46,19 @@ const endpointPath = LEAD_INTAKE_URL;
         <li>Overdue invoice → automation sequence starts to chase payment</li>
       </ul>
 
-      <div class="action-row">
-        <a class="action-button primary" href={repoUrl} target="_blank" rel="noreferrer">Open n8n repo</a>
-        <a class="action-button" href={docsUrl} target="_blank" rel="noreferrer">Read n8n docs</a>
-        <a class="action-button" href={localUiUrl} target="_blank" rel="noreferrer">Open local UI</a>
-      </div>
     </section>
 
     <section class="content-card">
-      <h2>Offer structure</h2>
-      <ul>
-        <li>Custom automation design for each business workflow</li>
-        <li>Setup and deployment to a hosted n8n or self-hosted runtime</li>
-        <li>Recurring monitoring, updates, and support from your website workflow</li>
-        <li>Built-in lead capture that can be sold as a monthly managed service</li>
-      </ul>
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Pick a system</strong> from the menu below, or describe the leak in the intake form.</li>
+        <li><strong>Approve the wording.</strong> Setup connects your tools and your approved templates; nothing sends in your name without approval.</li>
+        <li><strong>We build and test it</strong> with your real workflow, including opt-outs and escalation rules.</li>
+        <li><strong>You stay in control.</strong> Money, legal, and emergency replies always land in front of you — never auto-answered.</li>
+      </ol>
     </section>
 
-    <section class="content-card">
+    <section class="content-card" id="automation-menu">
       <h2>Automation services menu</h2>
       <p>
         Eight done-for-you systems, each built to plug one specific leak — slow first replies,
@@ -74,54 +74,54 @@ const endpointPath = LEAD_INTAKE_URL;
           <h3>Speed-to-Lead Responder</h3>
           <p class="service-price">$199 setup + $79/mo</p>
           <p>A customer fills out your form or taps your Facebook ad — and gets a text and an email back in under a minute, while your phone buzzes with everything you need to call them first.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Speed-to-Lead Responder</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Speed-to-Lead Responder ($199 + $79/mo)">Request Speed-to-Lead Responder</a>
         </article>
         <article class="service-card">
           <h3>No-Show Killer</h3>
           <p class="service-price">$149 setup + $49/mo</p>
           <p>Every appointment gets texted at 48 hours, 24 hours, and 2 hours, with confirm-or-reschedule replies — and when someone cancels, the slot is offered to your waitlist automatically instead of sitting empty.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request No-Show Killer</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="No-Show Killer ($149 + $49/mo)">Request No-Show Killer</a>
         </article>
         <article class="service-card">
           <h3>Invoice Chaser</h3>
           <p class="service-price">$149 setup + $49/mo</p>
           <p>Polite, escalating reminders on overdue invoices with your payment link included — and they stop the moment the invoice is paid, so you never chase money twice or chase a customer who already paid.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Invoice Chaser</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Invoice Chaser ($149 + $49/mo)">Request Invoice Chaser</a>
         </article>
         <article class="service-card">
           <h3>Review Rescue</h3>
           <p class="service-price">$149 setup + $79/mo</p>
           <p>After every job, a quick satisfaction check by text. Happy customers get your Google review link; unhappy ones reach you privately first, so you can make it right before it becomes a public review.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Review Rescue</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Review Rescue ($149 + $79/mo)">Request Review Rescue</a>
         </article>
         <article class="service-card">
           <h3>After-Hours Receptionist</h3>
           <p class="service-price">$249 setup + $99/mo</p>
           <p>A missed call becomes a text conversation that answers the basics, captures the job details, and queues a morning callback — booking requests are never bot-confirmed, and emergencies escalate to you.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request After-Hours Receptionist</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="After-Hours Receptionist ($249 + $99/mo)">Request After-Hours Receptionist</a>
         </article>
         <article class="service-card">
           <h3>Job Photo → Social Post</h3>
           <p class="service-price">$149 setup + $49/mo</p>
           <p>Your crew texts job photos to a number; they come back captioned and formatted for Facebook and Instagram, scheduled only after you approve the caption.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Job Photo → Social Post</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Job Photo to Social Post ($149 + $49/mo)">Request Job Photo → Social Post</a>
         </article>
         <article class="service-card">
           <h3>Referral Engine</h3>
           <p class="service-price">$149 setup + $49/mo</p>
           <p>A post-job referral ask with a tracked link or code, automatic thank-yous, and reward tracking — rewards are always approved by you, never auto-paid.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Referral Engine</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Referral Engine ($149 + $49/mo)">Request Referral Engine</a>
         </article>
         <article class="service-card">
           <h3>Seasonal Campaign Autopilot</h3>
           <p class="service-price">$199 setup + $39/mo</p>
           <p>Pre-built text and email campaigns timed to your season — plow contracts in October, tune-ups in April — set once and firing yearly, with your copy approval each season and opt-outs always honored.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Seasonal Campaign Autopilot</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Seasonal Campaign Autopilot ($199 + $39/mo)">Request Seasonal Campaign Autopilot</a>
         </article>
       </div>
     </section>
 
-    <section class="content-card">
+    <section class="content-card" id="more-offers">
       <h2>More done-for-you offers</h2>
       <p>
         Six more packages, same rules: you approve the wording and the content before anything
@@ -133,82 +133,83 @@ const endpointPath = LEAD_INTAKE_URL;
           <h3>Booked Solid</h3>
           <p class="service-price">$199 setup + $79/mo</p>
           <p>Booking confirmations, appointment reminders, and a missed-call text-back with a callback queue — so empty slots and unanswered calls stop quietly costing you bookings.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Booked Solid</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Booked Solid ($199 + $79/mo)">Request Booked Solid</a>
         </article>
         <article class="service-card">
           <h3>Dead-Form Watchdog</h3>
           <p class="service-price">$149 setup + $49/mo</p>
           <p>We replace a silently broken website form (setup includes the form rescue), alert you the moment a lead lands or the form fails, and keep a private health page so you can see it's working.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Dead-Form Watchdog</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Dead-Form Watchdog ($149 + $49/mo)">Request Dead-Form Watchdog</a>
         </article>
         <article class="service-card">
           <h3>Testimonial Machine</h3>
           <p class="service-price">$199 setup + $99/mo</p>
           <p>Customers get one link to record a video testimonial; we caption it, turn the best into reels and share cards, and draft your review replies — unhappy responses are escalated to you, never drafted over.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Testimonial Machine</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Testimonial Machine ($199 + $99/mo)">Request Testimonial Machine</a>
         </article>
         <article class="service-card">
           <h3>Listing Rescue</h3>
           <p class="service-price">$49 one-time pack · $29 single clip</p>
           <p>For sellers whose photos are dark or cluttered: ten cleaned product cutouts/posters plus one captioned vertical clip for $49, or a single clip cleanup/upscale for $29.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Listing Rescue</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Listing Rescue ($49 pack / $29 single clip)">Request Listing Rescue</a>
         </article>
         <article class="service-card">
           <h3>Counter Game Month</h3>
           <p class="service-price">$249 setup + $79/mo</p>
           <p>A branded daily mini-game on a counter QR code with a season leaderboard, share cards, and one hosted tournament night a month. Free entry, skill-based entertainment — you supply any prize.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Counter Game Month</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Counter Game Month ($249 + $79/mo)">Request Counter Game Month</a>
         </article>
         <article class="service-card">
           <h3>Trainer Lesson Pack</h3>
           <p class="service-price">$249 for 3 lessons · $99 single lesson</p>
           <p>Your written lessons or SOPs become captioned lesson reels with a deck, MP4, and social post — you supply and approve the source content, we handle the production.</p>
-          <a class="action-button primary" href="#n8n-cta-form">Request Trainer Lesson Pack</a>
+          <a class="action-button primary service-request" href="#n8n-cta-form" data-service="Trainer Lesson Pack ($249 for 3 / $99 single)">Request Trainer Lesson Pack</a>
         </article>
       </div>
     </section>
 
     <section class="content-card">
-      <h2>How requests are delivered</h2>
+      <h2>What happens after you send the form</h2>
       <p>
-        The form below posts to the Matrix Hub lead-intake endpoint. Each request is logged as a row in the
-        team’s CRM spreadsheet and triggers an email notification, and the n8n workflows — follow-up drafts,
-        invoice reminders, the daily ops cycle — work from that same CRM. No request depends on the visitor’s
-        own mail app, and a failed delivery is shown on the form rather than lost silently.
+        Your request is logged and the team is notified by email — it does not depend on your
+        mail app opening correctly. If delivery fails, the form says so plainly instead of
+        pretending the request went through.
       </p>
-
       <div id="n8n-webhook-state" class="status-line">
-        Intake status: <strong>Live — requests are delivered to the Matrix Hub CRM and answered by email.</strong>
+        <strong>Next step:</strong> we confirm fit, tools, message wording, and any texting-provider fees in writing before setup.
       </div>
     </section>
 
     <section class="content-card">
-      <h2>Business automation intake</h2>
+      <h2 id="intake-heading" tabindex="-1">Request automation setup</h2>
+      <p>Pick every system you want quoted. Prices are shown again here so there is no guesswork.</p>
       <div class="trigger-box">
         <form id="n8n-cta-form" class="cta-form" data-endpoint={endpointPath}>
           <label>
             <span>Business name</span>
-            <input type="text" name="businessName" placeholder="Acme Heating & Cooling" required />
+            <input type="text" name="businessName" autocomplete="organization" placeholder="Acme Heating & Cooling" required />
           </label>
           <label>
             <span>Contact name</span>
-            <input type="text" name="contactName" placeholder="Jordan Smith" required />
+            <input type="text" name="contactName" autocomplete="name" placeholder="Jordan Smith" required />
           </label>
           <label>
             <span>Email</span>
-            <input type="email" name="email" placeholder="you@example.com" required />
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
           </label>
           <label>
             <span>Phone</span>
-            <input type="tel" name="phone" placeholder="(555) 123-4567" required />
+            <input type="tel" name="phone" autocomplete="tel" placeholder="(555) 123-4567" required />
           </label>
 
           <fieldset class="service-list">
             <legend>Automation services needed</legend>
+            <p class="service-group">Core intake</p>
             <label><input type="checkbox" name="automationNeeds" value="New customer intake" /> New customer intake</label>
             <label><input type="checkbox" name="automationNeeds" value="Missed call text-back" /> Missed call text-back</label>
             <label><input type="checkbox" name="automationNeeds" value="AI follow-up" /> AI follow-up</label>
             <label><input type="checkbox" name="automationNeeds" value="Overdue invoice reminders" /> Overdue invoice reminders</label>
+            <p class="service-group">Eight done-for-you systems</p>
             <label><input type="checkbox" name="automationNeeds" value="Speed-to-Lead Responder ($199 + $79/mo)" /> Speed-to-Lead Responder — $199 + $79/mo</label>
             <label><input type="checkbox" name="automationNeeds" value="No-Show Killer ($149 + $49/mo)" /> No-Show Killer — $149 + $49/mo</label>
             <label><input type="checkbox" name="automationNeeds" value="Invoice Chaser ($149 + $49/mo)" /> Invoice Chaser — $149 + $49/mo</label>
@@ -217,6 +218,7 @@ const endpointPath = LEAD_INTAKE_URL;
             <label><input type="checkbox" name="automationNeeds" value="Job Photo to Social Post ($149 + $49/mo)" /> Job Photo → Social Post — $149 + $49/mo</label>
             <label><input type="checkbox" name="automationNeeds" value="Referral Engine ($149 + $49/mo)" /> Referral Engine — $149 + $49/mo</label>
             <label><input type="checkbox" name="automationNeeds" value="Seasonal Campaign Autopilot ($199 + $39/mo)" /> Seasonal Campaign Autopilot — $199 + $39/mo</label>
+            <p class="service-group">More done-for-you offers</p>
             <label><input type="checkbox" name="automationNeeds" value="Booked Solid ($199 + $79/mo)" /> Booked Solid — $199 + $79/mo</label>
             <label><input type="checkbox" name="automationNeeds" value="Dead-Form Watchdog ($149 + $49/mo)" /> Dead-Form Watchdog — $149 + $49/mo</label>
             <label><input type="checkbox" name="automationNeeds" value="Testimonial Machine ($199 + $99/mo)" /> Testimonial Machine — $199 + $99/mo</label>
@@ -242,34 +244,36 @@ const endpointPath = LEAD_INTAKE_URL;
 
           <button class="action-button primary" type="submit">Request automation setup</button>
         </form>
-        <p id="n8n-demo-result" class="status-line">No automation request has been sent yet.</p>
+        <p id="n8n-demo-result" class="status-line" role="status" aria-live="polite"></p>
       </div>
     </section>
 
     <section class="content-card">
-      <h2>Recommended service packages</h2>
+      <h2>More catalogue options</h2>
+      <p>Additional packages are quoted after we confirm fit and availability. Items marked “availability confirmed first” are not sold until that check passes.</p>
       <ul>
         <li>Broken Web Form Rescue — $149</li>
         <li>Ops-in-a-Box — $600 + $199/mo</li>
         <li>Quote Follow-Up — $199 + $79/mo</li>
-        <li>Inbox Chief of Staff — $250 + $179/mo</li>
+        <li>Inbox Chief of Staff — $250 + $179/mo <span class="availability-note">(availability confirmed first)</span></li>
         <li>Reel + Leads Bundle — $349</li>
         <li>Review Engine — $149 + $99/mo</li>
-        <li>Hosted Leaderboard — $99 + $79/mo</li>
+        <li>Hosted Leaderboard — $99 + $79/mo <span class="availability-note">(availability confirmed first)</span></li>
         <li>Reskin-a-Game — $249</li>
         <li>Reactivation Sprint — $199</li>
         <li>Monday Numbers — $19/mo add-on / $49 standalone</li>
         <li>MPL Coach Premium Club — $49/mo</li>
-        <li>Caption &amp; Burn-In — $10/video · Repurpose — $39/source</li>
+        <li>Caption &amp; Burn-In — $10/video · Repurpose — $39/source — order through <a href={link('/video-studio/')}>Video Studio</a></li>
       </ul>
     </section>
 
     <section class="content-card">
-      <h2>Resources</h2>
+      <h2>Technical resources</h2>
+      <p>For owners who want the underlying platform details. You do not need these links to request setup.</p>
       <ul>
-        <li><a href={docsUrl} target="_blank" rel="noreferrer">Official n8n docs</a></li>
-        <li><a href={repoUrl} target="_blank" rel="noreferrer">GitHub repository</a></li>
-        <li><a href="https://www.n8n.io/" target="_blank" rel="noreferrer">n8n website</a></li>
+        <li><a href={docsUrl} target="_blank" rel="noopener noreferrer">Official n8n docs</a></li>
+        <li><a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+        <li><a href="https://www.n8n.io/" target="_blank" rel="noopener noreferrer">n8n website</a></li>
       </ul>
     </section>
   </div>
@@ -281,6 +285,15 @@ const endpointPath = LEAD_INTAKE_URL;
   const endpointPath = form?.getAttribute('data-endpoint') || '';
   const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   let sending = false;
+
+  document.querySelectorAll<HTMLAnchorElement>('.service-request').forEach((linkEl) => {
+    linkEl.addEventListener('click', () => {
+      const wanted = linkEl.dataset.service;
+      const box = form?.querySelector<HTMLInputElement>(`input[name="automationNeeds"][value="${CSS.escape(wanted || '')}"]`);
+      if (box) box.checked = true;
+      window.setTimeout(() => document.getElementById('intake-heading')?.focus({ preventScroll: true }), 350);
+    });
+  });
 
   if (form && resultNode) {
     form.addEventListener('submit', async (event) => {
@@ -527,4 +540,11 @@ const endpointPath = LEAD_INTAKE_URL;
     font-family: "Courier New", monospace;
     color: #d8f9e6;
   }
+</style>
+
+<style>
+  .hero-actions { justify-content: center; margin-top: 1.25rem; }
+  .service-group { grid-column: 1 / -1; margin: 0.75rem 0 0; color: var(--theme-primary); font-family: 'Courier New', monospace; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .service-list label { padding: 0.45rem 0.25rem; }
+  .availability-note { opacity: 0.85; }
 </style>
