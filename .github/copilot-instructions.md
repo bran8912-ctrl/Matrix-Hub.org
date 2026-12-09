@@ -257,7 +257,7 @@ npm run astro ...       # Run Astro CLI commands
 - **Target**: Static site (Node-compatible hosting)
 - **Compatible Hosts**: Vercel, Render, Netlify, self-hosted Node servers
 - **Configuration**: See `astro.config.ts` for output settings
-- **Site URL**: <https://matrix-hub.org>
+- **Site URL**: <https://bran8912-ctrl.github.io/Matrix-Hub.org>
 
 ## Additional Resources
 
