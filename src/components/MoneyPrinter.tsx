@@ -131,41 +131,6 @@ function useAnimatedCounter(target: number, duration = 600) {
   return display;
 }
 
-// BRRR Animation Component — playful visual only, not a claim about money
-function BrrrAnimation({ active }: { active: boolean }) {
-  if (!active) return null;
-  return (
-    <div style={{
-      position: 'fixed',
-      top: 0, left: 0, width: '100vw', height: '100vh',
-      pointerEvents: 'none',
-      zIndex: 9999,
-      overflow: 'hidden',
-    }} aria-hidden="true">
-      {Array.from({ length: 12 }).map((_, i) => (
-        <div
-          key={i}
-          style={{
-            position: 'absolute',
-            fontSize: `${1 + Math.random() * 2}rem`,
-            left: `${Math.random() * 90}%`,
-            top: '-10%',
-            animation: `fall-${i % 4} ${1 + Math.random() * 1.5}s ease-in forwards`,
-            animationDelay: `${Math.random() * 0.5}s`,
-          }}
-        >
-          💸
-        </div>
-      ))}
-      <style>{`
-        @keyframes fall-0 { to { top: 110%; transform: rotate(360deg); } }
-        @keyframes fall-1 { to { top: 110%; transform: rotate(-270deg) scale(0.5); } }
-        @keyframes fall-2 { to { top: 110%; transform: rotate(180deg) translateX(50px); } }
-        @keyframes fall-3 { to { top: 110%; transform: rotate(-360deg) scale(1.2); } }
-      `}</style>
-    </div>
-  );
-}
 
 const MoneyPrinter: React.FC = () => {
   const [amount, setAmount] = useState(10000);
@@ -176,7 +141,6 @@ const MoneyPrinter: React.FC = () => {
   const [hypotheticalRate, setHypotheticalRate] = useState(0);
   const [timeFrame, setTimeFrame] = useState('yearly');
   const [compound, setCompound] = useState(true);
-  const [brrrActive, setBrrrActive] = useState(false);
   const [projectionDays, setProjectionDays] = useState(365);
   const [shareStatus, setShareStatus] = useState('');
 
@@ -240,10 +204,6 @@ const MoneyPrinter: React.FC = () => {
     return pts;
   }, [amount, hypotheticalRate, compound, projectionDays]);
 
-  const handleBrrr = useCallback(() => {
-    setBrrrActive(true);
-    setTimeout(() => setBrrrActive(false), 2500);
-  }, []);
 
   const handleAmountInput = (v: string) => {
     setInputValue(v);
@@ -374,7 +334,6 @@ const MoneyPrinter: React.FC = () => {
 
   return (
     <div style={{ fontFamily: 'Courier New, monospace', color: 'var(--theme-text)' }}>
-      <BrrrAnimation active={brrrActive} />
 
       {/* ── Hypothetical disclaimer — visible before any number ── */}
       <div style={disclaimerStyle} role="note">
@@ -392,25 +351,6 @@ const MoneyPrinter: React.FC = () => {
           A hypothetical calculator: enter your own amount and your own assumed
           rate, and see an illustration of the maths — nothing more.
         </p>
-        <button
-          onClick={handleBrrr}
-          style={{
-            marginTop: '1rem',
-            padding: '0.6rem 2rem',
-            background: 'linear-gradient(135deg, #00ff99, #00cc77)',
-            color: '#000',
-            border: 'none',
-            borderRadius: '6px',
-            fontFamily: 'Courier New, monospace',
-            fontWeight: 'bold',
-            fontSize: '1rem',
-            cursor: 'pointer',
-            letterSpacing: '2px',
-            boxShadow: '0 0 20px rgba(0,255,153,0.4)',
-          }}
-        >
-          BRRR 💸
-        </button>
       </div>
 
       {/* ── User-entered hypothetical inputs ── */}

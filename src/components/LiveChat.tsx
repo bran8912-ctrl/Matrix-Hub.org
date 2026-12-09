@@ -216,6 +216,7 @@ export default function LiveChat({ roomId, roomLabel, allowedTopics, botTips, bo
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<"connecting" | "live" | "error">("connecting");
+  const [localOnly, setLocalOnly] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [username, setUsername] = useState("Anon");
   const [editingName, setEditingName] = useState(false);
@@ -248,6 +249,7 @@ export default function LiveChat({ roomId, roomLabel, allowedTopics, botTips, bo
       loadedRef.current = false;
       setMessages(capMessages(loadMessages(roomId)));
       loadedRef.current = true;
+      setLocalOnly(true);
       setStatus("live");
 
       try {
@@ -468,7 +470,7 @@ export default function LiveChat({ roomId, roomLabel, allowedTopics, botTips, bo
           <span style={status === "live" ? styles.liveDot : styles.connectingDot} />
           <span style={styles.headerLabel}>{roomLabel}</span>
           <span style={status === "live" ? styles.liveBadge : styles.connectingBadge}>
-            {status === "connecting" ? "CONNECTING…" : status === "error" ? "ERROR" : "LIVE"}
+            {status === "connecting" ? "CONNECTING…" : status === "error" ? "ERROR" : localOnly ? "LOCAL ONLY" : "LIVE"}
           </span>
         </div>
         <div style={styles.headerRight}>
@@ -496,6 +498,15 @@ export default function LiveChat({ roomId, roomLabel, allowedTopics, botTips, bo
           )}
         </div>
       </div>
+
+      {localOnly && (
+        <p style={styles.statusMsg}>
+          Local chat only — no chat server is connected, so messages stay in
+          this browser and are not sent to Matrix Hub or other visitors. This
+          is not a support desk; for help, email{" "}
+          <a href="mailto:bran8925@gmail.com">bran8925@gmail.com</a>.
+        </p>
+      )}
 
       {/* Message feed */}
       <div style={styles.feed}>
