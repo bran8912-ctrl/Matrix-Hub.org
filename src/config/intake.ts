@@ -25,3 +25,23 @@
  */
 export const LEAD_INTAKE_URL =
   "https://script.google.com/macros/s/AKfycbytdDHpsFXmztPLYw0YF1ct9-1GPTNEo4VOfSk1YrlLH79WSPFUPt-qGX0OWQ40rGdD0A/exec";
+
+/**
+ * Per-diem tools lead capture (cheat sheet + mini-pack preorder interest).
+ *
+ * PRIMARY endpoint, once HQ wires it: an n8n webhook that accepts a JSON
+ * POST with { name, contactName, businessName, email, source, package,
+ * details, consent, consentTimestamp, submissionId } and answers HTTP 2xx
+ * with a JSON body whose `ok` is not false. Exact automation values:
+ * cheat sheet → source "per-diem-cheat-sheet", package "free-cheat-sheet";
+ * preorder → source "per-diem-preorder-intent",
+ * package "mini-pack-preorder-intent". `details` carries the consent
+ * timestamp and submissionId; businessName falls back to the individual's
+ * name (contactName carries it too) for the Apps Script CRM intake.
+ *
+ * PLACEHOLDER — intentionally empty. HQ: paste the production n8n webhook
+ * URL here (this constant only). While it is empty, or if a POST to it
+ * fails / returns a non-ok body, the per-diem forms automatically fall
+ * back to LEAD_INTAKE_URL above, so no lead is lost either way.
+ */
+export const PER_DIEM_N8N_WEBHOOK_URL = "";
