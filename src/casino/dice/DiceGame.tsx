@@ -43,6 +43,9 @@ export default function DiceGame({
 
   const multiplier = DiceEngine.calculateMultiplier(target);
   const winChance = ((target - 1) / 100) * 100;
+  const potentialPayout = DiceEngine.potentialPayout(betAmount, target);
+  const overPayoutCap = potentialPayout > DiceEngine.MAX_PAYOUT;
+  const maxBetAtTarget = DiceEngine.maxBetForTarget(target);
   const claimable = betStatus === 'settled' && result?.win === true;
 
   useEffect(() => {
@@ -289,13 +292,32 @@ export default function DiceGame({
             <span>{DiceEngine.MAX_TARGET}</span>
           </div>
         </div>
+
+        <div
+          className={`p-3 rounded text-center ${overPayoutCap ? 'bg-red-900 text-red-100' : 'bg-gray-900 text-gray-200'}`}
+          role={overPayoutCap ? 'alert' : undefined}
+        >
+          {overPayoutCap ? (
+            <p>
+              This bet would pay {potentialPayout.toFixed(2)} MTX if it wins — over the{' '}
+              {DiceEngine.MAX_PAYOUT} MTX max payout, so the contract will reject it. At
+              roll-under {target}, bet at most {maxBetAtTarget.toFixed(2)} MTX.
+            </p>
+          ) : (
+            <p>
+              If you win: payout {potentialPayout.toFixed(2)} MTX (profit{' '}
+              {(potentialPayout - betAmount).toFixed(2)} MTX) · Max payout{' '}
+              {DiceEngine.MAX_PAYOUT} MTX per bet
+            </p>
+          )}
+        </div>
       </div>
 
       {error && <div className="bg-red-900 text-red-200 p-3 rounded mb-4 text-center">{error}</div>}
 
       <button
         onClick={handleRoll}
-        disabled={loading || !walletAddress || betStatus === 'pending' || claimable}
+        disabled={loading || !walletAddress || betStatus === 'pending' || claimable || overPayoutCap}
         className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 text-white font-bold py-4 px-6 rounded-lg text-xl transition-colors"
       >
         {loading ? 'Processing…' : walletAddress ? `ROLL DICE (${betAmount} MTX)` : 'Connect wallet to play'}
@@ -307,7 +329,11 @@ export default function DiceGame({
           <li>Choose your bet and a target from 2 to 98.</li>
           <li>Chainlink VRF supplies the roll after the bet is confirmed.</li>
           <li>Win if the on-chain roll is lower than your target.</li>
-          <li>Winning payouts are 98% RTP, capped at {DiceEngine.MAX_PAYOUT} MTX per bet.</li>
+          <li>
+            Winning payouts are 98% RTP. Max payout is {DiceEngine.MAX_PAYOUT} MTX per bet —
+            bets that would pay more than that are rejected by the contract, so larger bets
+            need a higher roll-under target.
+          </li>
           <li>Winning MTX is claimed after settlement; pending bets cannot be cancelled.</li>
         </ul>
       </div>
