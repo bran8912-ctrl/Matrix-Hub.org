@@ -1,8 +1,10 @@
 /* Matrix Hub service worker — Arcade Season 2 PWA.
  *
- * Strategy (per the Season 2 brief):
- *   - HTML / navigations: network-first, falling back to cache, so the
- *     site is never stale when online but still opens offline.
+ * Strategy (per the Season 2 brief, updated Dec 11, 2026):
+ *   - HTML / navigations: network-first, falling back to the cached page,
+ *     then to the honest offline page — never to the cached home page.
+ *     A dead network must say so plainly instead of showing a stale
+ *     homepage for a page that never loaded.
  *   - Static assets (JS/CSS/images/fonts/audio, incl. the whole
  *     /games/ arcade): cache-first, populated on first fetch, so games
  *     load instantly and play offline after one visit.
@@ -11,10 +13,15 @@
  *
  * Bump CACHE_VERSION whenever the precache list or strategy changes.
  */
-const CACHE_VERSION = 'mh-pwa-v1';
+const CACHE_VERSION = 'mh-pwa-v2';
+
+// Resolved against the service worker's own URL, so this works under the
+// /Matrix-Hub.org base on GitHub Pages as well as at a domain root.
+const OFFLINE_URL = new URL('offline.html', self.location).href;
 
 const PRECACHE = [
   '/',
+  OFFLINE_URL,
   '/games/',
   '/manifest.webmanifest',
   '/pwa/icon-192.png',
@@ -75,7 +82,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // analytics, fonts, APIs: untouched
   if (url.pathname.startsWith('/api/')) return;
 
-  // HTML: network-first, cache fallback (then the cached home page).
+  // HTML: network-first, then the cached copy of the requested page,
+  // then the honest offline page. Never fall back to the home page:
+  // a failed navigation must say it failed, not show a stale homepage.
   if (request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(request)
@@ -86,7 +95,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(request, { ignoreSearch: true });
-          return cached || caches.match('/');
+          return cached || caches.match(OFFLINE_URL);
         })
     );
     return;
