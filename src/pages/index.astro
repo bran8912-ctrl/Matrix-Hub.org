@@ -11,7 +11,7 @@ export const navCategory = "home";
 
 <Layout title="The Matrix Hub — Wake Up" description="Matrix Hub start page: video ads from $49, business automation from $149, academy training, free games, tools, and MTX.">
 
-    <!-- ════ SECTION 1: THE PILL CHOICE ════ -->
+    <!-- Pill choice hero -->
     <section id="pill-choice">
       <div class="pill-inner">
         <p class="wake-up" id="typewriter"></p>
@@ -34,12 +34,13 @@ export const navCategory = "home";
             <span class="pill-sub">Show me the truth</span>
           </a>
         </div>
+        <p class="hero-offer">AI video ads from <strong>$49</strong> — <a href={link('/video-studio/')}>see packages →</a></p>
         <p class="scroll-hint">↓ &nbsp; scroll to wake up &nbsp; ↓</p>
         <ReferralCodeEntry />
       </div>
     </section>
 
-    <!-- ════ OFFER STRIP: what the Hub sells ════ -->
+    <!-- Offer strip -->
     <section class="offer-strip">
       <p class="offer-line">
         AI video ads from <strong>$49</strong> · automation from <strong>$149</strong> — finished work, no promises.
@@ -51,48 +52,17 @@ export const navCategory = "home";
       </p>
     </section>
 
-    <!-- ════ MTX LIVE TERMINAL (under the hero; live on-chain reads) ════ -->
+    <p class="help-strip">Need help? Email <a href="mailto:bran8925@gmail.com">bran8925@gmail.com</a> — a human replies, usually within one business day.</p>
+
+    <!-- MTX Live Terminal (under the hero; live on-chain reads) -->
     <MtxLiveTerminal client:load />
 
-    <!-- ════ SECTION 2: RED PILL REALITY ════ -->
+    <!-- Red pill reality -->
     <section id="red-pill-reality">
       <div class="section-divider">
         <div class="divider-line"></div>
         <span class="divider-text">You chose the red pill</span>
         <div class="divider-line"></div>
-      </div>
-
-      <!-- Video 1: 9-to-5 Trap -->
-      <div class="section-block">
-        <div class="section-header">
-          <span class="section-label label-red">The Hard Truth</span>
-          <h2 class="section-title title-red">⚠ The 9-to-5 Trap</h2>
-          <p class="section-subtitle">This is what they have planned for you — and you can't afford to ignore it.</p>
-        </div>
-        <div class="shorts-grid">
-          <div class="video-wrap red-border shorts">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/wELniFIwegg?rel=0&modestbranding=1"
-              title="9-to-5 Grind Reality — Part 1"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-          <div class="video-wrap red-border shorts">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/TRz_qhDGirE?rel=0&modestbranding=1"
-              title="9-to-5 Grind Reality — Part 2"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-        </div>
-        <p class="video-caption">
-          Trade your hours for a paycheck, dream of retirement, repeat. The billionaires
-          have the system mapped out — you're the gear in their machine. There is a different path.
-        </p>
       </div>
 
       <!-- Directory: choose by job, not by legacy section name -->
@@ -106,11 +76,12 @@ export const navCategory = "home";
           <a href={link('/video-studio/')} class="directory-card"><strong>Video Studio</strong><span>Ads from $49 · product videos $149 · movie scenes $249</span></a>
           <a href={link('/projects/n8n/')} class="directory-card"><strong>Business Automation</strong><span>Done-for-you systems from $149 setup</span></a>
           <a href={link('/academy/')} class="directory-card"><strong>Academy</strong><span>Shipyard fit-up training and MPL Coach</span></a>
-          <a href={link('/clubhouse/')} class="directory-card"><strong>Clubhouse</strong><span>Classroom, Glass Wall, Quest Atlas, and Proving Ground</span></a>
+          <a href={link('/clubhouse/')} class="directory-card"><strong>Clubhouse</strong><span>Classroom, Glass Wall, and Proving Ground</span></a>
           <a href={link('/games/')} class="directory-card"><strong>Free Games</strong><span>Browser games — no wallet needed</span></a>
           <a href={link('/tools/')} class="directory-card"><strong>Tools &amp; Calculators</strong><span>Per-diem comparator and practical resources</span></a>
           <a href={link('/games/casino/')} class="directory-card"><strong>MTX Casino</strong><span>Dice live on Polygon · Slots testnet-only</span></a>
           <a href={link('/security/')} class="directory-card"><strong>Security &amp; Proof</strong><span>Contracts, reserves, and honest gaps</span></a>
+          <a href="mailto:bran8925@gmail.com" class="directory-card"><strong>Need help?</strong><span>Questions about an order, a bet, or a page — email a human</span></a>
         </div>
         <p class="video-caption">Blockchain tools, MTX token economy, on-chain casino games, free arcade games, and a community of builders choosing a different way. This is the Matrix Hub.</p>
       </div>
@@ -161,12 +132,12 @@ export const navCategory = "home";
           <a href={link('/games/casino')} class="game-card casino-card">
             <span class="gc-icon">🎰</span>
             <span class="gc-name">MTX Casino Games</span>
-            <span class="gc-tag">slots · blackjack · roulette · dice · more</span>
+            <span class="gc-tag">Dice live on Polygon · more in build</span>
           </a>
         </div>
         <div class="cta-row">
           <a href={link('/home')} class="cta-btn cta-primary">⚡ Enter The Hub</a>
-          <a href={link('/games')} class="cta-btn cta-secondary">All Games</a>
+          <a href={link('/video-studio/')} class="cta-btn cta-secondary">Video ads from $49 →</a>
           <a href={link('/games/casino')} class="cta-btn cta-gold">Casino Games</a>
         </div>
       </div>
@@ -272,6 +243,10 @@ export const navCategory = "home";
         background: rgba(255,0,51,0.35); box-shadow: 0 0 40px var(--red-glow), 0 0 80px rgba(255,0,51,0.2);
         color: #fff; transform: translateY(-3px) scale(1.04);
       }
+      .hero-offer { margin-top: 2rem; font-size: 0.95rem; letter-spacing: 2px; color: var(--green); }
+      .hero-offer a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+      .help-strip { position: relative; z-index: 1; max-width: 860px; margin: 0 auto 2rem; text-align: center; font-size: 0.85rem; letter-spacing: 1px; color: var(--text-muted); }
+      .help-strip a { color: var(--green); }
       .scroll-hint {
         margin-top: 2.5rem; font-size: 0.75rem; letter-spacing: 3px;
         color: var(--text-muted); opacity: 0.6;

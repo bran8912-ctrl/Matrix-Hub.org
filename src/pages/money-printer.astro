@@ -1,11 +1,14 @@
 ---
 import Layout from "../components/Layout.astro";
+import { link } from "../utils/site";
 import MoneyPrinterIsland from "../components/MoneyPrinter.tsx";
 
 export const prerender = true;
 
 export const title = "Hypothetical Calculator";
 export const navCategory = "mtx-token";
+export const navExclude = true;
+
 ---
 
 <Layout title="MTX Hypothetical Calculator - Matrix Hub">
@@ -19,6 +22,7 @@ export const navCategory = "mtx-token";
     </p>
 
     <MoneyPrinterIsland client:load />
+    <p class="page-description">Done playing with numbers? <a href={link('/buy-mtx')}>Buy MTX →</a> or <a href={link('/games/casino/dice/')}>play live Dice →</a></p>
   </div>
 </Layout>
 

@@ -21,24 +21,14 @@ export const navCategory = 'academy';
 
     <section class="simulation-layout" aria-label="Industrial simulator and task checklist">
       <div>
-        <div class="simulator-frame-wrap">
-          <iframe
-            id="factory-simulator"
-            src={link('/simulations/factory/index.html')}
-            title="Shipfitter steel plate and stiffener training simulator"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-            allow="fullscreen; pointer-lock"
-            loading="eager"
-          ></iframe>
-        </div>
-        <p class="simulator-status" id="simulator-status" role="status" aria-live="polite">Guided walkthrough ready below. The embedded preview is supplementary.</p>
-        <section class="academy-card" aria-labelledby="mock-heading">
-          <h2 id="mock-heading">Guided fit-up walkthrough</h2>
+        <p class="simulator-status" id="simulator-status" role="status" aria-live="polite">Guided walkthrough ready below — no simulator build is deployed yet, so the walkthrough below is the training.</p>
+        <section class="academy-card" aria-labelledby="walkthrough-heading">
+          <h2 id="walkthrough-heading">Guided fit-up walkthrough</h2>
           <p>Work the sequence locally in this page. Each step is an example, not a measurement record. The walkthrough score is a scripted example (100/100) — it is not a measured result of your performance.</p>
-          <div class="mock-controls">
-            <button class="academy-button" type="button" id="mock-start">Start guided walkthrough</button>
-            <p id="mock-instruction" aria-live="polite">Use the guided walkthrough to practice the job sequence from drawing to verification.</p>
-            <button class="academy-button secondary" type="button" id="mock-next" hidden>Run next walkthrough step</button>
+          <div class="walkthrough-controls">
+            <button class="academy-button" type="button" id="walkthrough-start">Start guided walkthrough</button>
+            <p id="walkthrough-instruction" aria-live="polite">Use the guided walkthrough to practice the job sequence from drawing to verification.</p>
+            <button class="academy-button secondary" type="button" id="walkthrough-next" hidden>Run next walkthrough step</button>
           </div>
         </section>
       </div>
@@ -61,11 +51,11 @@ export const navCategory = 'academy';
         <p class="academy-eyebrow">Your rationale stays in this page and is not submitted or saved.</p>
         <h3>Share your result</h3>
         <p id="share-summary">Run the guided walkthrough to build your result summary — it will list only the steps and example values from your own run.</p>
-        <div class="mock-controls">
+        <div class="walkthrough-controls">
           <button class="academy-button secondary" type="button" id="copy-result">Copy my result + rationale</button>
           <p id="copy-result-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="academy-eyebrow">Sharing copies your result summary and, if you wrote one, your rationale. The mock score is a scripted example — it is labelled that way in the shared text.</p>
+        <p class="academy-eyebrow">Sharing copies your result summary and, if you wrote one, your rationale. The walkthrough score is a scripted example — it is labelled that way in the shared text.</p>
         <h3>Matching academy lessons</h3>
         <ul>
           {lessons.slice(1).map((lesson) => (
@@ -76,6 +66,8 @@ export const navCategory = 'academy';
         <a class="academy-inline-link" href={link('/academy')}>← Back to Academy</a>
       </aside>
     </section>
+
+    <p class="pd-more">Want the hands-on mini-pack? <a href={link("/tools/per-diem-preorder/")}>$9 Shipfitter Mini-Pack interest list →</a> No payment is taken today.</p>
   </div>
 </Layout>
 
@@ -93,7 +85,7 @@ export const navCategory = 'academy';
   // State is built only from events that actually occur in this visitor's
   // run (mock or real simulator events through applyEvent). Nothing is
   // pre-filled: a step, defect, or score appears in the shared text only
-  // after its event has fired here. The mock's score is scripted, and the
+  // after its event has fired here. The walkthrough's score is scripted, and the
   // shared text labels it that way — it is not a measured result.
   type ShareState = {
     steps: Set<string>;
@@ -275,25 +267,25 @@ export const navCategory = 'academy';
     }
   });
 
-  document.querySelector<HTMLButtonElement>('#mock-start')?.addEventListener('click', () => {
+  document.querySelector<HTMLButtonElement>('#walkthrough-start')?.addEventListener('click', () => {
     mockIndex = 0;
     shareState = newShareState();
     renderShareSummary();
     checklist.forEach((item) => delete item.dataset.complete);
-    const nextButton = document.querySelector<HTMLButtonElement>('#mock-next');
+    const nextButton = document.querySelector<HTMLButtonElement>('#walkthrough-next');
     nextButton?.removeAttribute('hidden');
     if (nextButton) {
       nextButton.disabled = false;
       nextButton.textContent = 'Run next walkthrough step';
     }
-    const instruction = document.querySelector<HTMLElement>('#mock-instruction');
+    const instruction = document.querySelector<HTMLElement>('#walkthrough-instruction');
     if (instruction) instruction.textContent = 'Mock started. Run the next action to walk the checklist in order.';
-    document.querySelector<HTMLButtonElement>('#mock-next')?.focus();
+    document.querySelector<HTMLButtonElement>('#walkthrough-next')?.focus();
   });
 
-  document.querySelector<HTMLButtonElement>('#mock-next')?.addEventListener('click', (event) => {
+  document.querySelector<HTMLButtonElement>('#walkthrough-next')?.addEventListener('click', (event) => {
     const button = event.currentTarget as HTMLButtonElement;
-    const instruction = document.querySelector<HTMLElement>('#mock-instruction');
+    const instruction = document.querySelector<HTMLElement>('#walkthrough-instruction');
     const action = mockSimulatorEvents[mockIndex];
     if (!action) {
       if (instruction) instruction.textContent = 'Mock complete. Review the checklist and the academy workflow before starting another run.';
