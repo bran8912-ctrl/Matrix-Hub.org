@@ -3,7 +3,6 @@ import { link } from "../../../utils/site";
 import Layout from "../../../components/Layout.astro";
 import CasinoLegalNotice from "../../../components/CasinoLegalNotice.astro";
 import SlotsPage from "../../../components/SlotsPage";
-import ReferralGamePanel from "../../../components/ReferralGamePanel.astro";
 
 export const prerender = true;
 
@@ -16,10 +15,9 @@ export const navCategory = "casino";
   <div class="container mx-auto px-4 py-8">
     <p class="mb-2 text-sm text-green-300/80"><a href={link('/games/casino/')} class="hover:text-green-300">← MTX Casino</a></p>
     <h1 class="text-4xl font-bold mb-3 text-yellow-200">Slots — Testnet Only</h1>
-    <p class="text-xl text-gray-300 mb-8">Built and proven on the Amoy testnet with mock VRF. Slots is not live on Polygon mainnet, and no mainnet Slots wagers are offered here.</p>
+    <p class="text-xl text-gray-300 mb-4">Built and proven on the Amoy testnet with mock VRF. Slots is not live on Polygon mainnet, and no mainnet Slots wagers are offered here.</p>
+    <p class="text-gray-300 mb-4">Status, Dec 2026: proven on Amoy (RTP 95.45%, mock VRF). Mainnet deploy is not yet scheduled — it needs a real-VRF review first. Meanwhile, <a href={link('/games/casino/dice/')} class="text-green-400 hover:underline">Dice is live now →</a> and you can <a href={link('/buy-mtx')} class="text-green-400 hover:underline">get MTX →</a></p>
     <SlotsPage client:only="react" />
   </div>
 
-  <!-- Referral Program Phase 1: credit-on-play panel + perk theme picker -->
-  <ReferralGamePanel />
 </Layout>
