@@ -1,29 +1,10 @@
 ---
 import { link } from '../utils/site';
 import Layout from '../components/Layout.astro';
-import { readFile, access } from 'fs/promises';
-import { join } from 'path';
 
 export const prerender = true;
 export const title = "Site Index";
 export const navCategory = "resources";
-
-interface FeedData {
-  generated: string;
-  totalFiles: number;
-}
-
-const feedPath = link('/public-feed.json');
-let feedData: FeedData | null = null;
-
-try {
-  const feedFile = join(process.cwd(), 'public', 'public-feed.json');
-  await access(feedFile);
-  const content = await readFile(feedFile, 'utf-8');
-  feedData = JSON.parse(content) as FeedData;
-} catch {
-  feedData = null;
-}
 
 const sections = [
   {
@@ -84,7 +65,6 @@ const sections = [
     links: [
       { href: link('/tools/'), label: 'Tools & Calculators', note: 'Per-diem comparator, checklist, mini-pack interest list, and referrals.' },
       { href: link('/tools/per-diem-comparator/'), label: 'Per-Diem Offer Comparator', note: 'Compare road-job offers by true weekly stack.' },
-      { href: link('/useful-tools/'), label: 'Market Charts & Quant Resources', note: 'Charts and educational market resources.' },
       { href: link('/search/'), label: 'Search', note: 'Search every indexed page.' },
       { href: link('/affiliates/'), label: 'Affiliates', note: 'Partner links with commission disclosure.' },
       { href: link('/trends/'), label: 'Trends Archive', note: 'Dated November 2026 posts, kept as an archive.' },
@@ -130,19 +110,6 @@ const sections = [
       ))}
     </div>
 
-    <aside class="feed-note" aria-label="Machine-readable index data">
-      <h2>Machine-readable index</h2>
-      <p>
-        Developers can still read the public JSON index. It is secondary to
-        this page and may lag new sections.
-        {feedData && (
-          <>
-            {' '}Last generated {new Date(feedData.generated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}; {feedData.totalFiles} files indexed then.
-          </>
-        )}
-      </p>
-      <p><a href={feedPath}>Open public-feed.json</a></p>
-    </aside>
   </div>
 </Layout>
 

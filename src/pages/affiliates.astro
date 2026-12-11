@@ -103,50 +103,6 @@ const DEALS = [
     badgeColor: "#ff6600",
     bonus: "Free shipping on eligible orders",
   },
-  {
-    category: "shopping",
-    label: "SHOPPING",
-    emoji: "🔥",
-    title: "TEMU — Shopping Offers",
-    description: "Shopping offers may be available through this link. Any gift, shipping, or returns terms are set by Temu and shown on its site.",
-    url: "https://temu.to/k/prxuzyej54g",
-    badge: "CHECK TERMS",
-    badgeColor: "#FFD700",
-    bonus: "Offer terms on Temu's site",
-  },
-  {
-    category: "shopping",
-    label: "COUPONS",
-    emoji: "🎟️",
-    title: "TEMU — Coupon Offers",
-    description: "Coupon offers may be available on eligible orders. Amounts, eligibility, and expiry are set by Temu and shown on its site.",
-    url: "https://temu.to/k/plk7nt89x6c",
-    badge: "CHECK TERMS",
-    badgeColor: "#00ff99",
-    bonus: "Coupon terms on Temu's site",
-  },
-  {
-    category: "shopping",
-    label: "BEST SELLERS",
-    emoji: "🏆",
-    title: "TEMU — Best Sellers",
-    description: "Browse products Temu presents as best sellers across tech, fashion, home, and more. Prices and ratings change — check the listing.",
-    url: "https://temu.to/k/pjbw6mpytbx",
-    badge: "BEST SELLERS",
-    badgeColor: "#FFD700",
-    bonus: "Trending products",
-  },
-  {
-    category: "shopping",
-    label: "AFFILIATE PROGRAMME",
-    emoji: "⚡",
-    title: "TEMU — Super Fast Earning",
-    description: "This link opens Temu's affiliate programme page. If you want to earn as a Temu affiliate, sign up there — it is not a shopper rewards offer.",
-    url: "https://temu.to/k/ph6uzzqbm7c",
-    badge: "AFFILIATE",
-    badgeColor: "#00aaff",
-    bonus: "Affiliate programme signup",
-  },
 
   // ── Amazon Services ──────────────────────────────────────────────────────
   {
@@ -240,7 +196,7 @@ const DEALS = [
 
   // ── Gaming ───────────────────────────────────────────────────────────────
   {
-    category: "gaming",
+    category: "more",
     label: "SOCIAL CASINO",
     emoji: "🎰",
     title: "Stake.US — Social Casino",
@@ -253,7 +209,7 @@ const DEALS = [
 
   // ── Health & Fitness ─────────────────────────────────────────────────────
   {
-    category: "health",
+    category: "more",
     label: "SUPPLEMENTS",
     emoji: "💪",
     title: "Redcon1 — Premium Supplements",
@@ -266,7 +222,7 @@ const DEALS = [
 
   // ── Food & Delivery ──────────────────────────────────────────────────────
   {
-    category: "food",
+    category: "more",
     label: "FOOD DELIVERY",
     emoji: "🍕",
     title: "DoorDash — Food Delivery",
@@ -286,9 +242,7 @@ const CATEGORIES = [
   { key: "ai",       label: "🤖 AI Tools",           count: DEALS.filter(d => d.category === "ai").length },
   { key: "shopping", label: "🛒 Shopping",           count: DEALS.filter(d => d.category === "shopping").length },
   { key: "amazon",   label: "📦 Amazon",             count: DEALS.filter(d => d.category === "amazon").length },
-  { key: "gaming",   label: "🎮 Gaming",             count: DEALS.filter(d => d.category === "gaming").length },
-  { key: "health",   label: "💪 Health",             count: DEALS.filter(d => d.category === "health").length },
-  { key: "food",     label: "🍕 Food",               count: DEALS.filter(d => d.category === "food").length },
+  { key: "more",     label: "✨ More",               count: DEALS.filter(d => d.category === "more").length },
 ];
 ---
 
