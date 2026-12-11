@@ -32,6 +32,11 @@ const nudges = {
     url: link('/games/wake-up/'),
     reason: 'Answer four questions and find your door — take the Wake Up journey.',
   },
+  coach: {
+    label: 'MPL Coach',
+    url: link('/academy/mpl-coach/'),
+    reason: 'Practice Snakes & Ladders on the real MPL Pro board — free, with a coach that explains every roll.',
+  },
 };
 ---
 
@@ -439,6 +444,7 @@ const nudges = {
       { words: ['mtx', 'token', 'learn', 'what is', 'how does'], pool: 'learn' },
       { words: ['should i', 'red pill', 'blue pill', 'decide', 'choose'], pool: 'courage' },
       { words: ['tired', 'sad', 'stuck', 'today', 'good day'], pool: 'rest' },
+      { words: ['win', 'strategy', 'better at', 'how do i win', 'coach'], pool: 'coach' },
     ];
     var LAST_LINE_KEY = 'mh-oracle-last-line';
     var LAST_GAME_KEY = 'mh-oracle-last-game';

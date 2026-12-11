@@ -11,6 +11,7 @@ export const navCategory = "games";
 const urls = {
   games: link('/games/'),
   wakeUp: link('/games/wake-up/'),
+  coach: link('/academy/mpl-coach/'),
   playCodeBreaker: link('/games/play/code-breaker'),
   playCyberSnake: link('/games/play/cyber-snake'),
   playBulletDodge: link('/games/play/bullet-dodge'),
@@ -524,6 +525,7 @@ const urls = {
           ? '<p class="wu-facts">One game, one line, no pressure.</p>'
           : '';
         html += '<a class="wu-btn wu-cta" href="' + game.url + '">Play ' + esc(game.name) + ' &rarr;</a>';
+        html += '<p class="wu-secondary">Want to get better, not just play? Try <a href="' + urls.coach + '">MPL Coach</a> — free practice on the real MPL Pro board.</p>';
         if (!light && time === '10min') {
           html += '<p class="wu-secondary">Or, if you want it faster: <a href="' + urls.playBulletDodge + '">Bullet Dodge</a>.</p>';
         }
@@ -549,6 +551,7 @@ const urls = {
         html += '<button type="button" data-door="' + k + '">' + esc(DOORS[k].name) + '</button>';
       });
       html += '</p>';
+      html += '<p class="wu-secondary">Want to get better, not just play? Try <a href="' + urls.coach + '">MPL Coach</a> — free practice on the real MPL Pro board.</p>';
 
       html += '<div class="wu-actions">'
         + '<button type="button" class="wu-retake" id="wu-retake">Take the journey again</button>'

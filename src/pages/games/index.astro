@@ -2,7 +2,6 @@
 import { link } from '../../utils/site';
 import Layout from "../../components/Layout.astro";
 import GameCard from "../../components/GameCard.astro";
-import ReferralThemePicker from "../../components/ReferralThemePicker.astro";
 import LiveChat from "../../components/LiveChat.tsx";
 import { games } from "../../data/games";
 
@@ -68,7 +67,7 @@ export const navCategory = "games";
   <section id="featured-games" class="featured-section" aria-labelledby="featured-heading">
     <div class="section-heading">
       <h2 id="featured-heading">Featured experiences</h2>
-      <p>Practice tables, a fortune toy, a first-visit journey, and your device-local daily challenge.</p>
+      <p>Practice tables, a coach, a fortune toy, a first-visit journey, and your device-local daily challenge.</p>
     </div>
   <!-- Daily challenge + streak (Competitive Phase 1, HUB 155).
        Filled client-side by the shared matrix-best module; stays hidden
@@ -87,9 +86,10 @@ export const navCategory = "games";
     <div class="freeplay-banner-text">
       <h2>🃏 Free-Play Floor</h2>
       <p>
-        Practice Blackjack &amp; Jacks or Better video poker with play
+        Practice blackjack, video poker, slots, roulette, mines, and plinko with play
         chips — no wallet, no MTX, nothing to win or lose.
       </p>
+      <p>Ready for real stakes? <a href={link('/games/casino/dice/')}>Live Dice →</a></p>
     </div>
     <a class="freeplay-banner-btn" href={link('/games/casino/free-play')}>Play free ▶</a>
   </div>
@@ -122,6 +122,16 @@ export const navCategory = "games";
     <a class="freeplay-banner-btn" href={link('/games/wake-up/')}>Find your door ▶</a>
   </div>
 
+  <div class="freeplay-banner">
+    <div class="freeplay-banner-text">
+      <h2>🎲 MPL Coach: Snakes &amp; Ladders</h2>
+      <p>
+        Practice on the real MPL Pro board with a coach that scores every roll. Free.
+      </p>
+    </div>
+    <a class="freeplay-banner-btn" href={link('/academy/mpl-coach/')}>Play with a coach ▶</a>
+  </div>
+
   </section>
   <section class="community-section" aria-labelledby="community-heading">
     <div class="section-heading">
@@ -129,9 +139,6 @@ export const navCategory = "games";
       <p>Optional extras after the games: invite perks, theme choice, and the arcade discussion room.</p>
       <p class="hero-invite">Invite friends and unlock perks — <a href={link('/wallet#invite')}>get your invite link</a>.</p>
     </div>
-  <!-- Referral Program Phase 1: perk theme picker ("Neon Grid") -->
-  <ReferralThemePicker />
-
   <!-- Live Chat: games room -->
   <div class="live-chat-section">
     <LiveChat
