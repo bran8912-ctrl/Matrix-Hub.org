@@ -1,0 +1,328 @@
+---
+// Share Card Foundry — self-contained page (no layout import).
+// Free in-browser card maker + $19 done-for-you Share Card Pack.
+// Everything on this page runs in the visitor's browser; the order form
+// opens the visitor's own mail app — no server endpoint, no new packages.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Share Card Foundry — Free share-card maker + $19 card pack | Matrix Hub</title>
+<meta name="description" content="Turn a win, a review, or an announcement into a square share card. Make one free right here in your browser, or get 5 made for you for $19." />
+<style>
+  :root {
+    --bg: #070b07;
+    --panel: #0e150e;
+    --panel2: #121c12;
+    --line: #243024;
+    --ink: #e8f0e8;
+    --muted: #9db39d;
+    --green: #2fd673;
+    --green-dim: #1d8a4a;
+    --gold: #e8b93e;
+    --blue: #4da3ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.55; }
+  a { color: var(--green); }
+  .topbar { max-width: 960px; margin: 0 auto; padding: 18px 20px 0; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+  .topbar .brand { font-weight: bold; letter-spacing: 2px; color: var(--ink); text-decoration: none; }
+  .topbar nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .topbar nav a:hover { color: var(--ink); }
+  main { max-width: 960px; margin: 0 auto; padding: 8px 20px 60px; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 26px 0 10px; }
+  h2 { font-size: 26px; margin: 44px 0 8px; }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  p { margin: 8px 0; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 640px; }
+  .price-tag { display: inline-block; background: var(--green); color: #06130a; font-weight: bold; border-radius: 6px; padding: 2px 10px; margin-left: 6px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 380px 1fr; } }
+  label { display: block; font-weight: bold; font-size: 14px; margin: 14px 0 4px; }
+  input[type="text"], input[type="email"], textarea { width: 100%; background: var(--panel2); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: 16px; font-family: inherit; }
+  textarea { min-height: 64px; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button { cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); padding: 9px 14px; font-size: 15px; font-family: inherit; }
+  button:hover { border-color: var(--green); }
+  button.primary { background: var(--green); border-color: var(--green); color: #06130a; font-weight: bold; }
+  button[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+  .swatch { width: 34px; height: 34px; border-radius: 50%; padding: 0; border: 2px solid transparent; }
+  .swatch[aria-pressed="true"] { border-color: #fff; }
+  canvas { width: 100%; max-width: 420px; height: auto; border-radius: 8px; display: block; background: #0a0f0a; }
+  .fine { color: var(--muted); font-size: 14px; }
+  .steps { padding-left: 20px; }
+  .steps li { margin: 6px 0; }
+  .order-form label { margin-top: 12px; }
+  .order-form input, .order-form textarea { margin-top: 2px; }
+  .fallback { margin-top: 12px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 18px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/Matrix-Hub.org/">MATRIX HUB</a>
+  <nav>
+    <a href="/Matrix-Hub.org/">Home</a>
+    <a href="/Matrix-Hub.org/tools/">Tools</a>
+    <a href="/Matrix-Hub.org/video-studio/">Video Studio</a>
+    <a href="/Matrix-Hub.org/projects/n8n/">Automation</a>
+  </nav>
+</header>
+<main>
+  <h1>Share Card Foundry</h1>
+  <p class="lede">Turn a win, a review, or an announcement into a square card people actually share. Make one free right here — or get 5 made for you for <strong>$19</strong>.</p>
+
+  <h2>Make a card — free</h2>
+  <p>Type your words, pick a style, download the card as a PNG. Everything runs in your browser. Nothing you type leaves this page.</p>
+
+  <div class="grid">
+    <section class="card" aria-label="Card maker controls">
+      <h3 style="margin-top:0">1. Pick a style</h3>
+      <div class="row" role="group" aria-label="Card style">
+        <button type="button" data-template="win" aria-pressed="true">A win</button>
+        <button type="button" data-template="review" aria-pressed="false">A review</button>
+        <button type="button" data-template="news" aria-pressed="false">News</button>
+      </div>
+
+      <h3>2. Pick a colour</h3>
+      <div class="row" role="group" aria-label="Accent colour">
+        <button type="button" class="swatch" data-accent="#2fd673" style="background:#2fd673" aria-label="Matrix green" aria-pressed="true"></button>
+        <button type="button" class="swatch" data-accent="#e8b93e" style="background:#e8b93e" aria-label="Gold" aria-pressed="false"></button>
+        <button type="button" class="swatch" data-accent="#4da3ff" style="background:#4da3ff" aria-label="Blue" aria-pressed="false"></button>
+      </div>
+
+      <h3>3. Your words</h3>
+      <label for="headline">Headline</label>
+      <input type="text" id="headline" maxlength="80" value="Your headline here" />
+      <label for="subline">The detail</label>
+      <textarea id="subline" maxlength="200">Your words here — a win, a review, or news worth sharing.</textarea>
+      <label for="footer">Business name</label>
+      <input type="text" id="footer" maxlength="60" value="Your business name" />
+      <div class="row">
+        <button type="button" class="primary" id="downloadBtn">Download card (PNG)</button>
+      </div>
+      <p class="fine">Square 1080 × 1080 — fits Instagram, Facebook, and Threads posts.</p>
+    </section>
+
+    <section class="card" aria-label="Card preview">
+      <h3 style="margin-top:0">Preview</h3>
+      <canvas id="cardCanvas" width="1080" height="1080"></canvas>
+      <p class="fine">What you see is what downloads. Put your own words in — the placeholder text is only there so the card is not blank.</p>
+    </section>
+  </div>
+
+  <h2>Want 5 cards made for you? <span class="price-tag">$19 one-time</span></h2>
+  <div class="card">
+    <p><strong>The Share Card Pack — $19, one time, no subscription.</strong> We make 5 branded square cards from your reviews or photos — your business name and colours, sized for Instagram, Facebook, and Threads — and email you the finished PNGs.</p>
+    <ol class="steps">
+      <li><strong>Email your order</strong> with the form below — your business name, the 5 things you want on cards, and links to your reviews or photos.</li>
+      <li><strong>We reply with a PayPal payment link.</strong> Cards are made after the $19 is paid.</li>
+      <li><strong>You approve the cards</strong> before we send the finished files. If a card is not right, we fix it — you only get files you have approved.</li>
+    </ol>
+    <p class="fine">What this is not: a promise of reach, likes, or sales. Cards are the artwork; posting them and what they earn is up to you. If you would rather have video, a $49 Short Ad/Reel turns the same review into a captioned reel — see <a href="/Matrix-Hub.org/video-studio/">Video Studio</a>.</p>
+  </div>
+
+  <h2>Order the $19 pack</h2>
+  <div class="card">
+    <form class="order-form" id="orderForm">
+      <label for="bizName">Business name</label>
+      <input type="text" id="bizName" maxlength="80" placeholder="Your business name" />
+      <label for="bizEmail">Your email</label>
+      <input type="email" id="bizEmail" maxlength="120" placeholder="you@example.com" />
+      <label for="cardTopics">The 5 cards you want — one per line</label>
+      <textarea id="cardTopics" maxlength="600" rows="5" placeholder="1. Our best review, in the customer's words&#10;2. This month's special&#10;3. We finished the job on Elm Street&#10;4. Now booking for January&#10;5. Thank you to our regulars"></textarea>
+      <label for="sourceLinks">Links to your reviews or photos</label>
+      <textarea id="sourceLinks" maxlength="600" rows="3" placeholder="Paste Google review links, a Facebook post, or a photo album link"></textarea>
+      <div class="row">
+        <button type="submit" class="primary">Email my order</button>
+      </div>
+      <p class="fine fallback">This opens your own mail app with the order filled in — nothing is sent until you press send. Prefer to write it yourself? Email the same details to <a href="mailto:bran8925@gmail.com">bran8925@gmail.com</a> with the subject “Share Card Pack order — $19”.</p>
+    </form>
+  </div>
+
+  <p style="margin-top:28px"><a href="/Matrix-Hub.org/tools/">More free tools →</a></p>
+
+  <footer>
+    <p>Share Card Foundry — Matrix Hub. Questions? Email <a href="mailto:bran8925@gmail.com">bran8925@gmail.com</a>.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var canvas = document.getElementById('cardCanvas');
+  var ctx = canvas.getContext('2d');
+  var state = { template: 'win', accent: '#2fd673' };
+  var eyebrows = { win: 'A WIN', review: 'CUSTOMER REVIEW', news: 'ANNOUNCEMENT' };
+
+  function wrapLines(text, maxWidth, font) {
+    ctx.font = font;
+    var words = String(text || '').split(/\s+/).filter(Boolean);
+    var lines = [];
+    var line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function fitLines(text, maxWidth, startSize, maxLines, weight) {
+    var size = startSize;
+    var lines = [];
+    while (size >= 40) {
+      var font = weight + ' ' + size + 'px Arial, sans-serif';
+      lines = wrapLines(text, maxWidth, font);
+      if (lines.length <= maxLines) return { lines: lines, font: font, size: size };
+      size -= 8;
+    }
+    var font2 = weight + ' ' + size + 'px Arial, sans-serif';
+    lines = wrapLines(text, maxWidth, font2);
+    return { lines: lines.slice(0, maxLines), font: font2, size: size };
+  }
+
+  function draw() {
+    var W = 1080, H = 1080;
+    var accent = state.accent;
+    var headline = document.getElementById('headline').value || 'Your headline here';
+    var subline = document.getElementById('subline').value || '';
+    var footer = document.getElementById('footer').value || '';
+
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0d180d');
+    bg.addColorStop(1, '#060a06');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 10;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.strokeRect(48, 48, W - 96, H - 96);
+
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(96, 120, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e8f0e8';
+    ctx.font = 'bold 34px Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('MATRIX HUB', 122, 132);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = accent;
+    ctx.fillText(eyebrows[state.template], W - 96, 132);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(96, 190, 120, 10);
+
+    var head = fitLines(headline, W - 192, 118, 4, 'bold');
+    ctx.font = head.font;
+    ctx.fillStyle = '#f2f7f2';
+    var y = 340;
+    for (var i = 0; i < head.lines.length; i++) {
+      ctx.fillText(head.lines[i], 96, y);
+      y += head.size + 14;
+    }
+
+    if (subline) {
+      var sub = fitLines(subline, W - 192, 52, 5, 'normal');
+      ctx.font = sub.font;
+      ctx.fillStyle = '#c4d4c4';
+      var sy = y + 30;
+      for (var j = 0; j < sub.lines.length; j++) {
+        ctx.fillText(sub.lines[j], 96, sy);
+        sy += sub.size + 14;
+      }
+    }
+
+    ctx.fillStyle = accent;
+    ctx.fillRect(96, H - 220, W - 192, 3);
+    ctx.font = 'bold 44px Arial, sans-serif';
+    ctx.fillStyle = '#e8f0e8';
+    var foot = fitLines(footer, W - 192, 44, 2, 'bold');
+    ctx.font = foot.font;
+    var fy = H - 150;
+    for (var k = 0; k < foot.lines.length; k++) {
+      ctx.fillText(foot.lines[k], 96, fy);
+      fy += foot.size + 10;
+    }
+    ctx.font = '32px Arial, sans-serif';
+    ctx.fillStyle = '#9db39d';
+    ctx.fillText('Made with Matrix Hub', 96, H - 84);
+  }
+
+  function syncButtons(selector, attr, value) {
+    var btns = document.querySelectorAll(selector);
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute(attr) === value ? 'true' : 'false');
+    }
+  }
+
+  var tplBtns = document.querySelectorAll('[data-template]');
+  for (var a = 0; a < tplBtns.length; a++) {
+    tplBtns[a].addEventListener('click', function () {
+      state.template = this.getAttribute('data-template');
+      syncButtons('[data-template]', 'data-template', state.template);
+      draw();
+    });
+  }
+  var swatches = document.querySelectorAll('[data-accent]');
+  for (var b = 0; b < swatches.length; b++) {
+    swatches[b].addEventListener('click', function () {
+      state.accent = this.getAttribute('data-accent');
+      syncButtons('[data-accent]', 'data-accent', state.accent);
+      draw();
+    });
+  }
+  ['headline', 'subline', 'footer'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', draw);
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    draw();
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'matrix-hub-share-card.png';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }, 'image/png');
+  });
+
+  document.getElementById('orderForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var biz = document.getElementById('bizName').value.trim();
+    var email = document.getElementById('bizEmail').value.trim();
+    var topics = document.getElementById('cardTopics').value.trim();
+    var links = document.getElementById('sourceLinks').value.trim();
+    var body = 'Hi Matrix Hub,\n\n'
+      + 'I would like to order the Share Card Pack — $19 for 5 cards.\n\n'
+      + 'Business name: ' + (biz || '(not filled in)') + '\n'
+      + 'My email: ' + (email || '(not filled in)') + '\n\n'
+      + 'The 5 cards I want:\n' + (topics || '(not filled in)') + '\n\n'
+      + 'Links to my reviews or photos:\n' + (links || '(none given)') + '\n\n'
+      + 'Please reply with the PayPal payment link. I understand the cards are made after the $19 is paid, and I approve them before delivery.\n';
+    var href = 'mailto:bran8925@gmail.com'
+      + '?subject=' + encodeURIComponent('Share Card Pack order — $19')
+      + '&body=' + encodeURIComponent(body);
+    window.location.href = href;
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
