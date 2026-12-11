@@ -7,15 +7,6 @@ export const prerender = true;
 export const title = "Storyboard Builder";
 export const navCategory = "services";
 
-
-const PIPELINE = [
-  { step: "1. Brief", text: "You describe the video: business, offer, style, length, format." },
-  { step: "2. Storyboard", text: "We draft a shot list you can review before any rendering starts." },
-  { step: "3. Generate", text: "Animated scenes, captions, and voiceover are produced from the approved storyboard." },
-  { step: "4. Voice + Edit", text: "Narration, captions burned in, end card with your call to action." },
-  { step: "5. QA + Rights", text: "Every video is checked and carries an AI-generated disclosure before delivery." },
-  { step: "6. Export", text: "MP4 in 9:16, 16:9, or 1:1 — yours to post anywhere." },
-];
 ---
 
 <Layout title="Storyboard Builder — Matrix Hub Video Studio" description="Build a video storyboard in your browser, then order the finished video through Matrix Hub Video Studio.">
@@ -79,32 +70,10 @@ const PIPELINE = [
 
     <section>
       <h2 class="section-title">How it works</h2>
-      <div class="tools-grid">
-        {PIPELINE.map((p) => (
-          <div class="tool-card">
-            <h3 class="tool-title">{p.step}</h3>
-            <p class="tool-description">{p.text}</p>
-          </div>
-        ))}
-      </div>
+      <p class="hint center">Brief → storyboard → studio produces it. <a class="inline-link" href={link('/video-studio/')}>See the full steps in Video Studio →</a></p>
       <p class="hint center">The storyboard is a preview, not a finished render. The studio confirms the brief before production.</p>
     </section>
 
-    <section>
-      <h2 class="section-title">Sample</h2>
-      <div class="tools-grid">
-        <div class="tool-card">
-          <div class="tool-header"><span class="tool-emoji">☕</span><span class="tool-badge">SAMPLE</span></div>
-          <h3 class="tool-title">Sunrise Coffee — Farmington (Sample Ad)</h3>
-          <p class="tool-description">
-            Fictional demo client. 27-second vertical ad (720×1280, 9:16), 5 scenes,
-            Kokoro voiceover, burned-in captions, AI-disclosure end card.
-            Produced end-to-end by the studio pipeline.
-          </p>
-          <div class="tool-features"><span class="feature-tag">9:16</span><span class="feature-tag">27s</span><span class="feature-tag">Voiceover</span><span class="feature-tag">Captions</span></div>
-        </div>
-      </div>
-    </section>
 
     <section class="studio-card">
       <h2>Prices and ordering</h2>

@@ -1,7 +1,6 @@
 ---
 import { link } from "../utils/site";
 import Layout from "../components/Layout.astro";
-import GiscusComments from "../components/GiscusComments.astro";
 import { trendPosts } from "../data/trends";
 
 export const prerender = true;
@@ -71,7 +70,6 @@ const relatedByHeadline: Record<string, { href: string; label: string }> = {
       ))}
     </div>
 
-    <GiscusComments />
   </div>
 </Layout>
 
