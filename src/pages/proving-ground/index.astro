@@ -41,6 +41,11 @@ export const navCategory = "proving-ground";
 
     <ProvingGroundHome client:only="react" />
 
+    <div class="mt-8 bg-gray-800 border border-green-600 rounded-lg p-6">
+      <h2 class="text-2xl font-bold text-green-400 mb-3">Checked it yourself?</h2>
+      <p class="text-gray-300">Mint real MTX at <a href={link('/buy-mtx')} class="text-green-400 hover:underline">/buy-mtx</a> — or play <a href={link('/games/casino/dice/')} class="text-green-400 hover:underline">live Dice</a>.</p>
+    </div>
+
     <div class="mt-12 bg-gray-800 border border-gray-600 rounded-lg p-6">
       <h2 class="text-2xl font-bold text-green-400 mb-3">
         Where the facts come from
@@ -70,97 +75,5 @@ export const navCategory = "proving-ground";
       </p>
     </div>
 
-    <!-- Built from the commons: the open-source projects this section is
-         actually built from — named, licensed, linked. -->
-    <div class="mt-8 bg-gray-800 border border-gray-600 rounded-lg p-6">
-      <h2 class="text-2xl font-bold text-green-400 mb-3">
-        Built from the commons
-      </h2>
-      <p class="text-gray-300 mb-4">
-        This section stands on open-source software, the way the whole site
-        does. These are the projects it is actually built from — thank you to
-        everyone who ships their work for others to build on:
-      </p>
-      <ul class="space-y-3 text-gray-300">
-        <li>
-          <a
-            href="https://github.com/withastro/astro"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            Astro
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the static site framework
-          these pages are built and shipped with.
-        </li>
-        <li>
-          <a
-            href="https://github.com/facebook/react"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            React
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the interactive islands
-          the three training modules run as.
-        </li>
-        <li>
-          <a
-            href="https://github.com/ethers-io/ethers.js"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            ethers
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the read-only contract
-          calls behind the mint module's live rate.
-        </li>
-        <li>
-          <a
-            href="https://github.com/tailwindlabs/tailwindcss"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            Tailwind CSS
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the styling, in the
-          site's own theme.
-        </li>
-        <li>
-          <a
-            href="https://github.com/CloudCannon/pagefind"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            Pagefind
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — indexes these pages into
-          the site search at build time, no server involved.
-        </li>
-        <li>
-          <a
-            href="https://github.com/catdad/canvas-confetti"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            canvas-confetti
-          </a>{' '}
-          <span class="text-gray-400">(ISC)</span> — the confetti bursts when
-          you complete a module, vendored into the site so nothing loads from
-          a CDN.
-        </li>
-      </ul>
-      <p class="text-gray-400 text-sm mt-4">
-        The trainer, the mint simulation, and the verification walk
-        themselves are hand-built for this section — no game engine, no
-        trackers, nothing loaded from a CDN.
-      </p>
-    </div>
   </div>
 </Layout>
