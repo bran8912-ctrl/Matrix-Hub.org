@@ -14,7 +14,7 @@ settled roll is an integer from 1 through 100:
 
 Payouts are gross amounts, including the wager value. CasinoCore rejects a bet
 if its full potential payout exceeds the configured `maxPayoutPerBet`; it does
-not silently lower or cap the promised payout. The reserve must cover each new
+not silently lower or cap the promised payout. Current live value: `maxPayoutPerBet` = 100 MTX, `minBet` = 1 MTX, `maxBet` = 1,000 MTX. The reserve must cover each new
 worst-case payout in addition to liabilities already locked for pending bets
 and unclaimed wins.
 

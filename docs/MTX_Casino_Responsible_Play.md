@@ -14,12 +14,6 @@
 - Self-exclusion — PLANNED: nothing in code.
 - Loss limits / session limits — PLANNED: nothing in code.
 
-The previous version of this page listed cooldowns, automatic scaling, and
-the other controls above under "Built-In Controls". That was false and has
-been corrected 2026-11-10: only max-bet limits and emergency pause are
-built. The planned controls must not be presented as available until they
-are implemented, tested on Amoy, and verified.
-
 ## Philosophy
 Matrix Hub discourages [compulsive behavior](https://en.wikipedia.org/wiki/Problem_gambling).
 Games are optional, transparent, and capped.

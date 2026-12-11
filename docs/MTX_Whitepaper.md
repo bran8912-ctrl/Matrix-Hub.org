@@ -1,4 +1,4 @@
-# Matrix-HubCoin (MTX) Whitepaper
+# MTX in brief
 
 MTX is a [utility token](https://en.wikipedia.org/wiki/Utility_token) powering the Matrix-Hub ecosystem.
 It is designed for circulation, access, and sustainability —
