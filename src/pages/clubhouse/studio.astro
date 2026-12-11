@@ -18,9 +18,9 @@ export const navCategory = "clubhouse";
       🎬 The Reel Foundry — Trial Studio
     </h1>
     <p class="text-xl text-gray-300 mb-4">
-      A free mini-studio for short clips: load or record, trim, auto-caption,
+      A free mini-studio for short clips: load or record, trim, caption,
       style the captions, and export — a working taste of the Matrix Hub
-      Video Studio, right here in the Clubhouse.
+      Video Studio, right here in the Clubhouse. Auto-caption is in trial — it is not yet proven on real devices. If it fails, manual caption entry works: type your captions and they burn in the same way.
     </p>
 
     <div
@@ -64,43 +64,5 @@ export const navCategory = "clubhouse";
       </a>
     </div>
 
-    <div class="mt-8 bg-gray-800 border border-gray-600 rounded-lg p-6">
-      <h2 class="text-2xl font-bold text-green-400 mb-3">Built from the commons</h2>
-      <p class="text-gray-300 mb-3">
-        This room is assembled from open-source parts, each used under its
-        licence:
-      </p>
-      <ul class="list-disc pl-6 text-gray-300 space-y-1">
-        <li>
-          <strong class="text-gray-100">whisper.cpp</strong> (MIT Licence) —
-          the on-device transcription engine, running as WebAssembly; the
-          tiny.en speech model is fetched once and cached in your browser.
-        </li>
-        <li>
-          <strong class="text-gray-100">WebAV / @webav/av-cliper</strong> (MIT
-          Licence) — trimmed MP4 export via WebCodecs, with a built-in
-          MediaRecorder WebM fallback.
-        </li>
-        <li>
-          <strong class="text-gray-100">RecordRTC</strong> (MIT Licence) —
-          camera recording, with a MediaRecorder fallback.
-        </li>
-        <li>
-          <strong class="text-gray-100">media-captions</strong> (MIT Licence,
-          by Vidstack) — SRT/VTT caption-file parsing; the styled preview
-          and the caption burn-in renderer are ours (browser canvas +
-          MediaRecorder, no library).
-        </li>
-        <li>
-          <strong class="text-gray-100">coi-serviceworker</strong> (MIT
-          Licence, by Guido Zuidhof) — enables the transcription engine's
-          multi-threading on static hosting, scoped to this page only.
-        </li>
-      </ul>
-      <p class="text-gray-400 mt-3 text-sm">
-        No MPL- or GPL-licensed code is used in this room. Server cost of
-        this studio: $0 — by design, there is nothing to run.
-      </p>
-    </div>
   </div>
 </Layout>

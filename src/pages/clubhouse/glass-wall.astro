@@ -20,16 +20,18 @@ export const navCategory = "clubhouse";
       says plainly when it can't.
     </p>
     <p class="text-gray-300 mb-6">
-      Six panels: the receipts (claims that trace to a proof or to a read
+      Four panels: the receipts (claims that trace to a proof or to a read
       this page just made), the chain panel (MTX supply, the direct mint
       rate, minting status, and the casino reserve, read fresh from
       Polygon), the casino panel (the bet limits written into the live
-      CasinoCore contract, read from the chain the same way), the VRF
+      CasinoCore contract, read from the chain the same way), and the VRF
       panel (the LINK balance and fulfilled-request count of the
       Chainlink subscription that fuels Dice randomness, read live from
-      the same snapshot), the service status, and the crew log. Status and
-      crew-log entries appear only when a published feed is available;
-      until then those panels say so plainly.
+      the same snapshot). Service status and crew log are not yet published
+      (HQ publishes via web session, Rule999) — they will appear here when a feed exists.
+    </p>
+    <p class="text-gray-300 mb-6">
+      Checked the numbers? <a href={link('/buy-mtx')} class="text-green-400 hover:underline">Mint MTX →</a> or <a href={link('/games/casino/dice/')} class="text-green-400 hover:underline">play live Dice →</a>
     </p>
 
     <!-- The room's one rule, stated up front. -->
@@ -74,91 +76,5 @@ export const navCategory = "clubhouse";
       </p>
     </div>
 
-    <!-- Built from the commons: what this page is actually built from. -->
-    <div class="mt-8 bg-gray-800 border border-gray-600 rounded-lg p-6">
-      <h2 class="text-2xl font-bold text-green-400 mb-3">
-        Built from the commons
-      </h2>
-      <p class="text-gray-300 mb-4">
-        This room stands on open-source software, the way the whole site
-        does:
-      </p>
-      <ul class="space-y-3 text-gray-300">
-        <li>
-          <a
-            href="https://github.com/withastro/astro"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            Astro
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the static site framework
-          this page is built and shipped with.
-        </li>
-        <li>
-          <a
-            href="https://github.com/facebook/react"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            React
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the interactive island
-          the six panels run as.
-        </li>
-        <li>
-          <a
-            href="https://github.com/ethers-io/ethers.js"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            ethers
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the read-only contract
-          calls behind the chain panel and the live receipts.
-        </li>
-        <li>
-          <a
-            href="https://github.com/tailwindlabs/tailwindcss"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            Tailwind CSS
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — the styling, in the
-          site's own theme. The receipt badges follow the{' '}
-          <a
-            href="https://github.com/badges/shields"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline"
-          >
-            Shields
-          </a>{' '}
-          <span class="text-gray-400">(Apache-2.0)</span> badge pattern,
-          rendered locally — no badge images are loaded from anywhere.
-        </li>
-        <li>
-          <a
-            href="https://github.com/CloudCannon/pagefind"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-green-400 hover:underline font-bold"
-          >
-            Pagefind
-          </a>{' '}
-          <span class="text-gray-400">(MIT)</span> — indexes this page into
-          the site search at build time, no server involved.
-        </li>
-      </ul>
-      <p class="text-gray-400 text-sm mt-4">
-        The panels themselves are hand-built for this room — no trackers,
-        nothing loaded from a CDN.
-      </p>
-    </div>
   </div>
 </Layout>
